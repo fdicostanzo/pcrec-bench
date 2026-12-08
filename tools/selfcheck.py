@@ -14218,7 +14218,9 @@ def check_b154_stamps():
                 "%r vs %r" % (av3, bv3))
         # (3) the identity control, raw binaries
         pin = adapter.pin()
-        bdir = os.path.join(ROOT, "build", "pcrec-%s" % pin, "build")
+        # pin.sh --path resolves the MAIN tree's build/ from a worktree too
+        pp = run([_pcrec_adapter_module().PIN_SH, "--path", pin], timeout=60)
+        bdir = os.path.dirname(pp.stdout.strip())
         texts = {}
         for arm, binary, extra in (("default", "pcrec", []),
                                    ("leverdeny", "pcrec-harness", ["--harness=product", "-fno-long-lookaround-dfa"]),
