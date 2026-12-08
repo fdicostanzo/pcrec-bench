@@ -6803,3 +6803,18 @@ every mover on a program-changed row. Re-reading it corrected an earlier hand-of
 at 9ae59f5d4 (bounded has no cb32eda28 record), so abi 92 `cover` lies INSIDE the compared span; I-180 only cleared
 cb32..d6c5. The slowdown is therefore likely pcrec's abi 92 change, not a bench effect -- to confirm with pcrec_main before
 any investigation (plan [B152] note). Pruned b152read/b152fix. No lanes, no cron, nothing of ours on the box.
+
+## 2026-12-08 — 63rd session (afternoon): I-181 prep at 6a59f8296, window queued for 01:00
+
+- Frank started the session for I-181 (+ addendum). Acked into plan [B154] (b215ec56). Pin built (pin.sh 6a59f8296, nice'd).
+- Lanes, all merged and closed the same afternoon:
+  - b154set (sonnet), 7d847693: bench/lookflip@0.1. 15 patterns (8 rev-end movers, reach-dense R=64, 4 growers, layered k=4, floor), 48 short + 9 throughput subjects, 855 oracle expectations, no refusals.
+  - b154prep (opus), 99bedd31: roster re-pinned to 6a59f8296 (abi 114), also_pins d6c5e71a5, cb32eda28 retired. New `compiler` axis; testees pcrec-auto-lookprod{,-norevend,-utf8} (pcrec-harness --harness=product).
+    - Lever + -fno-long-lookaround-dfa == default byte for byte on 96/96 lookaround rows.
+    - Census 20,848 rows: 114 changed / 89 refused->compiled / 0 unattributed. Changed cells only in syntax/capability/bounded/utf8/altwide.
+    - Findings sent live: K177/K179/[REQ-LOOKAROUND] L2 move programs with no abi step; K177's artifact is missing from match_api 6.3's size-cap-retry table. pcrec files (b) and rules (a) after the window.
+  - b154facts (sonnet, read-only): Part B = 47 end-anchored patterns over six sets; latest cell durations.
+  - b154chain (sonnet), 6a844e65: docs/dev/lanes/b154win_chain.sh + _wrap.sh. Manager reordered litrun/unusual (Part B) before bounded/altwide (Part C only).
+- Run list approved by pcrec_main (Part C in the CHANGED-CELLS form). Window `700-bench-700-bench-b154win` queued 15:29, not before 01:00, cap 25200 s.
+- Full `make -k check` (b154chk, 15:24-15:54, head f52dc5d4): ONE failure. check-harness 1182/1 — "a real quick cell on bench/email writes a MEASURED scratch record" read `inconclusive-load` (box busy at the time); everything else green: interpret 305/0, unusual 193/0. Load-dependent, not a code regression; re-check on a quiet box.
+- Caveats for the read: `quick` does not interleave arms (two role-swapped passes instead) and prints no IQR (reduce the scratch records for the verdict rule).
