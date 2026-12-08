@@ -707,3 +707,12 @@ at the pinned tier refused BY NAME ("--prime is scratch-tier only until the
 schema records it", raised before the store rule); CONTROL: the same call
 without `prime` is not refused by that rule. Needs the email subject trees
 generated (`make check` does it).
+
+[B154] (2026-12-08, lane b154prep, the re-pin to 6a59f8296, abi 114; inbox I-181): `check_b154_stamps` --
+K178's never-match DFA (`empty`/`nomatch`) by value, the [CHECKERS] U3 lever through the adapter's new
+`compiler` axis (`pcrec-auto-lookprod` -> `pcrec-harness --harness=product`), the identity control (lever +
+`-fno-long-lookaround-dfa` == default), the compiler-axis refusals BY NAME, and K177's decline on utf8
+`^\p{L}{4}$` (auto-utf8 `size-cap-retry` with no `RX_VM_PREFILTER_WHY`; vm-utf8 `forced` as the control). Three
+pre-existing checks re-aimed for the NON-abi K177/K179 movers: the 65535 NFA wall reads `pcrec-dfa` (auto now
+declines to the VM, asserted by its own arm), the altwide DFA wall at w-1024 reads `pcrec-dfa` (auto's K177
+stamps asserted on a raw emit), and `_CAP_PAIRS`' auto arm moved `w-1024` -> `w-2048`.

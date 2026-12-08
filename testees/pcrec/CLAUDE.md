@@ -679,6 +679,54 @@ steps, and records both in its report:
    sentinel set, `bench/sentinel`, then reads it in the window itself).
 
 
+## Re-pin at 6a59f8296 (abi 112 -> 114) — 2026-12-08, lane b154prep, inbox I-181
+
+The WHOLE ROSTER re-pins. Canonical pin **6a59f8296** (abi 114, pcrec main); `configs.toml`
+`also_pins = ["d6c5e71a5"]` (the BEFORE); **cb32eda28 LEAVES the allowlist** (refused by name; the two-pin
+check and `tools/check_calls.py`'s K134 arm re-aimed). Report docs/dev/lanes/b154prep_report.md; census
+docs/dev/measurements/2026-12-08-b154prep-census.txt (+ `.tsv`, 20,848 rows); mover table
+docs/dev/measurements/2026-12-08-b154prep-movers.txt.
+
+1. **Shim floor STAYS 16; `struct rx_info` unchanged.** Two abi steps: 113 [K175] (`.rxt` compiles only: no
+   bench pattern is compiled from a `.rxt` here, census 0 rows) and 114 K178 (a NEVER-MATCH pattern ships
+   `RX_DFA_SCAN "empty"` / `RX_DFA_MATCH "nomatch"` and moves VM -> DFA; both values already declared). Bench
+   witnesses: syntax `asr-nwb` whole, capability `email-local-nodup` whole (`(?:^(?!.*\.\.)[A-Za-z0-9.]+(?=@))\z`
+   can never match), utf8 `asr-b-cyr` whole: 40 rows.
+2. **Three NON-abi events in the range, each a real mover** (pcrec's abi_changelog says "every other default
+   artifact moves only in the abi number"; the census says otherwise -- a finding for pcrec):
+   - **K177** (37f47e4aa): under auto a DFA over the emitted-size cap DECLINES to the VM: `RX_ENGINE "vm"`,
+     `RX_ENGINE_SEL "size-cap-retry"`, `RX_ENGINE_WHY "dfa over the emitted-size cap: N bytes (limit 1000000) at
+     pattern offset 0"`, `RX_VM_PREFILTER "none"` and NO `RX_VM_PREFILTER_WHY`. The adapter's size-cap-retry
+     consistency rule gains that arm (`vm_arm_k177`). Witnesses: utf8 `prp-l-anchored` (`^\p{L}{4}$`) on every
+     auto/nocaps utf8 config (refused 1,491,869 B -> 36,522 B), altwide w-1024 / clsa-1024 / clsd-1024 / wb-512.
+     55 rows, all refused -> compiled. `fallback` registry row 12 `decline-dfa-size`.
+   - **K179** (23b104038): the auto NFA state cap declines to the VM: bounded `cls-upto-65535` compiles under every
+     auto/nocaps config (`declined-nullable`, why "dfa overflowed: >131072 NFA states"), 34 rows. `pcrec-dfa` /
+     `pcrec-dfa-nocaps` still refuse it with the old NFA-cap text (the 65535-wall check now reads `pcrec-dfa`).
+   - **[REQ-LOOKAROUND] L2** (9bbe34428): the required run extends into a positive lookahead: syntax `lka-pos` /
+     `lka-verb`, 74 program rows + 26 stamp-only rows.
+   Census: 19,352 identical / 114 changed / 1,293 refused-both / 89 refusal movers (all old-refused), **0
+   unattributed**; v2 and v3 agree on every row.
+3. **THE COMPILER AXIS (`compiler` key, `effective_compiler`)**: [CHECKERS] U3's lever lives only in the pin
+   build's TEST binary `pcrec-harness` (`--harness=product`). A config naming `compiler = "pcrec-harness"` must
+   carry exactly ONE `--harness=WORD` flag (and a `--harness=` flag needs the key): refused BY NAME otherwise.
+   `config_extra` token `harness-<WORD>`, composed LAST. Absent = `pcrec`, byte for byte: every pre-existing id
+   unchanged. Three new testees: `pcrec-auto-lookprod` (`pcrec_6a59f8296_auto-caps-simdna_harness-product`),
+   `-norevend` (`..._norevend-harness-product`), `-utf8` (`..._utf8-harness-product`); EXCLUDED from
+   bench/capability's roster (a lever, not a product config).
+4. **THE NON-TIMED CONTROL**: lever + `-fno-long-lookaround-dfa` (bit 58) == default `pcrec` byte for byte on
+   577/577 compiled census rows (53 refused-both), **96/96 on the lookaround population**. The lever moves 34
+   rows, all lookaround (syntax lka-pos/-neg/-nonatomic/-verb, lkb-pos/-neg x auto/nocaps x 2 forms; utf8
+   asr-lb-fixed/-varwidth/-neg/-class x auto-utf8 x 2 forms; capability wild-logparse-syslogbase-expanded
+   nocaps); 0 lookaround-free rows move.
+5. **Registries**: axes MAIN 181 -> **183** rows / 50 axes (no new axis: `seed` +`primed`, `ctx-node` +`product`
+   with the new deny bit 58, `fallback` -`forcing` +`decline-dfa-size`, renumbered); limits, definitions and
+   schema BYTE-IDENTICAL. Catalogue **3.24**.
+6. **Selfcheck re-aims** (all for K177/K179, none for an abi step): the 65535 NFA wall under `pcrec-dfa` + a new
+   auto arm asserting the decline; the altwide DFA wall at w-1024 under `pcrec-dfa` + a raw-emit arm asserting the
+   auto K177 stamps; `_CAP_PAIRS`' auto arm `w-1024` -> `w-2048` (auto w-1024 compiles now); `check_b154_stamps`
+   (K178, the lever, the identity control, the compiler-axis refusals, the K177 prp-l-anchored arm).
+
 ## Re-pin at d6c5e71a5 (abi 93 -> 112) — 2026-11-23, lane b152prep, inbox I-179
 
 The WHOLE ROSTER re-pins. Canonical pin **d6c5e71a5** (abi 112, pcrec main); `configs.toml`

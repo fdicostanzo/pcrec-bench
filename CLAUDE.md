@@ -380,6 +380,13 @@ compaction); `struct rx_info` UNCHANGED, shim floor STAYS 16; the one adapter ch
 census (docs/dev/measurements/2026-10-30-b149prep-census.txt): 1,186 identical / 325 changed / 0 unattributed / 0 refusal
 movers; registries axes 176 (+4 rows) · definitions/limits byte-identical · schema +1; catalogue 3.22;
 docs/dev/lanes/b149prep_report.md. NOT YET MEASURED at cb32eda28.
+2026-12-08: [B154] (lane b154prep, inbox I-181) RE-PINNED the WHOLE roster to **6a59f8296 (abi 114)**, `also_pins` =
+`d6c5e71a5` (cb32eda28 retired): abi 113 [K175] (.rxt only) + 114 K178 (never-match -> `empty`/`nomatch` DFA), plus three
+NON-abi movers (K177 DFA-size decline to the VM, K179 NFA-cap decline, [REQ-LOOKAROUND] L2); NEW `compiler` axis (the pin
+build's `pcrec-harness --harness=product`, [CHECKERS] U3's lever) and three `pcrec-auto-lookprod[-norevend|-utf8]` testees;
+census docs/dev/measurements/2026-12-08-b154prep-census.txt: 19,352 identical / 114 changed / 89 refusal movers / 0
+unattributed; lever + `-fno-long-lookaround-dfa` == default on 96/96 lookaround rows; catalogue 3.24;
+docs/dev/lanes/b154prep_report.md, testees/pcrec/CLAUDE.md "Re-pin at 6a59f8296".
 Manager sessions start with the
 `pcrec-bench-manager` skill (.claude/skills/).
 
