@@ -76,10 +76,10 @@ PART_BC="
 capability pcrec-auto 66
 syntax pcrec-auto 40
 utf8 pcrec-auto-utf8 32
-bounded pcrec-auto 48
-altwide pcrec-auto 18
 litrun pcrec-auto 9
 unusual pcrec-auto 20
+bounded pcrec-auto 48
+altwide pcrec-auto 18
 "
 TAIL="
 capability pcrec-nocaps 66
