@@ -469,6 +469,14 @@ EXT_BENCH_ROSTER = [
     ("pcrec-auto-utf8-noreqhandoff", ("utf8-encoding", "ascii-class-scope",
                                       "lookaround", "true-end-anchor",
                                       "unicode-properties")),
+    # [B154] (b154prep): the U3 lever (`pcrec-harness --harness=product`)
+    # moves WHICH engine a lookaround lands on, never which constructs the
+    # compiler accepts, so the token set is `pcrec-auto-utf8`'s verbatim.
+    # Without it 73 of 79 patterns read unsupported-by-declaration in the
+    # lane's own smoke (incl. the asr-lb-* members it exists to measure).
+    ("pcrec-auto-lookprod-utf8", ("utf8-encoding", "ascii-class-scope",
+                                  "lookaround", "true-end-anchor",
+                                  "unicode-properties")),
     ("pcrec-nocaps-utf8", ("utf8-encoding", "ascii-class-scope",
                            "lookaround", "true-end-anchor",
                            "unicode-properties")),

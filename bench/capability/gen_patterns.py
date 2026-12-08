@@ -1131,6 +1131,21 @@ EXCLUDED_TESTEES = {
         "time, [B10]); scratch tier by construction, never entering the "
         "canonical store or a ranking -- no static capability declaration "
         "is possible"),
+    # [B154] (pin 6a59f8296, inbox I-181): U3's MOVED arms, compiled by the
+    # pin build's TEST binary `pcrec-harness` with the internal lever
+    # `--harness=product`. A lever is not a product configuration: the
+    # capability set's question (what does a CONFIG accept) is answered by
+    # `pcrec-auto` at the same pin, and the lever is chartered for the
+    # lookaround movers (syntax, utf8, the U3 mover cells) only.
+    "pcrec-auto-lookprod": (
+        "U3 test lever (pcrec-harness --harness=product), not a product "
+        "config; chartered for the lookaround movers only ([B154])"),
+    "pcrec-auto-lookprod-norevend": (
+        "U3 test lever + -fno-rev-end, not a product config; chartered for "
+        "the rev-end lookaround movers only ([B154])"),
+    "pcrec-auto-lookprod-utf8": (
+        "U3 test lever under -e utf8, not a product config; chartered for "
+        "bench/utf8's lookbehind movers only ([B154])"),
 }
 
 # Every `-utf8` engine-encoding sibling ([B77] U2, 2026-09-25) is

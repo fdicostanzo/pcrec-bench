@@ -170,7 +170,8 @@ def _frames_giveup_and_flip(ok, bad, ad_mod):
     allowlist, so the flip itself is history (b149's census and the b149mon
     records); the arm is re-aimed to K134 HOLDING across the re-pin -- the
     canonical pin AND the also_pin cb32eda28 (the first K134 pin, run in a child
-    with the pin override) both answer all 256 calls."""
+    with the pin override) both answer all 256 calls. [B154] (canonical
+    6a59f8296): cb32eda28 left the allowlist; the also_pin is d6c5e71a5."""
     exp_sha = None
     with open(os.path.join(ROOT, "bench", "unusual", "expectations_stream.tsv")) as f:
         for ln in f.read().splitlines()[1:]:
@@ -191,7 +192,7 @@ def _frames_giveup_and_flip(ok, bad, ad_mod):
     try:
         new = _seg_s_stream(ad_mod, "pcrec-auto", os.path.join(WORK, "flip-new"))
         probe = _FLIP_PROBE % {"root": ROOT, "work": os.path.join(WORK, "flip-old")}
-        env = dict(os.environ, PCRECBENCH_PCREC_PIN="cb32eda28")
+        env = dict(os.environ, PCRECBENCH_PCREC_PIN="d6c5e71a5")
         p = subprocess.run([sys.executable, "-c", probe], env=env, capture_output=True,
                            text=True, timeout=600)
         line = [l for l in p.stdout.splitlines() if l.startswith("STREAM ")]
@@ -202,7 +203,7 @@ def _frames_giveup_and_flip(ok, bad, ad_mod):
         if new["gave_up"] == 0 and new["results_sha256"] == exp_sha \
                 and old["gave_up"] == 0 and old["results_sha256"] == exp_sha:
             ok("streams: K134 holds -- pcrec-auto answers seg-s x cscan-onig at the canonical pin "
-               "and at the also_pin cb32eda28",
+               "and at the also_pin d6c5e71a5",
                "0 of %d calls gave up at either pin (614d45eb3 gave up on 100, [B149])" % old["calls"])
         else:
             bad("streams: K134 flip", repr((new, old)))

@@ -6183,19 +6183,43 @@ def check_mechanism_stamps():
         # 263b013 and a7e0bdf). The rung that will compile it is [OPT-5]
         # STEP 3 (construction-time synthesis, unchartered) -- the day
         # this check fails with a compiled artifact IS that landing.
-        adapter.prepare("pcrec-auto", tmp)
-        cr65 = adapter.compile("pcrec-auto", "b25-wall-65535",
+        # [B154] (pin 6a59f8296; pcrec K179, 23b104038, NOT an abi event):
+        # under --engine=auto the NFA state cap now DECLINES to the VM
+        # instead of refusing, so the wall moved to the FORCED-DFA route:
+        # `pcrec-dfa` still refuses the rung by the same NFA cap (the
+        # refusal the KB-4 arms below need), and `pcrec-auto` compiles it as
+        # vm / declined-nullable / RX_ENGINE_WHY "dfa overflowed: >131072 NFA
+        # states" (census: 34 refusal movers, every auto/nocaps signature x
+        # both forms). STEP 3 has NOT landed: the DFA is still not built.
+        adapter.prepare("pcrec-dfa", tmp)
+        cr65 = adapter.compile("pcrec-dfa", "b25-wall-65535",
                                _bench_pattern("bounded", "cls-upto-65535"),
                                {}, 1, tmp).get(_ad.FORM_PLAIN)
         if cr65.outcome == "did-not-compile" \
                 and "NFA exceeds 131072 states" in (cr65.diagnostic or ""):
-            ok("ledger: the 65535 rung still refuses by the NFA cap (I-27 (3): STEP 3 is not in this pin)",
+            ok("ledger: the 65535 rung still refuses by the NFA cap on the forced-DFA route (I-27 (3): STEP 3 is not in this pin)",
                (cr65.diagnostic or "")[:100])
         else:
-            bad("ledger: the 65535 rung still refuses by the NFA cap (I-27 (3): STEP 3 is not in this pin)",
+            bad("ledger: the 65535 rung still refuses by the NFA cap on the forced-DFA route (I-27 (3): STEP 3 is not in this pin)",
                 "outcome %s: %r -- if it COMPILED, [OPT-5] STEP 3 has "
                 "landed and the ladder's ceiling rows need re-deriving"
                 % (cr65.outcome, (cr65.diagnostic or "")[:140]))
+        adapter.prepare("pcrec-auto", tmp)
+        cr65a = adapter.compile("pcrec-auto", "b154-k179-65535",
+                                _bench_pattern("bounded", "cls-upto-65535"),
+                                {}, 1, tmp).get(_ad.FORM_PLAIN)
+        em65 = cr65a.engine_metadata or {}
+        if cr65a.outcome == "compiled" and em65.get("engine") == "vm" \
+                and em65.get("engine_sel") == "declined-nullable" \
+                and "RX_ENGINE_WHY: dfa overflowed: >131072 NFA states" in (cr65a.diagnostic or ""):
+            # (RX_ENGINE_WHY is the row's DIAGNOSTIC, never engine_metadata)
+            ok("ledger: [B154] K179 -- under auto the 65535 rung DECLINES to the VM (declined-nullable, NFA-cap WHY)",
+               (cr65a.diagnostic or "")[:100])
+        else:
+            bad("ledger: [B154] K179 -- under auto the 65535 rung DECLINES to the VM (declined-nullable, NFA-cap WHY)",
+                "%s engine=%s sel=%s why=%r diag=%r" % (cr65a.outcome, em65.get("engine"),
+                                                        em65.get("engine_sel"), em65.get("engine_why"),
+                                                        (cr65a.diagnostic or "")[:120]))
 
         # -- KB-4 (docs/dev/known_issues.md, adapter half, fixed [B28]
         # 2026-09-01): the SAME refusal now carries its COST -- the
@@ -7138,10 +7162,39 @@ def check_mechanism_stamps():
         # bytes (over the cap). The DFA route is untouched (findings' own
         # flat term only; [K53-SELRETRY]'s drop rung is unaffected by a
         # VM-only optimization), so its own wall stays 512<w<=1024.
-        adapter.prepare("pcrec-auto", tmp)
-        cr1024 = adapter.compile("pcrec-auto", "b42-wall-w1024-auto",
+        # [B154] (pin 6a59f8296; pcrec K177, NOT an abi event): under auto
+        # a DFA over the emitted-size cap now DECLINES to the VM, so the
+        # DFA wall is read on the FORCED-DFA route (`pcrec-dfa`, still
+        # refused at the TOTAL cap) and auto w-1024 is asserted to emit
+        # vm / size-cap-retry / "dfa over the emitted-size cap" -- by the
+        # raw binary (emit only: a 450 KB VM artifact's gcc is not this
+        # check's business; the adapter-level K177 witness is
+        # check_b154_stamps arm 5).
+        adapter.prepare("pcrec-dfa", tmp)
+        cr1024 = adapter.compile("pcrec-dfa", "b42-wall-w1024-dfa",
                                  _bench_pattern("altwide", "w-1024"),
                                  {}, 1, tmp).get(_ad.FORM_PLAIN)
+        dk177 = os.path.join(tmp, "w1024-auto-k177")
+        os.makedirs(dk177, exist_ok=True)
+        prk177 = run([adapter.pin_binary(), "-p", "rx", "--features", "all",
+                      "-o", os.path.join(dk177, "artifact.c"), "--pattern",
+                      _bench_pattern("altwide", "w-1024").decode("latin-1")],
+                     timeout=300)
+        _k177h = ""
+        for _f in ("artifact.c", "artifact.h"):
+            try:
+                with open(os.path.join(dk177, _f), errors="replace") as _fh:
+                    _k177h += _fh.read()
+            except OSError:
+                pass
+        auto1024_k177 = (prk177.returncode == 0
+                         and '#define RX_ENGINE "vm"' in _k177h
+                         and '#define RX_ENGINE_SEL "size-cap-retry"' in _k177h
+                         and 'RX_ENGINE_WHY "dfa over the emitted-size cap' in _k177h)
+        (ok if auto1024_k177 else bad)(
+            "altwide [B154] K177: auto w-1024 (refused at d6c5e71a5) DECLINES to the VM (size-cap-retry, emitted-size-cap WHY)",
+            "rc %d %r" % (prk177.returncode, prk177.stderr[-120:]))
+        adapter.prepare("pcrec-auto", tmp)
         cr512auto = adapter.compile("pcrec-auto", "b42-wall-w512-auto",
                                     _bench_pattern("altwide", "w-512"),
                                     {}, 1, tmp).get(_ad.FORM_PLAIN)
@@ -7178,8 +7231,8 @@ def check_mechanism_stamps():
         chain2048_ref = (pr2048.returncode != 0 and "limit 500000" in pr2048.stderr)
         if (auto1024_ref and auto512_ok and vm1024_ok and vm2048_ref
                 and chain1024_ok and chain2048_ref):
-            ok("altwide refusal boundary BY ROUTE ([B108]: the VM wall MOVED to 1024<w<=2048 on BOTH the island and the -fno-alt-island chain -- S2a's per-branch literal-run collapse; DFA wall unchanged at 512<w<=1024)",
-               "auto w-1024: %s; auto w-512: engine_sel=%s; vm w-1024: %s "
+            ok("altwide refusal boundary BY ROUTE ([B108]: the VM wall MOVED to 1024<w<=2048 on BOTH the island and the -fno-alt-island chain -- S2a's per-branch literal-run collapse; DFA wall unchanged at 512<w<=1024, read on the forced-DFA route since [B154] K177)",
+               "dfa w-1024: %s; auto w-512: engine_sel=%s; vm w-1024: %s "
                "(code %s); vm w-2048: %s; chain w-1024 rc %d; chain w-2048 rc %d"
                % ((cr1024.diagnostic or "")[:70],
                   cr512auto.engine_metadata.get("engine_sel"),
@@ -8864,8 +8917,16 @@ def _committed_at_any_pin(committed, block):
 #: refusal-boundary check elsewhere in this file) is untouched, since
 #: S2a is a VM-only mechanism -- which is also why the auto arm's rung
 #: (`w-1024`) did not need to move at this pin.
+#:
+#: THE AUTO ARM MOVED FROM `w-1024` TO `w-2048` AT 6a59f8296 ([B154], pcrec
+#: K177, NOT an abi event): under auto a DFA over the emitted-size cap now
+#: DECLINES to the VM, and `w-1024`'s VM (489,024 code bytes) fits under the
+#: 500,000 code cap, so `pcrec-auto` COMPILES it (vm / size-cap-retry) and
+#: the premise failed. `w-2048` still refuses under `pcrec-auto` (its VM is
+#: over the code cap too) and compiles under the 8 MiB raise as the DFA
+#: (2,382,302 B; census docs/dev/measurements/2026-12-08-b154prep-census.txt).
 _CAP_PAIRS = (("pcrec-vm-bigcap", "pcrec-vm", "w-2048"),
-              ("pcrec-auto-bigcap", "pcrec-auto", "w-1024"))
+              ("pcrec-auto-bigcap", "pcrec-auto", "w-2048"))
 
 
 class _ArgvSpy:
@@ -10516,10 +10577,21 @@ def check_encoding_axis():
                 blocks[tid] = pcrec.describe(tid, tmp)
             live = blocks[tid].get("config_extra")
             n += 1
-            # [B120] (2026-10-01): a LATER `-utf8` config (the nohybreseed
-            # and clang+utf8 siblings) obeys the same rule as the four U2
-            # ones -- `utf8` composed LAST onto the frozen four parts.
-            if tid in _B77U2_NEW or cfg.get("encoding_extra") == "utf8":
+            # [B154] (2026-12-08): a `compiler` config (pcrec-harness + its
+            # lever) composes the encoding part (if any) and then
+            # `harness-<lever>` LAST onto the frozen four parts. Every config
+            # WITHOUT the key reads compiler_extra None and falls through to
+            # the arms below unchanged.
+            if cfg.get("compiler_extra"):
+                want = mod.compose_config_extra(frozen, cfg.get("encoding_extra"),
+                                                cfg["compiler_extra"])
+                if (live != want or cfg.get("compiler") != "pcrec-harness"
+                        or not cfg["compiler_extra"].startswith("harness-")):
+                    offenders.append("%s: compiler %r compiler_extra %r, "
+                                     "config_extra %r (want %r)"
+                                     % (tid, cfg.get("compiler"),
+                                        cfg.get("compiler_extra"), live, want))
+            elif tid in _B77U2_NEW or cfg.get("encoding_extra") == "utf8":
                 want = mod.compose_config_extra(frozen, "utf8")
                 if cfg.get("encoding_extra") != "utf8" or live != want:
                     offenders.append("%s: encoding_extra %r, config_extra %r "
@@ -12945,8 +13017,8 @@ def check_b135s3_stamps():
 
 
 def check_b135_two_pin_window():
-    """[B135] the TWO-PIN WINDOW mechanism ([B152]: canonical d6c5e71a5, the
-    one also_pin cb32eda28; 614d45eb3, 9ae59f5d4, 6b2dbd3e, 00c97769 and b8337c33
+    """[B135] the TWO-PIN WINDOW mechanism ([B154]: canonical 6a59f8296, the
+    one also_pin d6c5e71a5; cb32eda28, 614d45eb3, 9ae59f5d4, 6b2dbd3e, 00c97769 and b8337c33
     left the allowlist and are refused BY NAME): one process selects a15fb77b
     (configs.toml `also_pins`) through $PCRECBENCH_PCREC_PIN, the other
     keeps the canonical pin; the override is refused BY NAME when it names
@@ -12970,18 +13042,18 @@ def check_b135_two_pin_window():
         os.environ.pop(env, None)
         os.environ.pop("CC", None)
         canon = adapter.pin()
-        os.environ[env] = "cb32eda28"
+        os.environ[env] = "d6c5e71a5"
         before = adapter.pin()
         os.environ[env] = canon
         same = adapter.pin()
-        if (canon, before, same) == ("d6c5e71a5", "cb32eda28", "d6c5e71a5"):
+        if (canon, before, same) == ("6a59f8296", "d6c5e71a5", "6a59f8296"):
             ok("b135 two-pin: the override selects an also_pin, the canonical "
                "value is a no-op", "%s / %s / %s" % (canon, before, same))
         else:
             bad("b135 two-pin: the override selects an also_pin",
                 "canonical %r, override %r, override==canonical %r"
                 % (canon, before, same))
-        for retired in ("b8337c33", "00c97769", "6b2dbd3e", "9ae59f5d4", "614d45eb3"):
+        for retired in ("b8337c33", "00c97769", "6b2dbd3e", "9ae59f5d4", "614d45eb3", "cb32eda28"):
             os.environ[env] = retired
             try:
                 adapter.pin()
@@ -13009,7 +13081,7 @@ def check_b135_two_pin_window():
         # distinct ids, one config
         ids, shas = {}, {}
         drv = os.path.join(tmp, "pcrec_driver")
-        for tag, pin in (("before", "cb32eda28"), ("after", "d6c5e71a5")):
+        for tag, pin in (("before", "d6c5e71a5"), ("after", "6a59f8296")):
             os.environ[env] = pin
             adapter.prepare("pcrec-auto", tmp)
             blk = adapter.describe("pcrec-auto", tmp)
@@ -13018,9 +13090,9 @@ def check_b135_two_pin_window():
             if not blk.get("engine_commit", "").startswith(pin):
                 bad("b135 two-pin: describe() names the selected pin",
                     "engine_commit %r for pin %s" % (blk.get("engine_commit"), pin))
-        if ids["before"] != ids["after"] and "cb32eda28" in ids["before"] \
-                and "d6c5e71a5" in ids["after"] \
-                and ids["before"].replace("cb32eda28", "d6c5e71a5") == ids["after"]:
+        if ids["before"] != ids["after"] and "d6c5e71a5" in ids["before"] \
+                and "6a59f8296" in ids["after"] \
+                and ids["before"].replace("d6c5e71a5", "6a59f8296") == ids["after"]:
             ok("b135 two-pin: the two pins derive DISTINCT testee_ids that "
                "differ in the pin alone", "%s / %s" % (ids["before"], ids["after"]))
         else:
@@ -14056,6 +14128,139 @@ def check_b152_stamps():
                 bad("b152: %s" % label, "got/want %r" % (wrong,))
             else:
                 ok("b152: %s" % label, ", ".join("%s=%s" % kv for kv in sorted(want.items())))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def check_b154_stamps():
+    """[B154] (pin 6a59f8296, abi 114; abi 113 [K175] + 114 K178 over
+    d6c5e71a5; inbox I-181). Five arms:
+      (1) K178 BY VALUE: `a$b` (never matches) under pcrec-auto reads
+          `engine` dfa / `dfa_scan` `empty` -- the never-match run walk's
+          own witness; `ab` the control (not `empty`).
+      (2) THE U3 LEVER through the real adapter: `(?<!ab)c` under pcrec-auto
+          is a VM hybrid, under pcrec-auto-lookprod (pcrec-harness
+          --harness=product) a DFA -- the lever moves it; the lookaround-free
+          `abc` is program-identical across the two (v3), the lever touching
+          lookarounds only.
+      (3) I-181's IDENTITY CONTROL: default `pcrec` == `pcrec-harness
+          --harness=product -fno-long-lookaround-dfa` BYTE FOR BYTE on the
+          witness (same basename in separate dirs); the lever arm without the
+          deny DIFFERS (the comparator can fail).
+      (4) THE COMPILER AXIS refuses BY NAME: an unknown `compiler`, a bare
+          `--harness` (two tokens), `--harness=` on a config with no
+          `compiler = "pcrec-harness"`, and a harness config with no lever;
+          the shipped lookprod config is accepted (the control).
+      (5) K177 (a non-abi decline): utf8 prp-l-anchored under pcrec-auto-utf8
+          compiles as vm / size-cap-retry / RX_ENGINE_WHY "dfa over the
+          emitted-size cap" with no prefilter WHY (refused at d6c5e71a5);
+          pcrec-vm-utf8 the control."""
+    print("-- [B154]: K178 empty, the U3 lever (pcrec-harness), the identity control, the compiler axis --")
+    try:
+        adapter = _ad.discover()["pcrec"]
+    except KeyError:
+        bad("b154 stamps", "no pcrec adapter")
+        return
+    mod = _pcrec_adapter_module()
+    tmp = tempfile.mkdtemp(prefix="pcrecbench-b154-")
+    try:
+        def comp(tid, label, pattern):
+            adapter.prepare(tid, tmp)
+            pid = re.sub(r"[^A-Za-z0-9]+", "-", label).strip("-")[:40]
+            return adapter.compile(tid, pid, pattern, {}, 1, tmp).get(_ad.FORM_PLAIN)
+        # (1) K178
+        for label, pat, want_empty in (("k178 a$b", b"a$b", True), ("k178 control ab", b"ab", False)):
+            cr = comp("pcrec-auto", label, pat)
+            em = cr.engine_metadata or {}
+            got = (cr.outcome == "compiled" and em.get("engine") == "dfa"
+                   and (em.get("dfa_scan") == "empty") == want_empty)
+            (ok if got else bad)("b154: %s -> dfa_scan %s" % (label, "empty" if want_empty else "not empty"),
+                                 "%s engine=%s dfa_scan=%s" % (cr.outcome, em.get("engine"), em.get("dfa_scan")))
+        # (5) K177 (pcrec 37f47e4aa, NOT an abi event): an auto DFA over the
+        # emitted-size cap DECLINES to the VM (rung `decline-dfa-size`) where
+        # d6c5e71a5 refused it -- the census's refusal movers. Witness bench/utf8
+        # prp-l-anchored `^\p{L}{4}$` under pcrec-auto-utf8 (d6c5e71a5: "pattern too
+        # large: 1491869 bytes"); through the adapter it must pass the size-cap-retry
+        # consistency check's K177 disjunct; forced VM the control (`selected`).
+        for tid, want in (("pcrec-auto-utf8", "size-cap-retry"), ("pcrec-vm-utf8", "forced")):
+            cr = comp(tid, "k177 " + tid, b"^\\p{L}{4}$")
+            em = cr.engine_metadata or {}
+            diag = cr.diagnostic or ""     # RX_ENGINE_WHY rides the diagnostic
+            why = diag.split("RX_ENGINE_WHY: ", 1)[1] if "RX_ENGINE_WHY: " in diag else ""
+            got = (cr.outcome == "compiled" and em.get("engine") == "vm"
+                   and em.get("engine_sel") == want
+                   and (want != "size-cap-retry"
+                        or (why.startswith("dfa over the emitted-size cap")
+                            and em.get("vm_prefilter") in (None, "none")
+                            and em.get("vm_prefilter_why") is None)))
+            (ok if got else bad)("b154: K177 %s ^\\p{L}{4}$ -> vm / %s" % (tid, want),
+                                 "%s engine=%s sel=%s why=%r pf=%s pwhy=%s" % (
+                                     cr.outcome, em.get("engine"), em.get("engine_sel"), why[:60],
+                                     em.get("vm_prefilter"), em.get("vm_prefilter_why")))
+        # (2) the lever through the adapter
+        d = comp("pcrec-auto", "lever default", b"(?<!ab)c")
+        l = comp("pcrec-auto-lookprod", "lever lookprod", b"(?<!ab)c")
+        de, le = d.engine_metadata or {}, l.engine_metadata or {}
+        if d.outcome == l.outcome == "compiled" and de.get("engine") == "vm" and le.get("engine") == "dfa":
+            ok("b154: the U3 lever moves (?<!ab)c vm -> dfa",
+               "default vm (%s), lookprod dfa scan=%s" % (de.get("engine_sel"), le.get("dfa_scan")))
+        else:
+            bad("b154: the U3 lever moves (?<!ab)c vm -> dfa",
+                "%s/%s %s/%s" % (d.outcome, l.outcome, de.get("engine"), le.get("engine")))
+        a = comp("pcrec-auto", "noloook default", b"abc")
+        b = comp("pcrec-auto-lookprod", "nolook lookprod", b"abc")
+        av3 = (a.engine_metadata or {}).get("program_sha256_v3")
+        bv3 = (b.engine_metadata or {}).get("program_sha256_v3")
+        if av3 and av3 == bv3:
+            ok("b154: a lookaround-free pattern is program-identical (v3) under the lever", av3[:16])
+        else:
+            bad("b154: a lookaround-free pattern is program-identical (v3) under the lever",
+                "%r vs %r" % (av3, bv3))
+        # (3) the identity control, raw binaries
+        pin = adapter.pin()
+        # pin.sh --path resolves the MAIN tree's build/ from a worktree too
+        pp = run([_pcrec_adapter_module().PIN_SH, "--path", pin], timeout=60)
+        bdir = os.path.dirname(pp.stdout.strip())
+        texts = {}
+        for arm, binary, extra in (("default", "pcrec", []),
+                                   ("leverdeny", "pcrec-harness", ["--harness=product", "-fno-long-lookaround-dfa"]),
+                                   ("lever", "pcrec-harness", ["--harness=product"])):
+            dd = os.path.join(tmp, "id-" + arm)
+            os.makedirs(dd)
+            r = subprocess.run([os.path.join(bdir, binary), "-p", "rx", "-fcomments", "--features", "all"]
+                               + extra + ["-o", os.path.join(dd, "a.c"), "--pattern", "(?<!ab)c"],
+                               capture_output=True, timeout=120)
+            texts[arm] = b"" if r.returncode else b"".join(
+                open(os.path.join(dd, f), "rb").read() for f in ("a.c", "a.h")
+                if os.path.exists(os.path.join(dd, f)))
+        if texts["default"] and texts["default"] == texts["leverdeny"] and texts["lever"] != texts["default"]:
+            ok("b154: default pcrec == pcrec-harness --harness=product -fno-long-lookaround-dfa byte for byte",
+               "%d B; the lever arm alone differs (the control)" % len(texts["default"]))
+        else:
+            bad("b154: the I-181 identity control",
+                "default %d B, leverdeny %d B, equal=%s; lever equal=%s"
+                % (len(texts["default"]), len(texts["leverdeny"]),
+                   texts["default"] == texts["leverdeny"], texts["lever"] == texts["default"]))
+        # (4) the compiler axis
+        base = {"engine_mode": "auto", "captures": "on"}
+        for label, cfg, flags, needle in (
+                ("unknown compiler", dict(base, compiler="pcrec-foo"), ["--harness=product"], "is not one of"),
+                ("bare --harness", dict(base, compiler="pcrec-harness"), ["--harness", "product"], "one token"),
+                ("lever without compiler", dict(base), ["--harness=product"], "exist only in"),
+                ("harness without lever", dict(base, compiler="pcrec-harness"), [], "exactly ONE")):
+            try:
+                mod.effective_compiler("x-" + label.replace(" ", "-"), cfg, flags)
+                bad("b154: the compiler axis refuses %s BY NAME" % label, "accepted")
+            except _ad.AdapterError as e:
+                (ok if needle in str(e) else bad)("b154: the compiler axis refuses %s BY NAME" % label,
+                                                  str(e)[:110])
+        try:
+            got = mod.effective_compiler("pcrec-auto-lookprod", dict(base, compiler="pcrec-harness"),
+                                         ["--features", "all", "--harness=product"])
+            (ok if got == ("pcrec-harness", "harness-product") else bad)(
+                "b154: the shipped lookprod shape is accepted (the control)", repr(got))
+        except _ad.AdapterError as e:
+            bad("b154: the shipped lookprod shape is accepted (the control)", str(e)[:200])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -19622,6 +19827,7 @@ def main():
     check_b147_stamps()
     check_b149_stamps()
     check_b152_stamps()
+    check_b154_stamps()
     check_b135_two_pin_window()
     check_list_axes_registry()
     check_list_definitions_registry()

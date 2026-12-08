@@ -74,7 +74,7 @@
 # still an environment dimension"): on a `-clang` testee it still reads gcc,
 # and the artifact's compiler is read off `testee.build_flags` /
 # `testee_id`. Flagged for the schema panel, not worked around here.
-pin = "d6c5e71a5"
+pin = "6a59f8296"
 
 # [B135] A SECOND pin measurable in the same window. `pin` is the canonical
 # one; a process selects one of these with $PCRECBENCH_PCREC_PIN (adapter.py
@@ -118,7 +118,13 @@ pin = "d6c5e71a5"
 # name). NOTE for the manager: tools/check_calls.py's K134 flip row runs a
 # child under PCRECBENCH_PCREC_PIN=614d45eb3 and needs re-aiming (lane
 # b152prep report, OWED to the post-window `make check`).
-also_pins = ["cb32eda28"]
+# [B154] (2026-12-08): the canonical pin ADVANCED d6c5e71a5 -> 6a59f8296 (abi
+# 114, the whole roster, inbox I-181; TWO abi steps 113 [K175] / 114 [K178],
+# plus U3 steps 1-2 which are lever-only) and the list became [d6c5e71a5]: the
+# BEFORE of both steps and the last window's pin (O-122). cb32eda28 LEAVES the
+# allowlist (the BEFORE of nothing here; its build stays on disk,
+# `testee@cb32eda28` is refused by name).
+also_pins = ["d6c5e71a5"]
 
 [testees.pcrec-auto]
 engine_mode = "auto"
@@ -1125,3 +1131,33 @@ callout_spelling = "inline"
 flags = ["--features", "all", "--engine=vm", "--allow-code=c"]
 unusual_only = true
 description = "pcrec-vm's inline callout arm: the VM forced, the callee C bodies in sha256-pinned .rxt fragment blocks (--allow-code=c --include-block) -- bench/unusual only ([B148] inline arm)"
+
+# [B154] (pin 6a59f8296, inbox I-181, pcrec docs/design/checkers.md "The bench:
+# the mover cells, the twin, the verdict rule"): U3's MOVED arm. The compiler
+# is the pin build's TEST binary `pcrec-harness` with the lever
+# `--harness=product` (a lookaround the one-character context node does not
+# take becomes a checker product in the DFA). Its VM twin is the default
+# `pcrec-auto` at the same pin. `compiler` + the ONE `--harness=` flag are
+# tied (adapter.effective_compiler); `config_extra` gains `harness-product`
+# LAST. Not on bench/capability's roster (EXCLUDED_TESTEES: a lever, not a
+# product config).
+[testees.pcrec-auto-lookprod]
+engine_mode = "auto"
+captures = "on"
+compiler = "pcrec-harness"
+flags = ["--features", "all", "--harness=product"]
+description = "U3's moved arm: pcrec-auto compiled by the pin build's pcrec-harness with --harness=product (the lookaround DFA, a test lever until U3 step 4) ([B154])"
+
+[testees.pcrec-auto-lookprod-norevend]
+engine_mode = "auto"
+captures = "on"
+compiler = "pcrec-harness"
+flags = ["--features", "all", "-fno-rev-end", "--harness=product"]
+description = "pcrec-auto-lookprod with [OPT-REVEND]'s reverse-from-end locate denied (-fno-rev-end, bit 52): the rev-end movers' second lever arm ([B154])"
+
+[testees.pcrec-auto-lookprod-utf8]
+engine_mode = "auto"
+captures = "on"
+compiler = "pcrec-harness"
+flags = ["--features", "all", "-e", "utf8", "--harness=product"]
+description = "pcrec-auto-lookprod's -e utf8 sibling, for bench/utf8 asr-lb-varwidth / asr-lb-neg ([B154])"
