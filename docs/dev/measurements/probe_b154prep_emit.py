@@ -18,6 +18,16 @@ on the signatures `-` (pcrec-auto) and `-e utf8` (pcrec-auto-utf8), plus
 I-181's claim: == the default `pcrec` byte for byte), and on `-` the lever
 with `-fno-rev-end` (arm `levernorevend`).
 
+LEVER SCOPE: the lever touches lookarounds only, so the arms run on every
+pattern of the sets the lookprod testees are chartered for (syntax, utf8)
+and on every LOOKAROUND-bearing pattern (`(?=`, `(?!`, `(?<=`, `(?<!`) of
+every other set -- not on altwide/bounded's lookaround-free wide rungs,
+whose auto compiles are the census's cost (10-40 s each).
+
+ORDER + RESUME: sets run cheapest first (altwide last), and rows already in
+OUTDIR/index.tsv are kept and skipped (the first run was stopped once to
+apply the two changes above; nothing it wrote is discarded).
+
 Compile-only, no gcc, no timing; every output file is written under the
 same basename (a.c/a.h) so a byte compare is meaningful. Step 2
 (probe_b154prep_census.py) reads OUTDIR.
@@ -58,6 +68,8 @@ def signatures():
         if a.is_local(t):
             continue
         c = a.config(t)
+        if c.get("compiler", "pcrec") != "pcrec":
+            continue        # [B154] the lookprod testees ARE the lever arms below
         sig.setdefault(tuple(c["flags"]), []).append(t)
     out = {}
     for flags, tids in sig.items():
@@ -67,9 +79,21 @@ def signatures():
     return out
 
 
+LOOK = (b"(?=", b"(?!", b"(?<=", b"(?<!")
+LEVER_SETS = ("syntax", "utf8")
+SET_ORDER = ("email", "loglines", "litrun", "sentinel", "subst", "unusual", "syntax",
+             "utf8", "capability", "bounded", "altwide")
+
+
+def has_look(text):
+    return any(k in bytes(text) for k in LOOK)
+
+
 def population(sigs):
     jobs = []
-    for setname, _path in _sc.subbench_dirs():
+    dirs = dict(_sc.subbench_dirs())
+    order = [s for s in SET_ORDER if s in dirs] + sorted(s for s in dirs if s not in SET_ORDER)
+    for setname in order:
         sb = _sb.find(setname)
         senc = getattr(sb, "encoding", "byte")
         for p in sb.patterns:
@@ -80,6 +104,8 @@ def population(sigs):
                 if enc != senc:
                     continue
                 arms = LEVER_SIGS.get(tuple(flags[2:]), {})
+                if setname not in LEVER_SETS and not has_look(text):
+                    arms = {}
                 for form, t in forms:
                     jobs.append((sb.id, p.name, sname, form, flags, t, arms))
     return jobs
@@ -135,17 +161,28 @@ def main():
         for n, (flags, tids, enc) in sorted(sigs.items()):
             fh.write("%s\t%s\t%s\t%s\n" % (n, enc, " ".join(flags), ",".join(tids)))
     jobs = population(sigs)
-    print("jobs=%d signatures=%d" % (len(jobs), len(sigs)), flush=True)
+    idx = os.path.join(OUT, "index.tsv")
+    have = set()
+    if os.path.exists(idx):
+        with open(idx) as fh:
+            for ln in fh.read().splitlines()[1:]:
+                c = ln.split("\t")
+                if len(c) == 6:
+                    have.add(c[4])
+    todo = [j for j in jobs if "%s__%s__%s__%s" % (j[0].replace("@", "-"), j[1], j[2], j[3]) not in have]
+    print("jobs=%d signatures=%d resumed=%d todo=%d" % (len(jobs), len(sigs), len(have), len(todo)), flush=True)
     done = 0
-    with open(os.path.join(OUT, "index.tsv"), "w") as fh, \
+    new = not os.path.exists(idx)
+    with open(idx, "a") as fh, \
             cf.ProcessPoolExecutor(int(os.environ.get("B154_JOBS", "2"))) as ex:
-        fh.write("set\tpattern\tsig\tform\tkey\tsizes\n")
-        for r in ex.map(one, jobs, chunksize=4):
+        if new:
+            fh.write("set\tpattern\tsig\tform\tkey\tsizes\n")
+        for r in ex.map(one, todo, chunksize=1):
             fh.write("\t".join(r) + "\n")
             done += 1
+            fh.flush()
             if done % 500 == 0:
-                print("progress %d/%d" % (done, len(jobs)), flush=True)
-                fh.flush()
+                print("progress %d/%d" % (done, len(todo)), flush=True)
     print("rows=%d" % done)
 
 

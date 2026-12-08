@@ -1,0 +1,39 @@
+# 2026-12-08-b154prep-movers.txt -- [B154] lane b154prep, inbox I-181: the U3 mover table (probe_b154prep_movers.py), compile-only at 6a59f8296
+# def = pcrec default; lev = pcrec-harness --harness=product; norev = lever + -fno-rev-end; deny = lever + -fno-long-lookaround-dfa (must equal def byte for byte); bytes = emit:code (pcrec's own --warn-emit-bytes=1)
+# pcrec /home/pcrec/projects/pcrec-bench/build/pcrec-6a59f8296/build/pcrec / pcrec-harness /home/pcrec/projects/pcrec-bench/build/pcrec-6a59f8296/build/pcrec-harness (pin 6a59f8296); plain form; `--features all` as the adapter
+== bench lookaround patterns
+syntax lka-neg item(?! done)                 MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=26828:25007 lev=23398:17226 deny==def:byte-identical
+syntax lka-pos item(?= done)                 MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=27421:25600 lev=23201:17949 deny==def:byte-identical
+syntax lka-nonatomic (?*item)item            MOVES     def="vm"/"unanchored" lev="dfa"/"cover"/"attempt-start" sel="selected" norev="dfa"/"cover" bytes def=26362:24541 lev=16751:14711 deny==def:byte-identical
+syntax lkb-neg (?<!item )done                MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=28226:26405 lev=23644:16392 deny==def:byte-identical
+utf8 asr-lb-varwidth (?<=a|é)x               MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=29585:27923 lev=23658:17471 deny==def:byte-identical
+utf8 asr-lb-neg (?<!日)本                      MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=30821:29076 lev=23244:18220 deny==def:byte-identical
+== the eight rev-end movers (byte)
+(?<=ab)c*\z                                  MOVES     def="vm"/- lev="dfa"/"rev-end"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=24092:24092 lev=27645:20677 deny==def:byte-identical
+(?<!ab)c*\z                                  MOVES     def="vm"/- lev="dfa"/"rev-end"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=22776:22776 lev=27607:20229 deny==def:byte-identical
+(?<!b\n)c*$                                  MOVES     def="vm"/- lev="dfa"/"rev-end"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=22851:22851 lev=27961:20583 deny==def:byte-identical
+[ab]+(?<=ab)$                                MOVES     def="vm"/"rev-end" lev="dfa"/"rev-end"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=28362:26680 lev=22187:17273 deny==def:byte-identical
+[ab]+(?<!ab)$                                MOVES     def="vm"/"rev-end" lev="dfa"/"rev-end"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=28396:26714 lev=22713:17526 deny==def:byte-identical
+c$|\Z\w(?<=\nb)$                             MOVES     def="vm"/"rev-end" lev="dfa"/"rev-end"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=27908:25933 lev=21647:16140 deny==def:byte-identical
+-?(?:(?=)|)$                                 MOVES     def="vm"/- lev="dfa"/"rev-end"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=22568:22568 lev=22845:17590 deny==def:byte-identical
+\w{1,2}(?:(?=)|)$                            MOVES     def="vm"/"rev-end" lev="dfa"/"rev-end"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=27332:25399 lev=18932:15405 deny==def:byte-identical
+== (?<=(?s).{R})x
+(?<=(?s).{16})x                              MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=27345:25683 lev=22949:16452 deny==def:byte-identical
+(?<=(?s).{32})x                              MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=27345:25683 lev=23561:16452 deny==def:byte-identical
+(?<=(?s).{64})x                              MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=27345:25683 lev=24853:16454 deny==def:byte-identical
+largest R <= 64 the lever admits: 64   (R=64 lever engine "dfa")
+== growers
+(?<!x{300})c+                                MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=28411:26753 lev=129947:19677 deny==def:byte-identical
+(?<=a{300})c+                                MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=28375:26717 lev=74634:19221 deny==def:byte-identical
+(?<=abcdefghijklmnopqrstuvwxyz0123456789)!   MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"end-minus-width" sel="selected" norev="dfa"/"unanchored" bytes def=26447:24785 lev=49829:15999 deny==def:byte-identical
+(?<=ab{64})b*                                MOVES     def="vm"/- lev="dfa"/"unanchored"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=24924:24924 lev=144100:24785 deny==def:byte-identical
+== layered composed k=4
+(?<=[a-z]{3})(?<!x[0-9])[a-z0-9]{2,6}(?=[a-z MOVES     def="vm"/"unanchored" lev="dfa"/"unanchored"/"reverse-pass" sel="selected" norev="dfa"/"unanchored" bytes def=45706:34624 lev=74833:20040 deny==def:byte-identical
+== K178 never-match witnesses (default pcrec, abi 114)
+a$b        engine="dfa" dfa_scan="empty" sel="selected" bytes=12210:12210
+^a$b       engine="dfa" dfa_scan="empty" sel="selected" bytes=12193:12193
+$a         engine="dfa" dfa_scan="empty" sel="selected" bytes=12209:12209
+\Aa\zb     engine="dfa" dfa_scan="empty" sel="selected" bytes=12197:12197
+a\Zb       engine="dfa" dfa_scan="empty" sel="selected" bytes=12212:12212
+(?m)a$b    engine="dfa" dfa_scan="empty" sel="selected" bytes=12215:12215
+DONE rc=0

@@ -6005,7 +6005,21 @@ class Adapter(_ad.Adapter):
                               and lang is None
                               and pwhy is not None
                               and pwhy.startswith("size cap retry"))
-            vm_arm_ok = vm_arm_survived or vm_arm_dropped
+            # [B154] (pin 6a59f8296; pcrec K177, 37f47e4aa, NOT an abi
+            # event): under --engine=auto a DFA still over the
+            # emitted-size cap after the drop ladder DECLINES to the VM
+            # (fit_rungs row `decline-dfa-size`, limits 8.4 rung 4b) where
+            # d6c5e71a5 refused the pattern. The artifact reads engine vm /
+            # prefilter none / no language / no _VM_PREFILTER_WHY, with
+            # RX_ENGINE_WHY "dfa over the emitted-size cap: N bytes (limit
+            # CAP) ..." -- MEASURED on altwide w-1024 plain (pcrec-auto)
+            # and utf8 prp-l-anchored (the -utf8 auto/nocaps configs), the
+            # census's nine refusal movers.
+            ewhy = meta.get("engine_why") or ""
+            vm_arm_k177 = (engine == "vm" and macro_vm_pf == "none"
+                           and lang is None and pwhy is None
+                           and ewhy.startswith("dfa over the emitted-size cap"))
+            vm_arm_ok = vm_arm_survived or vm_arm_dropped or vm_arm_k177
             dfa_table_val = meta.get("dfa_table")
             dfa_arm_ok = (engine == "dfa" and macro_vm_pf is None
                           and lang is None
