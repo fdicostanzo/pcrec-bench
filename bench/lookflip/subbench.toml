@@ -1,0 +1,198 @@
+# The lookflip sub-bench SIDECAR (harness contract 2, requirements 5). Fields
+# only, no grammar. The pattern blocks below mirror gen_patterns.py's TABLE.
+
+id = "lookflip"
+version = "0.1"
+objective_kind = "hazard"
+objective = """\
+How an engine pays for LOOK-AROUND whose answer depends on bytes far from \
+the candidate start: look-behinds anchored to the END of the subject, a \
+look-behind with a large reach under find-all, counted look-behinds that \
+grow with the count, and a layered composition of four assertions. Each \
+shape is given real matches and near-misses, so a mechanism that wins on \
+one ending or run length is read against the one that just misses."""
+description = """\
+Fifteen patterns. EIGHT END-ANCHORED members (`end-*`): look-behind / \
+negative look-behind before an end anchor, `\\z`, `$` and `\\Z` forms, and \
+two empty-alternation tails. ONE LARGE-REACH DENSE FIND-ALL \
+(`reach-dense`, `(?<=(?s).{R})x`, R a generator parameter, 64). FOUR \
+GROWERS (`grow-*`): counted look-behinds of 300, a 36-byte literal \
+look-behind, and `(?<=ab{64})b*`. ONE LAYERED composed look-around \
+(`layered-k4`). Plus the floor (`#`). 48 short subjects (long lines whose \
+last bytes decide the end-anchored members, [ab] runs, the reach boundary, \
+count-1/count/count+1 runs, identifier text) and 9 throughput subjects \
+(2.6 MB). The set is engine-neutral: the patterns are ordinary PCRE. See \
+NOTES.md for why each row exists."""
+
+regimes = ["search_short", "throughput"]
+
+[[patterns]]
+name = "end-lb-c-z"
+file = "patterns/end-lb-c-z.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "end-anchored", "lookbehind"]
+role = "member"
+
+[[patterns]]
+name = "end-nlb-c-z"
+file = "patterns/end-nlb-c-z.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "end-anchored", "neg-lookbehind"]
+role = "member"
+
+[[patterns]]
+name = "end-nlb-nl-c-dollar"
+file = "patterns/end-nlb-nl-c-dollar.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "end-anchored", "neg-lookbehind", "dollar"]
+role = "member"
+
+[[patterns]]
+name = "end-ab-lb-dollar"
+file = "patterns/end-ab-lb-dollar.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "end-anchored", "lookbehind", "class-run"]
+role = "member"
+
+[[patterns]]
+name = "end-ab-nlb-dollar"
+file = "patterns/end-ab-nlb-dollar.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "end-anchored", "neg-lookbehind", "class-run"]
+role = "member"
+
+[[patterns]]
+name = "end-alt-z-lb"
+file = "patterns/end-alt-z-lb.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "end-anchored", "lookbehind", "alternation"]
+role = "member"
+
+[[patterns]]
+name = "end-empty-alt-dash"
+file = "patterns/end-empty-alt-dash.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "end-anchored", "empty-alternation"]
+role = "member"
+
+[[patterns]]
+name = "end-empty-alt-w"
+file = "patterns/end-empty-alt-w.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "end-anchored", "empty-alternation"]
+role = "member"
+
+[[patterns]]
+name = "reach-dense"
+file = "patterns/reach-dense.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "reach", "lookbehind", "find-all"]
+role = "member"
+
+[[patterns]]
+name = "grow-nlb-x300"
+file = "patterns/grow-nlb-x300.rx"
+feature_tier = "base+assertions"
+hazard_class = "large-count"
+size_class = "small"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "grower", "neg-lookbehind"]
+role = "member"
+
+[[patterns]]
+name = "grow-lb-a300"
+file = "patterns/grow-lb-a300.rx"
+feature_tier = "base+assertions"
+hazard_class = "large-count"
+size_class = "small"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "grower", "lookbehind"]
+role = "member"
+
+[[patterns]]
+name = "grow-lb-alnum36"
+file = "patterns/grow-lb-alnum36.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "small"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "grower", "lookbehind", "literal-36"]
+role = "member"
+
+[[patterns]]
+name = "grow-lb-ab64"
+file = "patterns/grow-lb-ab64.rx"
+feature_tier = "base+assertions"
+hazard_class = "large-count"
+size_class = "small"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "grower", "lookbehind"]
+role = "member"
+
+[[patterns]]
+name = "layered-k4"
+file = "patterns/layered-k4.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "small"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "layered", "k4", "lookbehind", "lookahead"]
+role = "member"
+
+[[patterns]]
+name = "floor"
+file = "patterns/floor.rx"
+feature_tier = "base"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "floor", "control", "one-literal"]
+role = "floor"
+
+[subjects]
+generator = "gen_subjects.py"
+manifest = "manifest.tsv"
+throughput_generator = "gen_throughput_subjects.py"
+throughput_manifest = "manifest_throughput.tsv"
+# Every short subject is <= 900 B; every throughput subject is >= 1,536 B,
+# so 1024 splits the two manifests cleanly (no subject sits in both bands).
+short_search_max_bytes = 1024
+
+[expectations]
+file = "expectations.tsv"
+default_method = "libpcre2-differential"
+
+# No testee runs a VARIANT of any pattern: every adapter runs the canonical
+# text. No compile option is passed (each pattern carries its own flags inline).
+[testees.pcre2]
+options = {}
+
+[testees.pcrec]
+options = {}

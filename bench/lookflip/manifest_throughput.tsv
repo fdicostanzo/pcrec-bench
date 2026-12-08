@@ -1,0 +1,10 @@
+id	len	sha256	description	periodic
+tp-prose-end-ab-256k	262144	7cb19fc37f8b34950c7e6c68d8785200e52f95c7b4e97220f8a98d6a9f81e96c	256 KiB wrapped prose (~80 B lines), ends ab	no
+tp-prose-end-bnl-256k	262144	0555a074f772e07fd04fd72a91fc27903560d41e905fedcf105479798d81ccdc	256 KiB wrapped prose (~80 B lines), ends b + final newline	no
+tp-prose-end-dash-256k	262144	48b36a9ec9e6e76e5ddf92cd86ad84a8a9b83b6401f81020d3cead8b466bc4b4	256 KiB wrapped prose (~80 B lines), ends x-	no
+tp-abrun-ab-1536	1536	22c460c216ec6712c3161b30cab96d26d0f4800b004d4ed9606b93f9594a1237	1.5 KiB [ab]-only run, ends ab (under libpcre2's match limit)	no
+tp-abrun-ba-1536	1536	6153ee3db2ebc5f2abd44354502ac55d0b1ef36cc25ee58006c55c89ace46263	1.5 KiB [ab]-only run, ends ba (under libpcre2's match limit)	1535
+tp-reach-dense-1m	1048576	4547a97f0f850fc4697afe99841377dd72d960a5b31a8538d2a34b214d74f999	1 MiB: R filler bytes with no x, then x on ~1 of 4 bytes	no
+tp-reach-sparse-256k	262144	7b5ebdf0930c507725696efaefc6ba0a4c9be1699cf733845c4c7497f6f5bc51	256 KiB: x once per 1021 bytes (R filler bytes first)	no
+tp-grow-256k	262144	11f198d182aa7d5cf8f87b5c18dfe335135c17d181802d786954268cbfec7b7d	256 KiB prose, a grower motif (299/300/301 x or a runs + ccc, the 36-byte literal + !, a b{63,64,65} run) every ~2 KiB	no
+tp-layered-256k	262144	b9b891ae65c6bdf8af3c17934693326af8435bbfd547c58180ba4df441c2bbf2	256 KiB of identifier-ish tokens	no
