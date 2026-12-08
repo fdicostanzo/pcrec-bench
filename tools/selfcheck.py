@@ -6211,9 +6211,10 @@ def check_mechanism_stamps():
         em65 = cr65a.engine_metadata or {}
         if cr65a.outcome == "compiled" and em65.get("engine") == "vm" \
                 and em65.get("engine_sel") == "declined-nullable" \
-                and (em65.get("engine_why") or "").startswith("dfa overflowed: >131072 NFA states"):
+                and "RX_ENGINE_WHY: dfa overflowed: >131072 NFA states" in (cr65a.diagnostic or ""):
+            # (RX_ENGINE_WHY is the row's DIAGNOSTIC, never engine_metadata)
             ok("ledger: [B154] K179 -- under auto the 65535 rung DECLINES to the VM (declined-nullable, NFA-cap WHY)",
-               em65.get("engine_why"))
+               (cr65a.diagnostic or "")[:100])
         else:
             bad("ledger: [B154] K179 -- under auto the 65535 rung DECLINES to the VM (declined-nullable, NFA-cap WHY)",
                 "%s engine=%s sel=%s why=%r diag=%r" % (cr65a.outcome, em65.get("engine"),
@@ -14184,7 +14185,8 @@ def check_b154_stamps():
         for tid, want in (("pcrec-auto-utf8", "size-cap-retry"), ("pcrec-vm-utf8", "forced")):
             cr = comp(tid, "k177 " + tid, b"^\\p{L}{4}$")
             em = cr.engine_metadata or {}
-            why = em.get("engine_why") or ""
+            diag = cr.diagnostic or ""     # RX_ENGINE_WHY rides the diagnostic
+            why = diag.split("RX_ENGINE_WHY: ", 1)[1] if "RX_ENGINE_WHY: " in diag else ""
             got = (cr.outcome == "compiled" and em.get("engine") == "vm"
                    and em.get("engine_sel") == want
                    and (want != "size-cap-retry"

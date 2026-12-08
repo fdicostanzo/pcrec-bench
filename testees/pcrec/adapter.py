@@ -6015,7 +6015,9 @@ class Adapter(_ad.Adapter):
             # CAP) ..." -- MEASURED on altwide w-1024 plain (pcrec-auto)
             # and utf8 prp-l-anchored (the -utf8 auto/nocaps configs), the
             # census's nine refusal movers.
-            ewhy = meta.get("engine_why") or ""
+            # engine_why is the driver `info` pair (kept OUT of meta: an
+            # unindexed diagnostic, requirements 4.2), so read it there.
+            ewhy = info.get("engine_why") or ""
             vm_arm_k177 = (engine == "vm" and macro_vm_pf == "none"
                            and lang is None and pwhy is None
                            and ewhy.startswith("dfa over the emitted-size cap"))
