@@ -1,0 +1,49 @@
+id	len	sha256	description	periodic
+end-ab	402	e88c8b9522d098f1a8590a059eb7fdc1ea81c19c0427f78058b0be72a1883af6	400 B prose line, ends ab	no
+end-abccc	405	29f05074b1d9b367f25358e12228b8afc93706a8bc0799b11b0956cc90704624	400 B prose line, ends ab then a c run	no
+end-abccx	404	779ba12b982ea78db9daafb50726a0f49a6a15e0df90d961eb3469a2c5b76713	400 B prose line, ab then c run broken by a final x (near-miss)	no
+end-xb	401	25915966ac88538c370473a926ac3bc0a22fee1a8549ee2f3fb57ff75a2ddffc	400 B prose line, ends xb (b not preceded by a)	no
+end-ba	401	62e890624379c8ed5e1aff4f386aeb92a489bde8ffe11ffad86aca67e9b6a9c7	400 B prose line, ends ba (near-miss of ab)	400
+end-ccc	403	10402bc77d035c1ccee354c9c3a4ea14ecc4e04a2ac3b99e2a1de551b395211a	400 B prose line, ends in a c run not preceded by ab	no
+end-bccc	404	5ddb7de0f9d923fdc7f61172aa0c6075ae1a2e54598708840df621d79c7ba821	400 B prose line, ends b + c run	no
+end-ab-nl	403	fd35beda3319deb450246f3e81c3ae09dc90d7ab4b052640ab2e568beaf9e9a1	400 B prose line, ends ab + final newline	no
+end-b-nl	402	527314242ff54032b14ee2f14c79102428bcc82f63c3c17c9d685d73c10bf944	400 B prose line, ends b + final newline	no
+end-b-nl-ccc	404	2e7faa596be9bf4fe3acab58e6514799b0623a91854a9daa353964ff5a465118	400 B prose line, ends b, newline, c run	no
+end-nl-b	402	38b448ba64b456865a7a035a8dbbd22397f902b9e3c1b48a39d3b600baf28c61	400 B prose line, ends newline + b	no
+end-c	400	bc80d7cbafcb081018c242444236bd8d65fae28f99c12b2710f7ab964946b916	400 B prose line, ends in one c	no
+end-c-nl	402	411fa2e4fad0ff389090df7f36b5e8260a094179c5e05a74c6c95bab747e1224	400 B prose line, ends c + final newline	no
+end-dash	401	e00c03f051ff7d1087ee0e7f53028a04f3cc2064715cf16f7b31427235fa31b5	400 B prose line, ends in one dash	no
+end-dashdash	402	2b2adfe4c4d3a8396c1251ff58ef7a2ca2888d2debd9284a973d20ebf2e3088a	400 B prose line, ends in two dashes	no
+end-word	402	e7fab1dbea344734d05a9df77911d57fddb5162cf5058cc5dbd8604d86288502	400 B prose line, ends in a two-byte word	no
+end-space	401	03c7696c442ec7ffa766d0162f056abe6ea1438a1187b7394b3bcd6345ae448a	400 B prose line, ends in a space	no
+end-dot	401	abeb8e6cac5e50740353a5a5831c4f41d9fd46f7573b021e77a48de7909b5c36	400 B prose line, ends in punctuation	no
+end-nl	401	15c2fd8115bff9e82eb7d7baa6dff3b6c5143dcc837b156c30d4676c4fc30182	400 B prose line, ends in a bare final newline	no
+abrun-ab-256	256	deebe6a959ea31025541140598a7019905470dd1b6a1ab296f044e69c24c9bba	[ab]-only run, ends ab (match for the lookbehind forms)	253
+abrun-ba-256	256	74095ca98267c95c84fb7183aece0a2926ee1cecbefd9b888da7cd63b9aae868	[ab]-only run, ends ba (the quadratic failing form)	255
+abrun-ab-nl-256	256	97b3658ddf0c21bcbaa075343322ab600a1edfbb931b55ab2b7d460bfa20bd4d	[ab]-only run, ends ab + newline	no
+abrun-ba-900	900	6d94f6ac42f81aaba4ca37db9e2a324e374c71cbe4c477ade6bd9af616223efd	[ab]-only run, 900 B, ends ba	899
+abrun-alt-512	511	efcb02ccba6bf8e8085a83374a3c6ca53198f94d32d02a3da6755387acc5d268	512 B strictly alternating abab..a, ends ba	2
+reach-x-at-63	80	d8e7e67f7b18c7260674b67617e8129ee3a4dfd044cc28d23661aac3c707e747	x at offset R-1: only R-1 bytes behind it, no match	no
+reach-x-at-64	81	7112acedb0ef02bb2c3ed812816c6f6c3aac18233657fdba70e9ca877238050a	x at offset R: exactly R bytes behind it, the first match	no
+reach-nl-filler	81	91ec3bbcbba93e5f9a3f200c4cc4232b6ee57839c47a562dec10fe9bf2df639e	an embedded newline inside the R bytes ((?s) lets . cross it)	no
+reach-dense-512	512	74c53684ecb4d5f15828408eafaf4d8ceaf9672a995958e747b7b033574d987f	512 B, none for R bytes then x on ~3 of 4 bytes (dense find-all)	no
+reach-early-x-512	512	e5eacdf60265ea5669ac2178c8e9681bd39ad5472cc288ebcb5c4db81547c431	512 B, x only inside the first R-1 bytes (every one is a near-miss)	no
+grow-x299-c	368	9630584e30a126d0de1220984c8683f2550bd57ce915ad14f10a8e446c5d05b9	299 x's then ccc, for (?<!x{N}) c+	no
+grow-a299-c	368	d1084594b57e014c1b3b8540d058f33099414433ed72fd86adbbde0efd8a79c2	299 a's then ccc, for (?<=a{N}) c+	no
+grow-x300-c	369	15e1532d0bb1bcbda189fdfc98d89ebb0457c18e0154fbec02d5b972feb012c2	300 x's then ccc, for (?<!x{N}) c+	368
+grow-a300-c	369	c9facb0c03c46a7520d627a6e7cfb1d6b9134d49ba6ac62dcecd862937acdb9a	300 a's then ccc, for (?<=a{N}) c+	no
+grow-x301-c	369	271dd2b3df7cb52c7a2b0dcc87fadca494744a25c69a5842c3fe97e6ab7eb8a3	301 x's then ccc, for (?<!x{N}) c+	no
+grow-a301-c	370	e19a73efbe682c260e7f47f7a844a5519de1639ddeaf4d6f62d069cb89283da4	301 a's then ccc, for (?<=a{N}) c+	no
+grow-alnum36-hit	45	0ade9a601d2a374aae8ee323dde4e4509e5262941e156f9a7e79d043f08c5ac4	the 36-byte literal then !	no
+grow-alnum36-miss	44	5ef9b0a4c59f209590f4852c755e2d2cb12606fdac22f4aad15d4cc1bded303f	the literal one byte short at the front, then !	no
+grow-alnum36-swap	40	1b009a6fbdedfd5d3859dc3e62b04ec9793874aedbd2360d1878f302fb864548	the literal's last two bytes swapped, then !	no
+grow-ab63-b	110	ac6fe497d72cab6bc702c35f2c439974d8782e0ab449368df08a3ab54ff879bc	a then 63 b's then bbb, for (?<=ab{M}) b*	no
+grow-ab64-b	111	bacaeffebadb8ffe69a41db5d93334b7f84cac8449de1ffb2ce0898a18c5834d	a then 64 b's then bbb, for (?<=ab{M}) b*	no
+grow-ab65-b	112	1eb653e86b1bf0022c17aac169bac009e9363b13959dae4756e602c4fee2ff4a	a then 65 b's then bbb, for (?<=ab{M}) b*	no
+layered-ident-120	120	c4701f4e13b80bd2123adc1b48d70104919b1bf8ffd9b957cce7f7bf2a68d00d	120 B of identifier-ish tokens	no
+layered-ident-300	300	cad7c1abc3c35da1bdaf7b47537c0e2a11681b0fc34492ff71a9de47cd4c43b5	300 B of identifier-ish tokens	no
+layered-ident-600	600	1bce34a75ede662ec8e4b58692714431d5b27e278ffaac894ea656ea7cb92a4d	600 B of identifier-ish tokens	no
+layered-vowels	39	2bd96d1b7adb9204fbf3f4c101a216800973e8aa74f88383b784ec3a06fea90f	vowel runs: the (?![aeiou]{3}) arm	no
+layered-short	6	68a1f80b7d7eb1bbba4600e652386627ccfafbae170ec5fd79ae513009535b05	tokens shorter than the 4-byte look-ahead	no
+layered-digit-lead	24	11c5d0c1fe415f43fc483087184591437b11924daffe7edc1d452db5c3f88d39	x[0-9] look-behind arm	no
+floor-hash-line	32	63a67ff4bb0f031653c8366149cf5aa1da2ee4c5bc3ab6b942adb837dee33ffa	carries the floor byte '#'	no

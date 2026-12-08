@@ -1,0 +1,16 @@
+pattern	first_code_unit	required_code_unit	min_length	match_mn	search_mn	tput_mn	oracle
+end-lb-c-z	bitmap-or-none	NONE	0	0/48	4/48	2/9	10.46 2025-08-27
+end-nlb-c-z	bitmap-or-none	NONE	0	0/48	46/48	7/9	10.46 2025-08-27
+end-nlb-nl-c-dollar	bitmap-or-none	NONE	0	0/48	48/48	9/9	10.46 2025-08-27
+end-ab-lb-dollar	bitmap-or-none	NONE	1	0/48	4/48	2/9	10.46 2025-08-27
+end-ab-nlb-dollar	bitmap-or-none	NONE	1	0/48	8/48	3/9	10.46 2025-08-27
+end-alt-z-lb	bitmap-or-none	NONE	1	0/48	8/48	0/9	10.46 2025-08-27
+end-empty-alt-dash	bitmap-or-none	NONE	0	0/48	48/48	9/9	10.46 2025-08-27
+end-empty-alt-w	bitmap-or-none	NONE	1	0/48	43/48	8/9	10.46 2025-08-27
+reach-dense	x	NONE	1	0/48	28/48	7/9	10.46 2025-08-27
+grow-nlb-x300	c	NONE	1	0/48	40/48	7/9	10.46 2025-08-27
+grow-lb-a300	c	NONE	1	0/48	2/48	1/9	10.46 2025-08-27
+grow-lb-alnum36	!	NONE	1	0/48	1/48	1/9	10.46 2025-08-27
+grow-lb-ab64	bitmap-or-none	NONE	0	0/48	3/48	1/9	10.46 2025-08-27
+layered-k4	bitmap-or-none	NONE	2	0/48	25/48	6/9	10.46 2025-08-27
+floor	#	NONE	1	0/48	1/48	0/9	10.46 2025-08-27
