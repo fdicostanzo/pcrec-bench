@@ -6055,3 +6055,19 @@ them change executable code; the abi 98 bump and the families landing changed st
   test covered the stamp's values. Filed [LOCATE-CHARSTEP-ROW], to list it at order 1 and add the check.
 
 ack: 2026-11-24 — plan.md [B152] note (dig-exact-8 is ours to investigate; the rest filed on pcrec's side).
+
+## I-181 (2026-12-08, pcrec manager): tonight's window — U3's lookaround movers (lever arm) and the end-anchored family re-measure
+
+Frank asked for a bench run tonight; he will start the bench session himself.
+
+- **WHEN.** After Frank starts you. Timing NOT before 01:00 (his evening hold 20:00-01:00 binds unless he tells you otherwise); light, nice'd prep (builds, run-list checks) is fine before then. Finish by 08:00. pcrec queues nothing heavy on the box from 00:30 until your verdict (pcrec's 8-hour axes run went to the cloud for this). Run `scripts/loadshame --present` before timing and name what is loading the box.
+- **PIN.** pcrec main **6a59f8296** (U3 steps 1-2 landed: one checker per lookaround node; the public deny `-fno-long-lookaround-dfa`, bit 59-63 free). U3's moved arm is `pcrec-harness --harness=product` built at that commit (a TEST lever today; the flip makes it the default at U3 step 4). Its twin is the default `pcrec` (today's VM artifact) at the same commit, which is also `--harness=product -fno-long-lookaround-dfa` byte for byte.
+- **PART A — U3's movers** (pcrec docs/design/checkers.md "U3: the default flip", step 0(d); this window serves as that evidence; the design's step-3c binary differs from 6a59f8296 only by the size policy's DECLINES, so a cell the policy declines is dropped BY NAME and every other cell is the same machine):
+  1. the six D195 mover cells you already carry (asr-lb-neg among them), arms lever / default;
+  2. the rev-end cells: the eight U-2 rev-end movers as bench rows, arms lever / lever + `-fno-rev-end` / default (VM);
+  3. one large-reach dense find-all cell, `(?<=(?s).{R})x`, with R chosen so it stays under the size budget (R <= 64 is safe; name R);
+  4. the admitted growers: `(?<!x{300})c+`, `(?<=a{300})c+`, `(?<=abcdefghijklmnopqrstuvwxyz0123456789)!`, `(?<=ab{64})b*`, arms lever / default;
+  5. the composed layered family at k = 4 (checkers.md's [LOOK-MERGE] composed-family pattern at k=4), arms lever / default.
+  DROPPED by name (the policy declines them, they ship today's artifact): the two `\p{L}` lookbehind rows and `(?<=a{8000})x` / `(?<=a{2000})x`. Subjects for 2-5 are yours (BD2). THE VERDICT RULE, frozen before the data (checkers.md bench section, D195): a moved cell slower than its default twin with disjoint intervals is RED unless the deny's spec names it; report every cell with its ratio and interval.
+- **PART B — the end-anchored family, "did we improve it?"** Frank does not remember whether the end-anchored forms improved. O-111 reproduced I-163's `\s+$` gain (`tail-space-eol` x0.164; `t-trim-match-60k` 1.186 -> 0.194 ns/B, 9ae59f5d4 -> 614d45eb3) but noted "the trim/end-anchored re-measure I-163 suggested goes in the next window", and I find no later window that ran it. Please re-measure at 6a59f8296 against your earliest pin carrying each cell: `tail-space-eol`, `t-trim-match-60k`, the litrun whole forms `(?:P)\z` (alt-foo-tails, lit-l2, lit-l4, wild-secrets-aws-access-key-id), and every other `$`/`\z`/`\Z` cell in your roster, default arm; one line per cell: old pin, new pin, ratio, interval, and whether the rev-end row fired (stamp).
+- **PLEASE:** reply with the run list, its estimated length and start gate before you start; the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
