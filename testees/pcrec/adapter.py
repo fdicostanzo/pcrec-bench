@@ -3884,6 +3884,17 @@ DENY_FLAGS = (
      "the search steps the forward machine over every byte (`unanchored`) "
      "instead of finding each rare landmark L and walking the reverse "
      "machine of P.L back from it -- answer-identical"),
+    # [B154] (pin 6a59f8296, U3 steps 1-2, pcrec checkers.md): the
+    # `ctx-node` axis's order-2 row `product`, bit 58. ONLY meaningful under
+    # the test lever `--harness=product` (pcrec-harness): there it keeps a
+    # long lookaround on the VM, which I-181 states is today's default
+    # `pcrec` artifact byte for byte (measured by the lane, b154prep report).
+    # Under the default `pcrec` it is inert. NO pinned testee.
+    ("-fno-long-lookaround-dfa", "nolonglookarounddfa",
+     "the [CHECKERS] U3 LOOKAROUND DFA denied (--list-axes `ctx-node` "
+     "`product`, bit 58): a lookaround the one-character context node does "
+     "not take stays a VM sub-match (today's default) instead of a checker "
+     "product in the DFA -- answer-identical"),
 )
 
 
@@ -4093,6 +4104,59 @@ def effective_analysis(testee_id, flags):
             "the derived testee_id -- so repeated spellings may agree but "
             "never disagree." % (testee_id, ", ".join(seen)))
     return "an-" + values.pop()
+
+
+# ---------------------------------------------------------------------------
+# THE COMPILER-BINARY AXIS -- `compiler` ([B154], inbox I-181; pcrec
+# docs/design/checkers.md "U3: the default flip", "The bench: the mover
+# cells, the twin, the verdict rule").
+#
+#   compiler = "pcrec-harness"    OPTIONAL, per config.
+#
+# pcrec's `make all` builds, beside `pcrec`, a TEST binary `pcrec-harness`
+# that accepts every `pcrec` option plus internal `--harness=WORD` levers
+# (U3's `--harness=product`: a lookaround the context node does not take
+# goes to the DFA as a checker product -- the default flip's MOVED arm, a
+# test lever until U3 step 4). The key names WHICH binary of the pin build
+# compiles the pattern; ABSENT is `pcrec`, byte for byte as before (no
+# token, no build_flags clause, the same derived testee_id -- the frozen-id
+# arms prove it). PRESENT is an identity claim: the token joins the
+# derived testee_id LAST (append-only, `compose_config_extra`'s chartering
+# order), spelled `harness-<WORD>` from the config's ONE `--harness=WORD`
+# flag. The two halves are tied: a `--harness=` flag without the key, or
+# the key without exactly one `--harness=` flag, is refused BY NAME before
+# anything is measured -- `pcrec` itself refuses an unknown option, and a
+# harness binary with no lever is the default compiler under a misleading
+# name.
+COMPILER_BINARIES = ("pcrec", "pcrec-harness")
+
+
+def effective_compiler(testee_id, cfg, flags):
+    """-> (binary_name, config_extra_or_None) for a config ([B154])."""
+    name = cfg.get("compiler") or "pcrec"
+    if name not in COMPILER_BINARIES:
+        raise _ad.AdapterError(
+            "%s: compiler = %r is not one of %s" % (testee_id, name,
+                                                     ", ".join(COMPILER_BINARIES)))
+    levers = [f.split("=", 1)[1] for f in flags if f.startswith("--harness=")]
+    if any(f == "--harness" for f in flags):
+        raise _ad.AdapterError(
+            "%s: spell the lever `--harness=WORD` (one token): the word is "
+            "part of the derived testee_id" % testee_id)
+    if name == "pcrec":
+        if levers:
+            raise _ad.AdapterError(
+                "%s: flags carry %s but the config names no `compiler = "
+                "\"pcrec-harness\"`: the `--harness=` levers exist only in "
+                "the pin build's pcrec-harness binary"
+                % (testee_id, ", ".join("--harness=" + l for l in levers)))
+        return name, None
+    if len(levers) != 1 or not ANALYSIS_NAME_RE.match(levers[0]):
+        raise _ad.AdapterError(
+            "%s: compiler = \"pcrec-harness\" needs exactly ONE `--harness=WORD` "
+            "flag with WORD in [a-z][a-z0-9-]* (it is the testee_id token); "
+            "got %r" % (testee_id, levers))
+    return name, "harness-" + levers[0]
 
 
 def cap_values(cfg):
@@ -4689,6 +4753,11 @@ class Adapter(_ad.Adapter):
         # `compose_config_extra` parts.
         cfg["tune_extra"] = effective_tune(testee_id, cfg["flags"])
         cfg["analysis_extra"] = effective_analysis(testee_id, cfg["flags"])
+        # [B154]: the COMPILER BINARY of the pin build (`pcrec` or the test
+        # binary `pcrec-harness` with its `--harness=WORD` lever), composed
+        # LAST into config_extra.
+        cfg["compiler"], cfg["compiler_extra"] = effective_compiler(
+            testee_id, cfg, cfg["flags"])
         return cfg
 
     def local_binary(self, testee_id):
@@ -4712,7 +4781,18 @@ class Adapter(_ad.Adapter):
         (emit-c, gcc, load, the driver) is one code path."""
         if self.is_local(testee_id):
             return self.local_binary(testee_id)
-        return self.pin_binary()
+        name = self.config(testee_id)["compiler"]
+        if name == "pcrec":
+            return self.pin_binary()
+        # [B154] a sibling of the pin build's `pcrec` (pcrec's `make all`);
+        # never built here on demand -- pin.sh's build is the only builder.
+        path = os.path.join(os.path.dirname(self.pin_binary()), name)
+        if not (os.path.isfile(path) and os.access(path, os.X_OK)):
+            raise _ad.AdapterError(
+                "%s: compiler = %r but the pin build has no executable %s "
+                "(re-run pin.sh %s; pcrec's `make all` builds it)"
+                % (testee_id, name, path, self.pin()))
+        return path
 
     def tier(self, testee_id):
         return "scratch" if self.is_local(testee_id) else "pinned"
@@ -4883,6 +4963,19 @@ class Adapter(_ad.Adapter):
                                 "line, so the fixed -O2 above is OVERRIDDEN "
                                 "-- this artifact is actually compiled at "
                                 "%s" % _olevel)
+        # [B154] the COMPILER BINARY. Absent (`pcrec`) -> the empty string,
+        # so every pre-[B154] config renders its build_flags byte for byte.
+        if cfg.get("compiler_extra"):
+            cflags_note += ("; COMPILER BINARY ([B154], pcrec checkers.md U3): "
+                            "the pin build's TEST binary `%s` emitted this "
+                            "artifact (pcrec's `make all`; every `pcrec` option "
+                            "plus the internal lever %s, which is NOT a public "
+                            "pcrec option) -- a different MACHINE from the "
+                            "default `pcrec`'s on the patterns the lever moves, "
+                            "the same bytes elsewhere"
+                            % (cfg["compiler"], " ".join(
+                                f for f in cfg["flags"]
+                                if f.startswith("--harness="))))
         buffer_note = ""
         runtime = runtime_options(cfg.get("flags", []))
         if caps:
@@ -4992,7 +5085,10 @@ class Adapter(_ad.Adapter):
                                      # inline record can never be taken for
                                      # the separate-TU arm), chartered LAST.
                                      "inline" if cfg.get("callout_spelling")
-                                     == "inline" else None)
+                                     == "inline" else None,
+                                     # [B154] the COMPILER BINARY (pcrec-
+                                     # harness + its lever), chartered LAST.
+                                     cfg.get("compiler_extra"))
         if extra:
             block["config_extra"] = extra
         if local:

@@ -10516,10 +10516,21 @@ def check_encoding_axis():
                 blocks[tid] = pcrec.describe(tid, tmp)
             live = blocks[tid].get("config_extra")
             n += 1
-            # [B120] (2026-10-01): a LATER `-utf8` config (the nohybreseed
-            # and clang+utf8 siblings) obeys the same rule as the four U2
-            # ones -- `utf8` composed LAST onto the frozen four parts.
-            if tid in _B77U2_NEW or cfg.get("encoding_extra") == "utf8":
+            # [B154] (2026-12-08): a `compiler` config (pcrec-harness + its
+            # lever) composes the encoding part (if any) and then
+            # `harness-<lever>` LAST onto the frozen four parts. Every config
+            # WITHOUT the key reads compiler_extra None and falls through to
+            # the arms below unchanged.
+            if cfg.get("compiler_extra"):
+                want = mod.compose_config_extra(frozen, cfg.get("encoding_extra"),
+                                                cfg["compiler_extra"])
+                if (live != want or cfg.get("compiler") != "pcrec-harness"
+                        or not cfg["compiler_extra"].startswith("harness-")):
+                    offenders.append("%s: compiler %r compiler_extra %r, "
+                                     "config_extra %r (want %r)"
+                                     % (tid, cfg.get("compiler"),
+                                        cfg.get("compiler_extra"), live, want))
+            elif tid in _B77U2_NEW or cfg.get("encoding_extra") == "utf8":
                 want = mod.compose_config_extra(frozen, "utf8")
                 if cfg.get("encoding_extra") != "utf8" or live != want:
                     offenders.append("%s: encoding_extra %r, config_extra %r "
@@ -12945,8 +12956,8 @@ def check_b135s3_stamps():
 
 
 def check_b135_two_pin_window():
-    """[B135] the TWO-PIN WINDOW mechanism ([B152]: canonical d6c5e71a5, the
-    one also_pin cb32eda28; 614d45eb3, 9ae59f5d4, 6b2dbd3e, 00c97769 and b8337c33
+    """[B135] the TWO-PIN WINDOW mechanism ([B154]: canonical 6a59f8296, the
+    one also_pin d6c5e71a5; cb32eda28, 614d45eb3, 9ae59f5d4, 6b2dbd3e, 00c97769 and b8337c33
     left the allowlist and are refused BY NAME): one process selects a15fb77b
     (configs.toml `also_pins`) through $PCRECBENCH_PCREC_PIN, the other
     keeps the canonical pin; the override is refused BY NAME when it names
@@ -12970,18 +12981,18 @@ def check_b135_two_pin_window():
         os.environ.pop(env, None)
         os.environ.pop("CC", None)
         canon = adapter.pin()
-        os.environ[env] = "cb32eda28"
+        os.environ[env] = "d6c5e71a5"
         before = adapter.pin()
         os.environ[env] = canon
         same = adapter.pin()
-        if (canon, before, same) == ("d6c5e71a5", "cb32eda28", "d6c5e71a5"):
+        if (canon, before, same) == ("6a59f8296", "d6c5e71a5", "6a59f8296"):
             ok("b135 two-pin: the override selects an also_pin, the canonical "
                "value is a no-op", "%s / %s / %s" % (canon, before, same))
         else:
             bad("b135 two-pin: the override selects an also_pin",
                 "canonical %r, override %r, override==canonical %r"
                 % (canon, before, same))
-        for retired in ("b8337c33", "00c97769", "6b2dbd3e", "9ae59f5d4", "614d45eb3"):
+        for retired in ("b8337c33", "00c97769", "6b2dbd3e", "9ae59f5d4", "614d45eb3", "cb32eda28"):
             os.environ[env] = retired
             try:
                 adapter.pin()
@@ -13009,7 +13020,7 @@ def check_b135_two_pin_window():
         # distinct ids, one config
         ids, shas = {}, {}
         drv = os.path.join(tmp, "pcrec_driver")
-        for tag, pin in (("before", "cb32eda28"), ("after", "d6c5e71a5")):
+        for tag, pin in (("before", "d6c5e71a5"), ("after", "6a59f8296")):
             os.environ[env] = pin
             adapter.prepare("pcrec-auto", tmp)
             blk = adapter.describe("pcrec-auto", tmp)
@@ -13018,9 +13029,9 @@ def check_b135_two_pin_window():
             if not blk.get("engine_commit", "").startswith(pin):
                 bad("b135 two-pin: describe() names the selected pin",
                     "engine_commit %r for pin %s" % (blk.get("engine_commit"), pin))
-        if ids["before"] != ids["after"] and "cb32eda28" in ids["before"] \
-                and "d6c5e71a5" in ids["after"] \
-                and ids["before"].replace("cb32eda28", "d6c5e71a5") == ids["after"]:
+        if ids["before"] != ids["after"] and "d6c5e71a5" in ids["before"] \
+                and "6a59f8296" in ids["after"] \
+                and ids["before"].replace("d6c5e71a5", "6a59f8296") == ids["after"]:
             ok("b135 two-pin: the two pins derive DISTINCT testee_ids that "
                "differ in the pin alone", "%s / %s" % (ids["before"], ids["after"]))
         else:

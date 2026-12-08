@@ -2,8 +2,17 @@
 # pin, archived VERBATIM (pcrec D35: stable name, verbatim output, a source
 # header). Everything below this header is the unmodified output of:
 #
-#     build/pcrec-d6c5e71a5/build/pcrec --list-axes
+#     build/pcrec-6a59f8296/build/pcrec --list-axes
 #
+# pcrec commit 6a59f8296 (rx_info.abi 114, read off a plain `abc` witness at this build),
+# archived 2026-12-08 by lane b154prep ([B154], inbox I-181): the pin ADVANCED d6c5e71a5 (abi 112) -> 6a59f8296 (abi 114,
+# TWO abi steps 113 [K175] / 114 [K178], plus [CHECKERS] U3 steps 1-2, lever-only; d6c5e71a5 stays runnable as an also_pin).
+# MAIN TABLE 181 -> 183 data rows / 50 axes (no new axis): `seed` gains order 1 `primed` (list, no stamp; [CHECKERS] U2e-2,
+# reached only under --harness=product until U3; seeded/constant 1-2 -> 2-3); `ctx-node` gains order 2 `product` (deny
+# PCREC_NO_LONG_LOOKAROUND_DFA bit 58 `-fno-long-lookaround-dfa`, the U3 lookaround DFA; `lookaround` 2 -> 3); `fallback`
+# LOSES `forcing` (orders 2-12 -> 1-11) and gains order 12 `decline-dfa-size` (K177: the size-cap ladder declines the DFA engine
+# for the VM); `engine-route` order 7 `size-cap-retry` description gains the K177 clause. `#section` blocks unchanged.
+# PREVIOUS archiving (d6c5e71a5), from the header it carried:
 # pcrec commit d6c5e71a5 (rx_info.abi 112, read off a plain `abc` witness at this build),
 # archived 2026-11-23 by lane b152prep ([B152], inbox I-179): the pin ADVANCED cb32eda28 (abi 93) -> d6c5e71a5 (abi 112,
 # NINETEEN abi steps 94-112; cb32eda28 stays runnable as an also_pin). MAIN TABLE 176 -> 181 data rows / 50 axes (+5 rows): `locate` gains order 3 `landmark-walk` (RX_DFA_SCAN, abi 95 [LANDWALK], deny
@@ -192,8 +201,9 @@ view	1	end+eol	list								both a \z view and a $/\Z view exist on this machine
 view	2	end	list								a \z view exists and no $/\Z view does
 view	3	eol	list								a $/\Z view exists and no \z view does
 view	4	none	list								always (fallback) — no position view at all
-seed	1	seeded	list								mechanism 4: the start state depends on a context byte (\b, (?m)^, ...)
-seed	2	constant	list								always (fallback)
+seed	1	primed	list								a consumed-side checker makes the start depend on more than the byte before (pcrec_dfa_seed_rows(d) > 1, the machine fact `primed`): the priming table walked over the bytes before the start, then the start-index column read at that row and the context byte's class ([CHECKERS] U2e-2 (a); reached only under --harness=product until U3)
+seed	2	seeded	list								mechanism 4: the start state depends on a context byte (\b, (?m)^, ...)
+seed	3	constant	list								always (fallback)
 accept	1	by-class	list								some state's accept depends on the next byte (\b/(?m)$'s class axis)
 accept	2	scalar-viewed	list								a position view exists (D11: recorded AFTER the view selector, never before)
 accept	3	scalar-plain	list								always (fallback) — recorded at the top of the loop
@@ -293,7 +303,8 @@ memfn-simd	2	simd	predicate	RX_MEMFN_FORMS				PCREC_FORCE_MEMFN_SIMD	49	-fmemfn-
 atomic-discharge	1	discharged	predicate			PCREC_NO_ATOMIC_DISCHARGE	12			-fno-atomic-discharge	possessify's own verdict proves the A_ATOMIC node's cut is a no-op (docs/design/atomic_groups_design.md §5.3)
 atomic-discharge	2	denied	predicate								always (fallback) — ENGINE-SELECTING: the A_ATOMIC node stays, which is DFA-excluding, so RX_ENGINE can move to "vm"
 ctx-node	1	ctx-node	predicate			PCREC_NO_CTX_NODE	35			-fno-ctx-node	the body is capture-free and assertion-free, its LANGUAGE is a set of single characters, and every member is one byte of the encoding (ucp_design.md §2.3)
-ctx-node	2	lookaround	predicate								always (fallback) — today's A_LOOK lowering: a VM sub-match
+ctx-node	2	product	predicate			PCREC_NO_LONG_LOOKAROUND_DFA	58			-fno-long-lookaround-dfa	the lever is on, and the body is capture-free, assertion-free, cut-free and reference-free, with every repeat bounded; a body row 1 admits takes row 1 first unless `-fno-ctx-node` denies it; `-fprefilter` also removes the row
+ctx-node	3	lookaround	predicate								always (fallback) — today's A_LOOK lowering: a VM sub-match
 hyb-reseed	1	exact	list	RX_VM_RESEED	exact						the prefilter answers for the pattern's own language (no cut, no lookaround, no count collapse -- Vm.mrl_win), so nothing is gained: today's retry, the clamp recompute where an MRL clamp exists, else a step
 hyb-reseed	2	clamped	list	RX_VM_RESEED	clamped						an MRL clamp exists, so today's retry already re-seeds after every failed attempt: kept, because a step block would add attempts it skips (an answer could become a give-up) for a gain measured mixed
 hyb-reseed	3	anchored	list	RX_VM_RESEED	anchored						every match begins at one position (`^`, `\A`, `\G` -- the start_anchor fact), so the attempt loop stops after its first attempt and no retry runs: today's retry, whose text is never reached
@@ -314,20 +325,20 @@ engine-route	3	declined-nullable	list	RX_ENGINE_SEL	declined-nullable						auto,
 engine-route	4	collapsed-prefilter	list	RX_ENGINE_SEL	collapsed-prefilter						auto, a DFA build overflowed a cap, and compile_driver's retry KEPT a prefilter by rebuilding it from the count-collapsed language ([OPT-4]/K39; -fno-prefilter-collapse skips this rung)
 engine-route	5	overflowed-dfa	list	RX_ENGINE_SEL	overflowed-dfa						auto, the DFA was to be the ENGINE, its build overflowed, and no prefilter survived the fallback ([SEL-1]/K40)
 engine-route	6	overflowed-prefilter	list	RX_ENGINE_SEL	overflowed-prefilter						auto, the VM was already chosen for another reason, and only its auto-selected PREFILTER's DFA overflowed, so the prefilter was dropped
-engine-route	7	size-cap-retry	list	RX_ENGINE_SEL	size-cap-retry						auto, an emitted-size cap (--max-emit-code-bytes/--max-emit-bytes) REFUSED the exact artifact, and the size-cap ladder (docs/spec/tuning.md §2.17) shipped a smaller one: [OPT-4]'s size rung rebuilt it with a prefilter from the count-collapsed language that SURVIVED, or a later [PF-DROP] rung dropped the optional anchored machine, the landmark walk, the VM's alternation islands, the premultiplied table or the prefilter. Distinct from collapsed-prefilter, which is the [SEL-1] DFA-state-cap rung's own success
+engine-route	7	size-cap-retry	list	RX_ENGINE_SEL	size-cap-retry						auto, an emitted-size cap (--max-emit-code-bytes/--max-emit-bytes) REFUSED the exact artifact, and the size-cap ladder (docs/spec/tuning.md §2.17) shipped a smaller one: [OPT-4]'s size rung rebuilt it with a prefilter from the count-collapsed language that SURVIVED, or a later [PF-DROP] rung dropped the optional anchored machine, the landmark walk, the VM's alternation islands, the premultiplied table or the prefilter, or declined the DFA engine for the VM (K177). Distinct from collapsed-prefilter, which is the [SEL-1] DFA-state-cap rung's own success
 engine-route	8	selected	list	RX_ENGINE_SEL	selected						always (fallback) — auto chose on the AST and nothing overflowed
-fallback	1	forcing	list								resume the --emit-facts force loop with its next ask; asked on the arrivals: forcing; not degrading; --size-cap=refuse does not reach it; adds 0 attempts; fires many
-fallback	2	nomem	list								propagate the allocation failure; asked on the arrivals: nomem; not degrading; --size-cap=refuse does not reach it; adds 0 attempts; fires once
-fallback	3	size-term-trial	list								the size term's trial catch: try the next K; asked on the arrivals: size,overflow,other; not degrading; --size-cap=refuse does not reach it; adds 0 attempts; fires many
-fallback	4	sel1-collapse	list			PCREC_NO_PREFILTER_COLLAPSE	19			-fno-prefilter-collapse	retry with a prefilter from the count-collapsed language ([SEL-1]); asked on the arrivals: overflow; degrading; --size-cap=refuse does not reach it; adds 1 attempt; fires once
-fallback	5	sel1-drop	list								retry with the prefilter dropped ([SEL-1]); asked on the arrivals: overflow; degrading; --size-cap=refuse does not reach it; adds 1 attempt; fires once
-fallback	6	drop-compound	list								retry without the compound: ship the plain artifact; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the compound (its controller and parts)
-fallback	7	drop-end-mark	list								retry with the rev-end walk's two-seed form (no match-end mark); asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the match-end mark's lowered machines
-fallback	8	unroll-rescue	list								take the smaller unroll K the cap allows; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 0 attempts; fires once
-fallback	9	prefilter-collapse	list			PCREC_NO_PREFILTER_COLLAPSE	19			-fno-prefilter-collapse	retry with a prefilter from the count-collapsed language ([OPT-4] size rung); asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once
-fallback	10	drop-landmark-walk	list								retry without the landmark walk's reverse machine; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the landmark walk's reverse machine
-fallback	11	drop-anchored	list								retry without the optional anchored match-here machine; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the optional anchored match-here machine
-fallback	12	drop-premul	list								retry without the premultiplied DFA transition table; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the premultiplied DFA transition table
+fallback	1	nomem	list								propagate the allocation failure; asked on the arrivals: nomem; not degrading; --size-cap=refuse does not reach it; adds 0 attempts; fires once
+fallback	2	size-term-trial	list								the size term's trial catch: try the next K; asked on the arrivals: size,overflow,other; not degrading; --size-cap=refuse does not reach it; adds 0 attempts; fires many
+fallback	3	sel1-collapse	list			PCREC_NO_PREFILTER_COLLAPSE	19			-fno-prefilter-collapse	retry with a prefilter from the count-collapsed language ([SEL-1]); asked on the arrivals: overflow; degrading; --size-cap=refuse does not reach it; adds 1 attempt; fires once
+fallback	4	sel1-drop	list								retry with the prefilter dropped ([SEL-1]); asked on the arrivals: overflow; degrading; --size-cap=refuse does not reach it; adds 1 attempt; fires once
+fallback	5	drop-compound	list								retry without the compound: ship the plain artifact; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the compound (its controller and parts)
+fallback	6	drop-end-mark	list								retry with the rev-end walk's two-seed form (no match-end mark); asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the match-end mark's lowered machines
+fallback	7	unroll-rescue	list								take the smaller unroll K the cap allows; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 0 attempts; fires once
+fallback	8	prefilter-collapse	list			PCREC_NO_PREFILTER_COLLAPSE	19			-fno-prefilter-collapse	retry with a prefilter from the count-collapsed language ([OPT-4] size rung); asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once
+fallback	9	drop-landmark-walk	list								retry without the landmark walk's reverse machine; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the landmark walk's reverse machine
+fallback	10	drop-anchored	list								retry without the optional anchored match-here machine; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the optional anchored match-here machine
+fallback	11	drop-premul	list								retry without the premultiplied DFA transition table; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the premultiplied DFA transition table
+fallback	12	decline-dfa-size	list								retry on the VM, the DFA engine declined for its size; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the DFA engine
 fallback	13	drop-handoff	list								retry without the VM's required-run handoff rows; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the VM's required-run handoff
 fallback	14	drop-prefilter	list								retry without the VM hybrid's prefilter; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the VM hybrid's prefilter
 fallback	15	drop-islands	list								retry without the VM's alternation islands; asked on the arrivals: size; degrading; --size-cap=refuse denies it; adds 1 attempt; fires once; stderr note: the VM's alternation islands
