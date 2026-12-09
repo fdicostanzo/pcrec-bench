@@ -6818,3 +6818,19 @@ any investigation (plan [B152] note). Pruned b152read/b152fix. No lanes, no cron
 - Run list approved by pcrec_main (Part C in the CHANGED-CELLS form). Window `700-bench-700-bench-b154win` queued 15:29, not before 01:00, cap 25200 s.
 - Full `make -k check` (b154chk, 15:24-15:54, head f52dc5d4): ONE failure. check-harness 1182/1 — "a real quick cell on bench/email writes a MEASURED scratch record" read `inconclusive-load` (box busy at the time); everything else green: interpret 305/0, unusual 193/0. Load-dependent, not a code regression; re-check on a quiet box.
 - Caveats for the read: `quick` does not interleave arms (two role-swapped passes instead) and prints no IQR (reduce the scratch records for the verdict rule).
+
+## 2026-12-09 — 63rd session (night/morning): the I-181 window ran and was read
+
+- b154win started on time (box queue RUNNING 01:00:03, chain 01:00:27; loadshame: no watched apps). The pre-flight refused
+  many first attempts (load1 2.0-2.4 after the evening, one core 16-20 % busy); every cell landed on a retry. CHAIN_DONE 07:37,
+  BENCH_WINDOW_COMPLETE rc=0: 15/15 pinned cells measured (no inconclusive-spread), 32 quick passes rc=0 (47/64 scratch records
+  inconclusive-load -- quick has no quiet gate), syntax/bounded x pcrec-nocaps deadline-skipped. Records + sidecars 1ca8e07e.
+- Read lane b154read (Sonnet, records read directly via reduce.py, no whole-store load) merged 0844ad08; ledger
+  docs/dev/ledgers/2026-12-09-b154-6a59f8296.md. O-123 committed e222dcbc:
+  - PART A by the frozen D195 rule (pcrec checkers.md:1389-1393): 16 SLOWER cell-regimes -- reach-dense R=64 x1.66/x1.79, the
+    growers (grow-nlb-x300 x5.2/x22.6, a300, alnum36, ab64), one `-fno-rev-end` cell, seven scratch-tier syntax/utf8 rows
+    (asr-lb-varwidth throughput x21.9). All eight rev-end movers and layered-k4 faster.
+  - PART B: 98 end-anchored cells, 18 better / 69 same / 7 worse at the 10 % measured null band; tail-space-eol x0.165 reproduced.
+  - PART C: 684/689 pcrec-auto cells program-identical on the null; the 5 changed (L2, K178) all faster.
+- pcrec_main was NOT running at 08:11 (ListAgents: no pcrec session); the window-closed notice went into O-123.
+- Lane worktrees b154set/b154prep/b154chain pruned; b154read kept by wtprune's <120 min rule (merged, clean).
