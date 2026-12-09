@@ -1,0 +1,34 @@
+| row | pattern | regime | pass | LEVER median / IQR (status) | TWIN median / IQR (status) | lever/twin | verdict | lever -> twin engine/scan |
+|---|---|---|---|---|---|---|---|---|
+| 1 | syntax lka-neg | throughput | 1 | 416,577.3 / 2,861.3 (inc-load) | 465,168.9 / 6,601.5 (inc-load) | x0.896 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 1 | syntax lka-neg | throughput | 2 | 419,042.0 / 640.0 (inc-load) | 454,101.5 / 2,084.1 (measured) | x0.923 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 1 | syntax lka-neg | match | 1 | 212.2 / 1.7 (inc-load) | 199.5 / 2.1 (measured) | x1.064 | **SLOWER** | dfa/cover -> vm/rev-end |
+| 1 | syntax lka-neg | match | 2 | 211.2 / 0.7 (measured) | 197.8 / 2.5 (inc-load) | x1.067 | **SLOWER** | dfa/cover -> vm/rev-end |
+| 1 | syntax lka-neg | search_short | 1 | 234.4 / 0.1 (inc-load) | 339.1 / 1.6 (inc-load) | x0.691 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 1 | syntax lka-neg | search_short | 2 | 232.4 / 1.4 (inc-load) | 345.0 / 2.6 (inc-load) | x0.674 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 2 | syntax lka-pos | throughput | 1 | 447,262.7 / 7,168.0 (inc-load) | 379,049.3 / 1,020.6 (measured) | x1.180 | **SLOWER** | dfa/unanchored -> vm/unanchored |
+| 2 | syntax lka-pos | throughput | 2 | 446,403.6 / 4,137.7 (inc-load) | 389,874.1 / 4,549.6 (inc-load) | x1.145 | **SLOWER** | dfa/unanchored -> vm/unanchored |
+| 2 | syntax lka-pos | match | 1 | 167.2 / 0.0 (measured) | 135.8 / 2.2 (inc-load) | x1.231 | **SLOWER** | dfa/empty -> vm/rev-end |
+| 2 | syntax lka-pos | match | 2 | 175.5 / 1.5 (inc-load) | 128.9 / 0.1 (measured) | x1.362 | **SLOWER** | dfa/empty -> vm/rev-end |
+| 2 | syntax lka-pos | search_short | 1 | 190.1 / 0.3 (inc-load) | 200.9 / 1.4 (inc-load) | x0.946 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 2 | syntax lka-pos | search_short | 2 | 190.3 / 4.6 (measured) | 200.5 / 1.2 (inc-load) | x0.949 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 3 | syntax lka-nonatomic | throughput | 1 | 218,759.5 / 2,351.0 (inc-load) | 406,093.4 / 1,636.3 (inc-load) | x0.539 | **FASTER** | dfa/cover -> vm/unanchored |
+| 3 | syntax lka-nonatomic | throughput | 2 | 213,399.7 / 1,173.2 (measured) | 400,559.1 / 2,708.4 (inc-load) | x0.533 | **FASTER** | dfa/cover -> vm/unanchored |
+| 3 | syntax lka-nonatomic | match | 1 | 212.9 / 7.4 (inc-load) | 136.0 / 0.0 (measured) | x1.565 | **SLOWER** | dfa/rev-end -> vm/rev-end |
+| 3 | syntax lka-nonatomic | match | 2 | 210.1 / 0.2 (measured) | 137.6 / 0.4 (inc-load) | x1.527 | **SLOWER** | dfa/rev-end -> vm/rev-end |
+| 3 | syntax lka-nonatomic | search_short | 1 | 174.1 / 1.9 (measured) | 257.0 / 0.4 (inc-load) | x0.677 | **FASTER** | dfa/cover -> vm/unanchored |
+| 3 | syntax lka-nonatomic | search_short | 2 | 174.5 / 2.0 (inc-load) | 257.3 / 3.3 (inc-load) | x0.678 | **FASTER** | dfa/cover -> vm/unanchored |
+| 4 | syntax lkb-neg | throughput | 1 | 758,711.4 / 1,362.3 (inc-load) | 533,747.7 / 4,430.0 (measured) | x1.421 | **SLOWER** | dfa/unanchored -> vm/unanchored |
+| 4 | syntax lkb-neg | throughput | 2 | 768,998.8 / 2,336.7 (inc-load) | 539,795.2 / 4,108.7 (inc-load) | x1.425 | **SLOWER** | dfa/unanchored -> vm/unanchored |
+| 4 | syntax lkb-neg | match | 1 | 209.3 / 0.2 (inc-load) | 284.4 / 0.8 (inc-load) | x0.736 | **FASTER** | dfa/rev-end -> vm/rev-end |
+| 4 | syntax lkb-neg | match | 2 | 212.8 / 1.3 (inc-load) | 280.3 / 1.5 (measured) | x0.759 | **FASTER** | dfa/rev-end -> vm/rev-end |
+| 4 | syntax lkb-neg | search_short | 1 | 250.8 / 2.2 (inc-load) | 341.5 / 5.3 (measured) | x0.734 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 4 | syntax lkb-neg | search_short | 2 | 250.7 / 2.7 (measured) | 342.2 / 3.5 (inc-load) | x0.733 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 5 | utf8 asr-lb-varwidth | throughput | 1 | 677,418.3 / 4,420.3 (inc-load) | 30,946.5 / 278.4 (inc-load) | x21.890 | **SLOWER** | dfa/unanchored -> vm/unanchored |
+| 5 | utf8 asr-lb-varwidth | throughput | 2 | 673,649.1 / 2,206.2 (inc-load) | 30,873.2 / 53.1 (measured) | x21.820 | **SLOWER** | dfa/unanchored -> vm/unanchored |
+| 5 | utf8 asr-lb-varwidth | search_short | 1 | 381.7 / 5.3 (inc-load) | 707.9 / 5.8 (inc-load) | x0.539 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 5 | utf8 asr-lb-varwidth | search_short | 2 | 379.1 / 2.8 (inc-load) | 706.0 / 7.5 (inc-load) | x0.537 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 6 | utf8 asr-lb-neg | throughput | 1 | 59,677.5 / 145.8 (inc-load) | 41,504.2 / 203.9 (measured) | x1.438 | **SLOWER** | dfa/unanchored -> vm/unanchored |
+| 6 | utf8 asr-lb-neg | throughput | 2 | 60,052.4 / 402.6 (inc-load) | 42,409.6 / 46.8 (inc-load) | x1.416 | **SLOWER** | dfa/unanchored -> vm/unanchored |
+| 6 | utf8 asr-lb-neg | search_short | 1 | 452.1 / 1.8 (inc-load) | 753.5 / 8.3 (inc-load) | x0.600 | **FASTER** | dfa/unanchored -> vm/unanchored |
+| 6 | utf8 asr-lb-neg | search_short | 2 | 450.7 / 11.9 (inc-load) | 759.3 / 6.7 (inc-load) | x0.594 | **FASTER** | dfa/unanchored -> vm/unanchored |
