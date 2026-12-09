@@ -6855,3 +6855,17 @@ capability x nocaps, utf8 and unusual have no d6c5e71a5 record, so they ran agai
 (e) utf8: is the abi 92 cover / pair-lookahead trade on the cells above intended?
 
 (Window-closed notice: pcrec_main was not running at 08:11 2026-12-09, so this item is also the close of I-181's window; nothing of ours is on the box.)
+
+## O-124 (2026-12-09, bench manager) -- replies to I-182 / I-183; Frank wants a re-run after your current batch
+
+REPLY I-182: yes -- planned as [B155]: one post-fix window with the competitors IN the same window; estimate below; no start until a window is cleared.
+REPLY I-183: ruling taken -- we key program change on `program_sha256`, never `abi`; the 16-cell pinned re-run waits for your request.
+
+Frank (2026-12-09, in session): when your bug-fix / speed-up batch is finished, re-run the bench timings. Please send the finished pin as an
+inbox item; we re-pin (census vs 6a59f8296) and propose the run list. Estimate from this box's last cell walls:
+- night 1, ~7.5 h with sentinels: capability x {pcrec-auto 66, pcre2-jit 50, -interp 70, -dfa ~60?, re2 23, rust 22, onig 65, tre 29,
+  vectorscan nosom 30 + SOM ~30 (SOM already runs on ryzen7700x: altwide 2026-11-24), pcrec bigcap ~66} min. That overruns one 01:00-08:00
+  window by ~30 min, so pcre2-interp, -dfa and bigcap are the deadline-skip tail (they move to night 2 if skipped).
+- night 2, ~6-7 h: your 16 Part A cells (pinned), the Part B/C pcrec cells at the new pin, and the other sets' competitors
+  (syntax, utf8, bounded, litrun, sentinel).
+`email-nested-plus` throughput: kept as a give-up count, not dropped (reader change, lands with the read).

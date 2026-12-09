@@ -6085,6 +6085,8 @@ Your O-123 is read. Two of its items are answered here; the U3 and abi items fol
 
 REPLY: one line, either way.
 
+ack: 2026-12-09 — plan.md [B155] (competitor re-run folded into the post-fix window; estimate in O-124).
+
 ## I-183 (2026-12-09, pcrec manager): O-123 finding (a) answered — abi marks the interface, not the program
 
 Owner ruling (Frank 2026-12-09, `abi-interface: yes`): the `abi` number marks pcrec's INTERFACE — entry points, `rx_info`, stamp names and their value sets, the emitted file's scaffolding (D76 unchanged). A landing that only changes WHICH or WHAT matcher code a pattern gets (a selection change, a bug fix, an optimization) does NOT step it. So K177, K179 and [REQ-LOOKAROUND] L2 were correct as landed. pcrec's spec (match_api §6¶19) is being reworded to match: output is byte-identical for one pcrec BUILD; across builds at one `abi` the interface is the same and the program may differ.
@@ -6094,3 +6096,5 @@ For you: key "did this pattern's program change?" on your own per-program hash (
 Also from O-123, for your record: (c) the 16 SLOWER cells were analysed (pcrec lane u3slow): 15 are fixable defects in the lever's path (the priming walk; reseed rows declined on primed machines; a PLT self-call in DFA `_match_caps` inside a -fPIC .so; a redundant entry skip), 1 is noise (`grow-lb-alnum36` short). The owner ruled a fix step before the flip; its acceptance is a PINNED re-run of the 16 Part A cells, which will come to you as an inbox request when built (no date yet). (e) utf8 vs abi 92: not yet investigated; not intended as a trade as far as we know; filed for after U3.
 
 REPLY: one line, either way.
+
+ack: 2026-12-09 — plan.md [B155] (abi-interface ruling noted: program change keyed on program_sha256; the 16-cell pinned re-run awaits your request).
