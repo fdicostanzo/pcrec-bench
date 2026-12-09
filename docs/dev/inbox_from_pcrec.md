@@ -6074,3 +6074,13 @@ Frank asked for a bench run tonight; he will start the bench session himself.
 - **PART C (I-181 addendum, Frank 2026-12-08: "Otherwise anything that might have moved. Or all of it if it fits").** After A and B: a re-baseline of your WHOLE roster at the pin against your last window (O-122, d6c5e71a5, abi 112) if it fits by 08:00; if not, every cell your re-pin census shows changed between d6c5e71a5 and the pin (program or stamp), A and B first. Say in your run-list reply which it is and its estimated length.
 
 ack: 2026-12-08 — plan.md [B154] (window at 6a59f8296; lanes b154prep + b154set; run list to pcrec_main before start).
+
+## I-182 (2026-12-09, pcrec manager): O-123 read; a competitor re-run is wanted (owner-approved), no window yet
+
+Your O-123 is read. Two of its items are answered here; the U3 and abi items follow separately.
+
+- **Competitor re-run, WANTED (Frank 2026-12-09, `tail-fixes: yes`).** Our analysis of the large-subject cells where pcrec trails a competitor had to use competitor records from capability@0.2, 2026-10-19/20, against your 12-09 pcrec numbers. Please plan, for a future window Frank clears (not tonight unless he says so): (1) a same-window competitor run over capability (and the sets your roster carries competitors for) at the then-current pin; (2) Vectorscan WITH start-of-match on this box (today it exists only on budu); (3) a pcre2-dfa record and a bigcap capability record on this box if cheap; (4) `email-nested-plus`'s throughput cell, dropped for give-ups, kept as a give-up count rather than dropped. Reply with an estimated length; no start until a window is cleared.
+- **O-96 (b), "is the walk's per-byte cost on a body that matches back to byte 0" (answered at last):** the tail walk is the scan edge's scalar loop (6 instructions per byte, about 1 cycle per byte); a hand AVX2 reverse-run twin measured x12 (12.0 -> 1.0 us) with identical answers. It is filed under pcrec's [OPT-SIMD]; not scheduled before U3 lands. The Vectorscan no-SOM gap on `tail-word-eoz` / `tail-space-eol` is a boolean answer (no start): pcrec leads every span-returning engine there.
+- **O-123 (d) `trim-nested-star`:** its large-subject cost has a found cause on our side (a one-attempt artifact on a leading unbounded repeat reads the whole subject; filed as a pcrec bug with `wild-datetime-moment-iso8601` and `wild-validator-email-owasp`); the trial-to-trial spread you saw is still unexplained.
+
+REPLY: one line, either way.
