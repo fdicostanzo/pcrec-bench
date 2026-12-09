@@ -2,7 +2,7 @@
 report:          reports/2026-10-05-capability-0.1-budu-ryzen1600-round1-c4c70f2c.tsv
 report_sha256:   3705b8d76cd15571009f7eac4cc92ae0ff70094747a9113fac5f716820f577c2
 index:           store/index.tsv
-index_sha256:    f8dd1096c500c7affac10eb0a5ce78adfe820441c9035ea85e281ddda8ea8b80
+index_sha256:    df3cfbc362f8280157df05fc3db636a4fa64be31544f9885f438c96ac9f8d0ae
 predictions:     (none)
 predictions_sha256:(none)
 subject_grain:   (none)

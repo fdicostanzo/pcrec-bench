@@ -2,7 +2,7 @@
 report:          reports/2026-09-27-email-specimen-0.2-budu-ryzen1600-fullroster-751b9c6d.tsv
 report_sha256:   17f3c6f3c4a2bd33fe11c5cf770a6401240362a667fb43031aa5c9a27eaf1914
 index:           store/index.tsv
-index_sha256:    f8dd1096c500c7affac10eb0a5ce78adfe820441c9035ea85e281ddda8ea8b80
+index_sha256:    df3cfbc362f8280157df05fc3db636a4fa64be31544f9885f438c96ac9f8d0ae
 predictions:     (none)
 predictions_sha256:(none)
 subject_grain:   (none)

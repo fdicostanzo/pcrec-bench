@@ -2,7 +2,7 @@
 report:          reports/2026-09-28-capability-0.1-budu-ryzen1600-litrun-a32bc86e.tsv
 report_sha256:   b2320a2a879210b5c9ce76df9c5d4eee3000d1344d043d6961f33e7f1f4eb31b
 index:           store/index.tsv
-index_sha256:    f8dd1096c500c7affac10eb0a5ce78adfe820441c9035ea85e281ddda8ea8b80
+index_sha256:    df3cfbc362f8280157df05fc3db636a4fa64be31544f9885f438c96ac9f8d0ae
 predictions:     docs/dev/predictions/capability-0.1-litrun-a32bc86e.tsv
 predictions_sha256:738175b7cbe71648a3c3b2e74f7783b373954ff7a466fcd78bb460c2fbc84c68
 subject_grain:   reports/2026-09-28-capability-0.1-budu-ryzen1600-litrun-a32bc86e.subject-grain.tsv

@@ -2,7 +2,7 @@
 report:          reports/2026-10-29-capability-0.3-ryzen7700x-first-614d45eb3.tsv
 report_sha256:   db16b3fac432eabeb27be4290da474412053431e675cdeb400b22b62db19ff07
 index:           store/index.tsv
-index_sha256:    f8dd1096c500c7affac10eb0a5ce78adfe820441c9035ea85e281ddda8ea8b80
+index_sha256:    df3cfbc362f8280157df05fc3db636a4fa64be31544f9885f438c96ac9f8d0ae
 predictions:     (none)
 predictions_sha256:(none)
 subject_grain:   reports/2026-10-29-capability-0.3-ryzen7700x-first-614d45eb3.subject-grain.tsv
