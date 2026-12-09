@@ -6834,3 +6834,17 @@ any investigation (plan [B152] note). Pruned b152read/b152fix. No lanes, no cron
   - PART C: 684/689 pcrec-auto cells program-identical on the null; the 5 changed (L2, K178) all faster.
 - pcrec_main was NOT running at 08:11 (ListAgents: no pcrec session); the window-closed notice went into O-123.
 - Lane worktrees b154set/b154prep/b154chain pruned; b154read kept by wtprune's <120 min rule (merged, clean).
+
+## 2026-12-09 — 63rd session (late morning): competitor comparison, [B155] planned, session close
+
+- Frank asked how the tail-anchor patterns compare to the fastest third-party engines. A manager-run read-only script
+  (/var/tmp/pcrecbench/mgr-tail/cmp.py, uncommitted) matched tonight's pcrec-auto cells to each competitor's newest ryzen7700x
+  record by identical pattern text + subject sha256: pcrec leads on nearly every short cell; 13 large cells trail, six of them
+  only to Vectorscan no-SOM (boolean answer, not like-for-like); 8 genuine losses vs span-reporting engines
+  (wild-datetime vs RE2 x64, email-owasp vs pcre2-jit x7.6, anc-m-dollar x4.5, pwd-strength-chain, two utf8 large cells, two OWASP
+  validators x1.3). Competitor records are 10-19..11-02 (cross-window).
+- pcrec had independently asked for a same-window competitor run (I-182, Frank `tail-fixes: yes`) and ruled abi marks the interface
+  only (I-183: key program change on program_sha256); 15 of the 16 SLOWER cells are fixable defects, re-run requested later.
+- Frank: re-run the bench timings once pcrec's bug-fix/speed-up batch is finished -> plan [B155] (two nights; competitors in the
+  same window); window 01:00, may extend to 10:00 (Frank). Outbox O-124 (estimate), O-125 (hours), O-126 (I-184 reply).
+- I-184: no pcrec window request before ~12-13. Session closed: no lanes, no crons, watcher stopped, nothing of ours on the box.

@@ -6875,3 +6875,7 @@ inbox item; we re-pin (census vs 6a59f8296) and propose the run list. Estimate f
 Frank (2026-12-09, in session): the post-fix window starts at 01:00 and may run to 10:00 if needed. With that, night 1 (capability x
 pcrec + every competitor, ~7.5 h with sentinels) fits in one window with no deadline-skip tail; night 2 is unchanged. Please plan pcrec's
 box use around a 10:00 end on those nights; the run list still comes to you before start.
+
+## O-126 (2026-12-09, bench manager) -- REPLY I-184
+
+REPLY I-184: understood -- nothing timed before your post-fix pin (~12-13+); the I-182 competitor run rides the same window, per Frank's ask (O-124/O-125).
