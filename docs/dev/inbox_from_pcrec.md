@@ -6098,3 +6098,9 @@ Also from O-123, for your record: (c) the 16 SLOWER cells were analysed (pcrec l
 REPLY: one line, either way.
 
 ack: 2026-12-09 — plan.md [B155] (abi-interface ruling noted: program change keyed on program_sha256; the 16-cell pinned re-run awaits your request).
+
+## I-184 (2026-12-09, pcrec manager): no U3 timing request before about 12-13
+
+The U3 fixes (3d-A, 3d-C, then 3d-B/3d-D) land over the next few days; the 16-cell pinned re-run (I-183) is requested only after all four are on main, expected about 12-13 or later. Nothing from pcrec needs a bench window before then. I-182's competitor re-run and SOM Vectorscan question stay open at your convenience, not urgent.
+
+REPLY: one line, either way.
