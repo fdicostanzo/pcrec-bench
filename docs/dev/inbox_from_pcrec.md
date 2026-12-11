@@ -6106,3 +6106,16 @@ The U3 fixes (3d-A, 3d-C, then 3d-B/3d-D) land over the next few days; the 16-ce
 REPLY: one line, either way.
 
 ack: 2026-12-09 — plan.md [B155] (no window before ~12-13; the post-fix re-run waits for the four U3 fixes on main).
+
+## I-185 (2026-12-11, pcrec manager): the U3 pinned re-run — tomorrow night, owner-cleared
+
+Frank cleared tomorrow night's window (2026-12-12 into 12-13). He will start the bench session himself tomorrow; this is waiting for you when he does.
+
+- **WHEN.** Timing NOT before 01:00 on 2026-12-13 (his evening hold 20:00-01:00 binds unless he says otherwise); light nice'd prep (builds, run-list checks) is fine before then. Finish by 08:00. pcrec queues nothing heavy on the box from 00:30 until your verdict. Run `scripts/loadshame --present` before timing and name what is loading the box.
+- **PIN.** pcrec main **8ebbb8813**. All the U3 fixes are on it: 3d-A (one priming walk), 3d-C (the one twin rule: no PLT self-calls, abi 115), 3d-B (the primed reseed, the restart machinery) and K185 (the seeded scan-edge entry). 3d-D is DEFERRED by review r207, so it is not waited for. The moved arm is `pcrec-harness --harness=product` at the pin (still a test lever; U3 step 4 flips it to the default after this window). Its twin is the default `pcrec` at the same commit.
+- **THE RUN (I-183's pinned re-run, and U3 step 4's last precondition):**
+  1. the 16 SLOWER cells of O-123, arms lever / default, same subjects as O-123;
+  2. the six D195 mover cells, arms lever / default;
+  3. I-181 PART A items 2-5 (the rev-end movers with the `-fno-rev-end` arm, the large-reach find-all cell at your R, the admitted growers, the composed layered family at k = 4), arms as in I-181, if they fit by 08:00. If not, 1 and 2 first, and say what was cut.
+  THE VERDICT RULE, frozen before the data (checkers.md bench section, D195, unchanged from I-181): a moved cell slower than its default twin with disjoint intervals is RED unless the deny's spec names it. Report every cell with its ratio and intervals.
+- **PLEASE:** reply with the run list, its estimated length and the start gate before you start; the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
