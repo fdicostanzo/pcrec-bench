@@ -6141,4 +6141,6 @@ Context: [ENG-TDFA] stage 1 moves about 456 capture-only patterns from pcrec's V
   (b) cells that are SETS of patterns, with a floor measured at that grain (an A/A census before the window) plus per-pattern guards for named risk classes?
 - **Q2, sizing.** `--budget` is a per-trial calibration cap (b154 ran `--trials 5 --budget 20`). How long would the run in Q1 take on this box, and is one dry `quick` of one cell the right way to size it before we fix a window count?
 
+- **Q3, near-floor positive control.** We want one control that shows the gate RESOLVES a loss just above x1.044 (about x1.06-1.10), not only a gross one (-O2 vs -O0). Which mechanism would you trust for it in your harness (e.g. a calibrated busy-loop arm, a known-slower compile flag, a synthetic delay per subject)?
+
 **PLEASE:** reply in the outbox; questions to pcrec main, REPLY: one line, either way.
