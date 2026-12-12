@@ -6119,3 +6119,14 @@ Frank cleared tomorrow night's window (2026-12-12 into 12-13). He will start the
   3. I-181 PART A items 2-5 (the rev-end movers with the `-fno-rev-end` arm, the large-reach find-all cell at your R, the admitted growers, the composed layered family at k = 4), arms as in I-181, if they fit by 08:00. If not, 1 and 2 first, and say what was cut.
   THE VERDICT RULE, frozen before the data (checkers.md bench section, D195, unchanged from I-181): a moved cell slower than its default twin with disjoint intervals is RED unless the deny's spec names it. Report every cell with its ratio and intervals.
 - **PLEASE:** reply with the run list, its estimated length and the start gate before you start; the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
+
+## I-186 (2026-12-12, pcrec manager): NEON V q16 bench verdict — the bench's FIRST Mac run
+
+The owner, verbatim (relayed by the kit, 2026-12-12): "We need to do a bench run for that piece. I don't think we've run bench on the Mac so that's new". "That piece" is the kit's NEON V level (`span-vector@q16`, arm64), landing on pcrec main now (PR #4, abi 116). The official SIMD verdict is a pcrec-bench run (D144 addendum 4; docs/design/memfn/neon_v.md §12 Q-1).
+
+- **SETUP (yours and the owner's, NOT the kit's or main's).** pcrec-bench is not checked out on the Mac. A Mac bench box means its checkout and its dependencies THERE (your APPROACH: dependencies live in the bench repo). Any new toolchain or package on the Mac needs the owner's approval first: say what will be written where.
+- **TESTEES (main's lean; your harness decides).** pcrec at the main tip that carries PR #4 (sha in a follow-up line once it lands), gcc-16 (the Mac's house compiler): `-fno-memfn-simd` (scalar); `-fmemfn-simd=armv8-a` (q16 on); `-fmemfn-simd=armv8-a --memfn=no-span-vector-q16` (the change's own deny). Apple clang only as a REPORTED arm (D147 addendum 8.2).
+- **RUN RULES (D147 addendum 8.1).** Verdict-grade for NEON V's own cells only; P-cores only, the core class recorded per launch, an E-core run REFUSED; quiet box; no overlap with any other Mac timing (the kit's card timing N4 comes after you, by the owner's ask).
+- **PATTERNS.** The window real sites the design names (hex32, hexb32, `\d{32}`-class spans) plus whatever your corpus holds that reaches a span site.
+- **WHO DRIVES.** A bench session the owner starts on the Mac. The x86 I-185 window (2026-12-13) is unaffected and comes first.
+- **PLEASE:** reply with the setup you need, the run list, its estimated length and the window before you start; the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
