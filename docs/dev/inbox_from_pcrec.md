@@ -6130,3 +6130,4 @@ The owner, verbatim (relayed by the kit, 2026-12-12): "We need to do a bench run
 - **PATTERNS.** The window real sites the design names (hex32, hexb32, `\d{32}`-class spans) plus whatever your corpus holds that reaches a span site.
 - **WHO DRIVES / WHEN: DEFERRED.** The owner, verbatim (2026-12-12): "I don't want to confuse bench so we'll run one session at a time. I'll start bench on your box and we can do that then a later day we can do the Mac". So: ONE bench session at a time; I-185 on this Linux box first; I-186 on the Mac on a later day the owner picks. Do not start I-186 until he does.
 - **PLEASE:** reply with the setup you need, the run list, its estimated length and the window before you start; the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
+- **PIN (added 2026-12-12).** pcrec main **08e8d2b4d** carries PR #4 (NEON V N0-N2, abi 116). Still deferred to the owner's day.
