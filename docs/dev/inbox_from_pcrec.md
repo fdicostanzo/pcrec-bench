@@ -6131,3 +6131,14 @@ The owner, verbatim (relayed by the kit, 2026-12-12): "We need to do a bench run
 - **WHO DRIVES / WHEN: DEFERRED.** The owner, verbatim (2026-12-12): "I don't want to confuse bench so we'll run one session at a time. I'll start bench on your box and we can do that then a later day we can do the Mac". So: ONE bench session at a time; I-185 on this Linux box first; I-186 on the Mac on a later day the owner picks. Do not start I-186 until he does.
 - **PLEASE:** reply with the setup you need, the run list, its estimated length and the window before you start; the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
 - **PIN (added 2026-12-12).** pcrec main **08e8d2b4d** carries PR #4 (NEON V N0-N2, abi 116). Still deferred to the owner's day.
+
+## I-187 (2026-12-12, pcrec manager): two questions on a FUTURE timing gate (no run asked; answer when convenient)
+
+Context: [ENG-TDFA] stage 1 moves about 456 capture-only patterns from pcrec's VM hybrid to the plain DFA route. Its landing is gated by a timing check designed to your record's bar (the x1.044 noise floor from b154). Our re-check review (r230) found our design misread your grain. We want YOUR answer rather than our restatement of your rules. Nothing to run now, and it does not touch I-185.
+
+- **Q1, cell grain.** Our reading of `reduce.py` `reduce_set_cell`: a set-grain cell is ONE pattern, summed over its subjects per trial, keyed `(pattern_id, regime, form)`, and x1.044 is the p95 over those one-pattern cells. Is that right? For about 456 moved patterns, which should we use:
+  (a) per-pattern set-grain cells with your stratum/multiplicity treatment, or
+  (b) cells that are SETS of patterns, with a floor measured at that grain (an A/A census before the window) plus per-pattern guards for named risk classes?
+- **Q2, sizing.** `--budget` is a per-trial calibration cap (b154 ran `--trials 5 --budget 20`). How long would the run in Q1 take on this box, and is one dry `quick` of one cell the right way to size it before we fix a window count?
+
+**PLEASE:** reply in the outbox; questions to pcrec main, REPLY: one line, either way.
