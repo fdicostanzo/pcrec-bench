@@ -55,6 +55,6 @@ for r in sorted(mv,key=lambda r:(r['set'],r['pat'],r['reg'])): out.append(line(r
 idn=[r for r in rest if not r['moved']]
 import statistics
 d=sorted(abs(r['ratio']-1) for r in idn)
-out.append(f"\nSame-program syntax/utf8 lever-vs-default cells (the cross-RECORD null: lever and twin ran in different records, 07:33 vs 08:17 for syntax): n={len(idn)}, median ratio x{statistics.median(r['ratio'] for r in idn):.4f}, p95 |d| {d[int(.95*(len(d)-1))]*100:.1f}%, max {d[-1]*100:.1f}%; cells over the floor x1.044: {[(r['set'][:3],r['pat'],r['reg'],round(r['ratio'],3)) for r in idn if r['ratio']>1.044]}")
+out.append(f"\nSame-program syntax/utf8 lever-vs-default cells (the cross-RECORD null: lever and twin ran in different records, syntax lever `T073351Z` vs twin `T081747Z`): n={len(idn)}, median ratio x{statistics.median(r['ratio'] for r in idn):.4f}, p95 |d| {d[int(.95*(len(d)-1))]*100:.1f}%, max {d[-1]*100:.1f}%; cells over the floor x1.044: {[(r['set'][:3],r['pat'],r['reg'],round(r['ratio'],3)) for r in idn if r['ratio']>1.044]}")
 open(os.path.join(H,'partA_tables.md'),'w').write('\n'.join(out)+'\n')
 print('\n'.join(out))
