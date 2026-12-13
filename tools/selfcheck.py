@@ -3825,10 +3825,25 @@ B152_DENY = {
 }
 
 
+#: [B156] (pin 8ebbb8813, abi 115 over 6a59f8296): abi 115's twin rule (3d-C) moves NO size
+#: (pcrec's emit-size definition excludes the forwarder scaffold -- every other ledger row
+#: passed unchanged); ONE witness moves a PROGRAM: github-pat's DFA re-seed gains the
+#: `if (cand != scan_position)` guard (+71 B emit and code; U3 3d-B's primed-reseed/restart
+#: machinery, a non-abi program change per D207), MEASURED at the build (lane b156prep census,
+#: docs/dev/measurements/2026-12-12-b156prep-census.tsv: 42,321:27,463 -> 42,392:27,534 raw
+#: emit at the census's argv; +71 through the adapter, want 42,328 -> got 42,399).
+B156_RESID = {
+    ('capability wild-secrets-github-pat under auto: S1 run-pinned-bounded, dominated', 'plain'): (71, 71, 0),
+}
+
+
 def _b152_moved(expected, label, form, em):
-    """`expected` with B152_FLAT + B152_RESID on the size keys and B152_VALUES' values."""
+    """`expected` with B152_FLAT + B152_RESID (+ [B156]'s B156_RESID) on the size keys and
+    B152_VALUES' values."""
     out = dict(expected)
     r = B152_RESID.get((label, form), (0, 0, 0))
+    r6 = B156_RESID.get((label, form), (0, 0, 0))
+    r = tuple(a + b for a, b in zip(r, r6))
     flat = (B152_FLAT, B152_FLAT, 0)
     for i, k in enumerate(("emit_bytes", "emit_code_bytes", "vm_program_bytes")):
         v = out.get(k)
