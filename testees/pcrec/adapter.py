@@ -2892,6 +2892,20 @@ SCAN_EDGE_MATCH_FNS = ("match",)
 #: scaffold and is counted in NEITHER column).
 SCAN_EDGE_SEARCH_FNS = SCAN_EDGE_SEARCH_FNS + ("_find",)
 SCAN_EDGE_ITER_FNS = ("_retry",)
+
+#: [B156] (pin 8ebbb8813, abi 115, [CHECKERS] U3 3d-C "ONE TWIN RULE",
+#: pcrec abi_changelog 115 / checkers.md step 3d-C): an entry another emitted
+#: entry calls (`_search`, `_match`, `_match_caps`, `_next`, and on the VM's
+#: FORWARD/SHARED rungs the three `_in` entries) is now written ONCE as
+#: `static <prefix>__<entry>` and the exported `<prefix>_<entry>` is a
+#: one-line FORWARDER to it (no marker can land in a forwarder). So the
+#: machine body that USED to be `<prefix>_match` is `<prefix>__match`: the
+#: twin is classified as the entry it is the body of. MEASURED at the
+#: build: lookflip end-lb-c-z under pcrec-auto-lookprod carries its edge in
+#: `rx__match`. `__find` / `__retry` are NOT entry twins (no exported
+#: `_find`/`_retry`) and keep their [B142] rows above.
+SCAN_EDGE_TWIN_ENTRIES = ("search", "match", "match_caps", "next",
+                          "search_in", "match_in", "match_caps_in")
 _ATTR_RE = re.compile(rb"__attribute__\(\(.*?\)\)")
 
 
@@ -2936,6 +2950,9 @@ def scan_edge_counts(paths, prefix=ARTIFACT_PREFIX):
                 base = None
                 if fn and fn.startswith(prefix + "_"):
                     base = fn[len(prefix) + 1:]
+                if base and base.startswith("_") \
+                        and base[1:] in SCAN_EDGE_TWIN_ENTRIES:
+                    base = base[1:]               # abi 115 twin ([B156])
                 if base in SCAN_EDGE_SEARCH_FNS:
                     search += 1
                 elif base in SCAN_EDGE_MATCH_FNS:
