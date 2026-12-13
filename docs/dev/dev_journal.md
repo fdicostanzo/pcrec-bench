@@ -6848,3 +6848,23 @@ any investigation (plan [B152] note). Pruned b152read/b152fix. No lanes, no cron
 - Frank: re-run the bench timings once pcrec's bug-fix/speed-up batch is finished -> plan [B155] (two nights; competitors in the
   same window); window 01:00, may extend to 10:00 (Frank). Outbox O-124 (estimate), O-125 (hours), O-126 (I-184 reply).
 - I-184: no pcrec window request before ~12-13. Session closed: no lanes, no crons, watcher stopped, nothing of ours on the box.
+
+## 2026-12-12 — 64th session (evening): I-185 prep, the window at 8ebbb8813 queued for 01:00
+
+- Frank started the session ("prepare for a bench run but nice your processes until the box is free"). Inbox I-185 (the U3
+  pinned re-run) -> plan [B156]; I-186 (Mac NEON V) -> [B157] deferred to the owner's day; I-187 (ENG-TDFA gate questions)
+  -> [B158], answered after the window. All prep ran under `nice -n 19 taskset -c 0-5` during Frank's 20:00-01:00 hold.
+- b156prep (opus), merged 8844af19: roster re-pinned to 8ebbb8813 (abi 115), also_pins 6a59f8296 (d6c5e71a5 retired).
+  abi 115 (U3 3d-C) puts each called entry in a `static <p>__<entry>` body behind a public forwarder; `scan_edge_counts`
+  refused markers in the twins (5/9 run-list cells failed the first smoke) -> SCAN_EDGE_TWIN_ENTRIES. New ENGINE_SEL value
+  `declined-lookaround-dfa` (D206, lever-only, in our fallback bucket, not pcrec's five). Smoke 9/9 validate; census of
+  the run-list sets (docs/dev/measurements/2026-12-12-b156prep-census.tsv, v3 + a census-side "t115" twin fold): default
+  arms 507/512 identical (5 capability rows: K185, K182 -- no abi step), lever arms 58/372 changed (21 to `handoff`).
+  Registries axes 185/50, limits 83; catalogue 3.25. OWED: sidecar regen for 3.25 (check-interpret 131 fail until
+  then), the full-roster census, a full make check, whether "t115" becomes program identity v4.
+- b156chain (sonnet), merged: docs/dev/lanes/b156win_chain.sh/_wrap.sh. Order per pcrec-main (cut Part A before the D195
+  movers): sentinel; lookflip x {lookprod, auto}; syntax/utf8 lever/default ABBA as whole sets (no pinned pattern filter);
+  lookflip x lookprod-norevend (skippable); capability competitor tail (skippable); closing sentinel. 240 min core.
+  The lane's rehearsal was still running after its handback; the manager killed it by PID (cwd verified) at 23:53.
+- Window reservation 700-bench-b156win queued 23:54, not_before 2026-12-13T01:00, cap 25200 s, HARD_END 08:00.
+  pcrec-main acked the run list (nothing of theirs on the box before 08:30). Load at 23:54 was ~9, mostly Frank's session.
