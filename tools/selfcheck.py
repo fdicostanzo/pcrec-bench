@@ -3828,8 +3828,9 @@ B152_DENY = {
 #: [B156] (pin 8ebbb8813, abi 115 over 6a59f8296): abi 115's twin rule (3d-C) moves NO size
 #: (pcrec's emit-size definition excludes the forwarder scaffold -- every other ledger row
 #: passed unchanged); ONE witness moves a PROGRAM: github-pat's DFA re-seed gains the
-#: `if (cand != scan_position)` guard (+71 B emit and code; U3 3d-B's primed-reseed/restart
-#: machinery, a non-abi program change per D207), MEASURED at the build (lane b156prep census,
+#: `if (cand != scan_position)` guard (+71 B emit and code; pcrec K182, b6f5bf43c, a
+#: wrong-answer fix: offset-set/run-pinned rows reseed only where the skip moved -- a non-abi
+#: program change per D207), MEASURED at the build (lane b156prep census,
 #: docs/dev/measurements/2026-12-12-b156prep-census.tsv: 42,321:27,463 -> 42,392:27,534 raw
 #: emit at the census's argv; +71 through the adapter, want 42,328 -> got 42,399).
 B156_RESID = {
