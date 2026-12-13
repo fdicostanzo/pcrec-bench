@@ -3825,10 +3825,26 @@ B152_DENY = {
 }
 
 
+#: [B156] (pin 8ebbb8813, abi 115 over 6a59f8296): abi 115's twin rule (3d-C) moves NO size
+#: (pcrec's emit-size definition excludes the forwarder scaffold -- every other ledger row
+#: passed unchanged); ONE witness moves a PROGRAM: github-pat's DFA re-seed gains the
+#: `if (cand != scan_position)` guard (+71 B emit and code; pcrec K182, b6f5bf43c, a
+#: wrong-answer fix: offset-set/run-pinned rows reseed only where the skip moved -- a non-abi
+#: program change per D207), MEASURED at the build (lane b156prep census,
+#: docs/dev/measurements/2026-12-12-b156prep-census.tsv: 42,321:27,463 -> 42,392:27,534 raw
+#: emit at the census's argv; +71 through the adapter, want 42,328 -> got 42,399).
+B156_RESID = {
+    ('capability wild-secrets-github-pat under auto: S1 run-pinned-bounded, dominated', 'plain'): (71, 71, 0),
+}
+
+
 def _b152_moved(expected, label, form, em):
-    """`expected` with B152_FLAT + B152_RESID on the size keys and B152_VALUES' values."""
+    """`expected` with B152_FLAT + B152_RESID (+ [B156]'s B156_RESID) on the size keys and
+    B152_VALUES' values."""
     out = dict(expected)
     r = B152_RESID.get((label, form), (0, 0, 0))
+    r6 = B156_RESID.get((label, form), (0, 0, 0))
+    r = tuple(a + b for a, b in zip(r, r6))
     flat = (B152_FLAT, B152_FLAT, 0)
     for i, k in enumerate(("emit_bytes", "emit_code_bytes", "vm_program_bytes")):
         v = out.get(k)
@@ -13017,8 +13033,8 @@ def check_b135s3_stamps():
 
 
 def check_b135_two_pin_window():
-    """[B135] the TWO-PIN WINDOW mechanism ([B154]: canonical 6a59f8296, the
-    one also_pin d6c5e71a5; cb32eda28, 614d45eb3, 9ae59f5d4, 6b2dbd3e, 00c97769 and b8337c33
+    """[B135] the TWO-PIN WINDOW mechanism ([B156]: canonical 8ebbb8813, the
+    one also_pin 6a59f8296; d6c5e71a5, cb32eda28, 614d45eb3, 9ae59f5d4, 6b2dbd3e, 00c97769 and b8337c33
     left the allowlist and are refused BY NAME): one process selects a15fb77b
     (configs.toml `also_pins`) through $PCRECBENCH_PCREC_PIN, the other
     keeps the canonical pin; the override is refused BY NAME when it names
@@ -13042,18 +13058,18 @@ def check_b135_two_pin_window():
         os.environ.pop(env, None)
         os.environ.pop("CC", None)
         canon = adapter.pin()
-        os.environ[env] = "d6c5e71a5"
+        os.environ[env] = "6a59f8296"
         before = adapter.pin()
         os.environ[env] = canon
         same = adapter.pin()
-        if (canon, before, same) == ("6a59f8296", "d6c5e71a5", "6a59f8296"):
+        if (canon, before, same) == ("8ebbb8813", "6a59f8296", "8ebbb8813"):
             ok("b135 two-pin: the override selects an also_pin, the canonical "
                "value is a no-op", "%s / %s / %s" % (canon, before, same))
         else:
             bad("b135 two-pin: the override selects an also_pin",
                 "canonical %r, override %r, override==canonical %r"
                 % (canon, before, same))
-        for retired in ("b8337c33", "00c97769", "6b2dbd3e", "9ae59f5d4", "614d45eb3", "cb32eda28"):
+        for retired in ("b8337c33", "00c97769", "6b2dbd3e", "9ae59f5d4", "614d45eb3", "cb32eda28", "d6c5e71a5"):
             os.environ[env] = retired
             try:
                 adapter.pin()
@@ -13081,7 +13097,7 @@ def check_b135_two_pin_window():
         # distinct ids, one config
         ids, shas = {}, {}
         drv = os.path.join(tmp, "pcrec_driver")
-        for tag, pin in (("before", "d6c5e71a5"), ("after", "6a59f8296")):
+        for tag, pin in (("before", "6a59f8296"), ("after", "8ebbb8813")):
             os.environ[env] = pin
             adapter.prepare("pcrec-auto", tmp)
             blk = adapter.describe("pcrec-auto", tmp)
@@ -13090,9 +13106,9 @@ def check_b135_two_pin_window():
             if not blk.get("engine_commit", "").startswith(pin):
                 bad("b135 two-pin: describe() names the selected pin",
                     "engine_commit %r for pin %s" % (blk.get("engine_commit"), pin))
-        if ids["before"] != ids["after"] and "d6c5e71a5" in ids["before"] \
-                and "6a59f8296" in ids["after"] \
-                and ids["before"].replace("d6c5e71a5", "6a59f8296") == ids["after"]:
+        if ids["before"] != ids["after"] and "6a59f8296" in ids["before"] \
+                and "8ebbb8813" in ids["after"] \
+                and ids["before"].replace("6a59f8296", "8ebbb8813") == ids["after"]:
             ok("b135 two-pin: the two pins derive DISTINCT testee_ids that "
                "differ in the pin alone", "%s / %s" % (ids["before"], ids["after"]))
         else:

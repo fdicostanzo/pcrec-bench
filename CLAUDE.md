@@ -387,6 +387,13 @@ build's `pcrec-harness --harness=product`, [CHECKERS] U3's lever) and three `pcr
 census docs/dev/measurements/2026-12-08-b154prep-census.txt: 19,352 identical / 114 changed / 89 refusal movers / 0
 unattributed; lever + `-fno-long-lookaround-dfa` == default on 96/96 lookaround rows; catalogue 3.24;
 docs/dev/lanes/b154prep_report.md, testees/pcrec/CLAUDE.md "Re-pin at 6a59f8296".
+2026-12-12: [B156] (lane b156prep, inbox I-185) RE-PINNED the WHOLE roster to **8ebbb8813 (abi 115)**, `also_pins` =
+`6a59f8296` (d6c5e71a5 retired): ONE abi step 115, [CHECKERS] U3 3d-C's "one twin rule" (`static <p>__<entry>` bodies,
+exported forwarders) -- the scan-edge counter now classifies the twin bodies (without it every scan-edge artifact was
+REFUSED); `RX_ENGINE_SEL` gains `declined-lookaround-dfa` (lever-only); programs move with NO abi step (D207: 3d-A/3d-B
+on the lever, K182/K185 on 5 default capability rows); registries axes 185/50 · limits 83 · definitions/schema
+byte-identical; run-list census docs/dev/measurements/2026-12-12-b156prep-census.tsv; catalogue 3.25;
+docs/dev/lanes/b156prep_report.md, testees/pcrec/CLAUDE.md "Re-pin at 8ebbb8813".
 Manager sessions start with the
 `pcrec-bench-manager` skill (.claude/skills/).
 

@@ -708,6 +708,11 @@ schema records it", raised before the store rule); CONTROL: the same call
 without `prime` is not refused by that rule. Needs the email subject trees
 generated (`make check` does it).
 
+[B156] (2026-12-12, lane b156prep, the re-pin to 8ebbb8813, abi 115; inbox I-185): `selfcheck.py` gains
+`B156_RESID` (github-pat +71 B, the one ledger witness whose program moved -- applied inside `_b152_moved`) and
+`check_b135_two_pin_window` is re-aimed (canonical 8ebbb8813, also_pin 6a59f8296, d6c5e71a5 retired);
+`check_calls.py`'s K134 arm runs its old-pin child at 6a59f8296.
+
 [B154] (2026-12-08, lane b154prep, the re-pin to 6a59f8296, abi 114; inbox I-181): `check_b154_stamps` --
 K178's never-match DFA (`empty`/`nomatch`) by value, the [CHECKERS] U3 lever through the adapter's new
 `compiler` axis (`pcrec-auto-lookprod` -> `pcrec-harness --harness=product`), the identity control (lever +

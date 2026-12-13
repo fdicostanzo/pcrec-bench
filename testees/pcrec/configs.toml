@@ -74,7 +74,7 @@
 # still an environment dimension"): on a `-clang` testee it still reads gcc,
 # and the artifact's compiler is read off `testee.build_flags` /
 # `testee_id`. Flagged for the schema panel, not worked around here.
-pin = "6a59f8296"
+pin = "8ebbb8813"
 
 # [B135] A SECOND pin measurable in the same window. `pin` is the canonical
 # one; a process selects one of these with $PCRECBENCH_PCREC_PIN (adapter.py
@@ -124,7 +124,14 @@ pin = "6a59f8296"
 # BEFORE of both steps and the last window's pin (O-122). cb32eda28 LEAVES the
 # allowlist (the BEFORE of nothing here; its build stays on disk,
 # `testee@cb32eda28` is refused by name).
-also_pins = ["d6c5e71a5"]
+# [B156] (2026-12-12): the canonical pin ADVANCED 6a59f8296 -> 8ebbb8813 (abi
+# 115, the whole roster, inbox I-185; ONE abi step 115 [CHECKERS] U3 3d-C "one
+# twin rule", plus 3d-A/3d-B/K185 which move programs WITHOUT an abi step --
+# D207: abi marks the interface only) and the list became [6a59f8296]: the
+# BEFORE of the step and the last window's pin. d6c5e71a5 LEAVES the
+# allowlist (the BEFORE of nothing here; its build stays on disk,
+# `testee@d6c5e71a5` is refused by name).
+also_pins = ["6a59f8296"]
 
 [testees.pcrec-auto]
 engine_mode = "auto"

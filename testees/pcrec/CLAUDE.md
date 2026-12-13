@@ -679,6 +679,38 @@ steps, and records both in its report:
    sentinel set, `bench/sentinel`, then reads it in the window itself).
 
 
+## Re-pin at 8ebbb8813 (abi 114 -> 115) — 2026-12-12, lane b156prep, inbox I-185
+
+The WHOLE ROSTER re-pins. Canonical pin **8ebbb8813** (abi 115, pcrec main, the U3 pinned re-run's pin);
+`configs.toml` `also_pins = ["6a59f8296"]` (the BEFORE); **d6c5e71a5 LEAVES the allowlist** (refused by name;
+`check_b135_two_pin_window` and `tools/check_calls.py`'s K134 arm re-aimed). Report docs/dev/lanes/b156prep_report.md;
+run-list census docs/dev/measurements/2026-12-12-b156prep-census.tsv (`probe_b156prep_census.py`).
+
+1. **ONE abi step, 115 = [CHECKERS] U3 3d-C "one twin rule"**: an entry another emitted entry calls (`_search`,
+   `_match`, `_match_caps`, `_next`, the VM's `_in` entries) is written once as `static <p>__<entry>`, the exported
+   entry a one-line forwarder, every internal call naming the twin. `struct rx_info` unchanged, shim floor STAYS 16;
+   the shim's dlsym'd exported entries are the forwarders (smoke: every answer matches). pcrec's emit-size
+   definition excludes the forwarder scaffold: no ledger size moved for abi 115 (check_mechanism_stamps 144/144 with
+   ONE per-witness program delta, `B156_RESID`).
+2. **The ADAPTER FIX abi 115 needed**: `scan_edge_counts` read `rx__match`/`rx__search` (the twin bodies) as an
+   unknown function and REFUSED every artifact with a scan edge (syntax, capability, lookflip lever cells failed
+   to compile on the first smoke). `SCAN_EDGE_TWIN_ENTRIES` classifies `<p>__<entry>` as the entry it is the body
+   of; `__find`/`__retry` keep their [B142] rows.
+3. **`RX_ENGINE_SEL` gains `declined-lookaround-dfa`** (D206: the lookaround DFA crossed its cells budget or a
+   DFA/size limit and was declined; it OUTRANKS any fallback value; `--list-axes` engine-route order 2). Declared;
+   in `ENGINE_SEL_FALLBACK` (the bench bucket), NOT in `ENGINE_SEL_OVERFLOW_FALLBACK`; no route implication
+   asserted. Reached only under the `--harness=product` lever; NO bench artifact in the run-list sets stamps it.
+4. **Programs (D207: abi marks the interface only)**: 3d-A/3d-B/K182/K185 move programs with no abi step. Run-list census
+   (t115 fold = undo the twin split, then v3): DEFAULT arms 507/512 compiled rows identical (5 capability changed:
+   K185's scan-edge entry test (a2b7160e1: the `!is_dead` clause dropped) on hex8-bounded whole / base10num-grok / -noatomic, K182's reseed `cand !=
+   scan_position` guard (b6f5bf43c, a wrong-answer fix: reseed only where the skip moved) on github-pat /
+   negation-scope-lookbehind-var); LEVER arms (pcrec-harness) 58 changed of 372 compiled: 46 of 60 lookflip
+   rows changed (+ syntax lkb-pos/-neg, utf8 asr-lb-fixed/-varwidth/-neg/-class): the primed-machine handoff
+   (`RX_DFA_PREFILTER` -> `handoff` at K < 0) on 21 rows.
+5. **Registries**: axes MAIN 183 -> **185** rows / 50 axes (`engine-route` +`declined-lookaround-dfa`, `fallback`
+   +`decline-product`); limits 82 -> **83** (`PCREC_MAX_LOOKAROUND_DFA_CELLS` 16384, raise-only flag);
+   definitions/schema BYTE-IDENTICAL. Catalogue **3.25** (sidecar regeneration OWED, reports/ was off-limits to the lane).
+
 ## Re-pin at 6a59f8296 (abi 112 -> 114) — 2026-12-08, lane b154prep, inbox I-181
 
 The WHOLE ROSTER re-pins. Canonical pin **6a59f8296** (abi 114, pcrec main); `configs.toml`
