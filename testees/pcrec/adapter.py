@@ -1150,7 +1150,15 @@ METADATA_DECL = {
         "values": ["selected", "forced", "overflowed-dfa",
                    "overflowed-prefilter", "collapsed-prefilter",
                    "declined-nullable", "size-cap-retry",
-                   "declined-nullable-default"],
+                   "declined-nullable-default",
+                   # [B156] (pin 8ebbb8813, [CHECKERS] U3 D206, NOT an abi
+                   # step: a stamp VALUE): the lookaround DFA crossed its
+                   # cells budget or a DFA/size limit and was DECLINED; the
+                   # artifact is the -fno-long-lookaround-dfa one and the
+                   # value OUTRANKS any fallback value it would carry
+                   # (match_api.md 6.3). Reached only under the
+                   # --harness=product lever at this pin.
+                   "declined-lookaround-dfa"],
         "source": "<PREFIX>_ENGINE_SEL ([OPT-4], pcrec abi 12+; two values "
                   "added at 263b013 -- [OPT-4.1]'s `declined-nullable` and "
                   "[LIM-1]'s `size-cap-retry` -- with no abi bump, and an "
@@ -2494,9 +2502,16 @@ EXCLUSIVE_SCOPES = ("dfa", "vm", "vm-hybrid")
 #: [B19]-era `vm_prefilter_lang_why` `size cap retry` prefix special-case is
 #: RETIRED (inbox I-25: "your bucket reads the value now, not the _LANG_WHY
 #: prefix").
+#: [B156] (pin 8ebbb8813): SEVEN -- `declined-lookaround-dfa` joins the
+#: bucket (it is `not in (selected, forced)`, and match_api.md 6.3 says a
+#: consumer asking "did this compile fall back?" also tests it, because it
+#: HIDES whatever fallback value the declined artifact would carry). It is
+#: NOT in pcrec's five (ENGINE_SEL_OVERFLOW_FALLBACK) and carries no
+#: route implication here: the artifact's other stamps say what it is.
 ENGINE_SEL_FALLBACK = ("overflowed-dfa", "overflowed-prefilter",
                        "collapsed-prefilter", "declined-nullable",
-                       "size-cap-retry", "declined-nullable-default")
+                       "size-cap-retry", "declined-nullable-default",
+                       "declined-lookaround-dfa")
 
 #: The subset of ENGINE_SEL_FALLBACK that pcrec itself calls "fell back" --
 #: its five, the ones where a CAP was hit (match_api.md 6.3). The complement

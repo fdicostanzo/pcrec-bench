@@ -3,8 +3,14 @@
 # 9), archived VERBATIM under a source header.
 # Everything below this header is the unmodified output of:
 #
-#     build/pcrec-6a59f8296/build/pcrec --list-definitions | grep -v '^#'
+#     build/pcrec-8ebbb8813/build/pcrec --list-definitions | grep -v '^#'
 #
+# pcrec commit 8ebbb8813 (rx_info.abi 115, read off a plain `abc` witness at this build),
+# archived 2026-12-12 by lane b156prep ([B156], inbox I-185): the pin ADVANCED 6a59f8296 (abi 114) -> 8ebbb8813 (abi 115,
+# ONE abi step 115 [CHECKERS] U3 3d-C 'one twin rule'; 3d-A/3d-B/K185 move programs with no abi step, D207;
+# 6a59f8296 stays runnable as an also_pin).
+# BYTE-IDENTICAL to 6a59f8296's body (75 data rows).
+# PREVIOUS archiving (6a59f8296), from the header it carried:
 # pcrec commit 6a59f8296 (rx_info.abi 114, read off a plain `abc` witness at this build),
 # archived 2026-12-08 by lane b154prep ([B154], inbox I-181): the pin ADVANCED d6c5e71a5 (abi 112) -> 6a59f8296 (abi 114,
 # TWO abi steps 113 [K175] / 114 [K178], plus [CHECKERS] U3 steps 1-2, lever-only; d6c5e71a5 stays runnable as an also_pin).
