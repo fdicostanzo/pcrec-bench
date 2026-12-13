@@ -1,0 +1,15 @@
+capability@0.4__pcrec_8ebbb8813_auto-caps-simdna__ryzen7700x__20261213T102225Z capability@0.4__pcrec_6a59f8296_auto-caps-simdna__ryzen7700x__20261209T070737Z
+cells compared 140 ok 137 no-number [('date-nested-plus', 'large-subject-throughput', 'plain'), ('dup-param-detect', 'large-subject-throughput', 'plain'), ('email-nested-plus', 'large-subject-throughput', 'plain')]
+null band (program-identical): 129 median ratio 1.0072 p95|d| 0.0666 p99 0.1060 max 0.4271
+short-subject-search 66 geomean x1.0147 median 1.0158
+large-subject-throughput 63 geomean x0.9967 median 1.0022
+beyond 5%: [('base10num-near-miss', 'large', 1.106, 'overlap'), ('doubled-word', 'large', 1.066, 'strict'), ('doubled-word', 'short', 1.056, 'strict'), ('evil-alt-nested', 'large', 0.917, 'overlap'), ('phone-list-nested-plus', 'large', 1.072, 'overlap'), ('phone-list-nested-plus', 'short', 0.95, 'overlap'), ('router-prefix-order', 'short', 1.057, 'strict'), ('tag-depth3-bound', 'short', 1.059, 'strict'), ('tail-dotstar-txt', 'large', 1.082, 'strict'), ('trim-nested-star', 'large', 0.573, 'overlap'), ('uuid-near-miss', 'large', 1.073, 'strict'), ('wild-semdiv-altorder-foo-foobar-rustregex', 'short', 1.11, 'strict'), ('wild-semdiv-dollar-trailing-newline-pcre2', 'large', 1.067, 'strict'), ('wild-semdiv-dollar-trailing-newline-pcre2', 'short', 1.061, 'strict'), ('wild-validator-ipv4-owasp', 'short', 0.944, 'overlap'), ('winpath-near-miss', 'large', 0.949, 'strict'), ('winpath-near-miss', 'short', 0.94, 'strict')]
+program-changed rows (census: K185 x3, K182 x2):
+  hex8-bounded                         large plain x1.012 [0.990,1.027] n=19 4,639,848.5 vs 4,587,054.1 cause=K185 emit 19056->19056 scan cover->cover prefilter none->none
+  hex8-bounded                         short plain x0.996 [0.981,1.027] n=75 609.3 vs 611.9 cause=K185 emit 19056->19056 scan cover->cover prefilter none->none
+  wild-logparse-base10num-grok         large plain x0.989 [0.984,1.004] n=19 9,819,784.3 vs 9,933,788.7 cause=K185 emit 37180->37142 scan unanchored->unanchored prefilter byte-class-bounded->byte-class-bounded
+  wild-logparse-base10num-grok         short plain x1.028 [1.013,1.050] n=75 1,226.6 vs 1,192.9 cause=K185 emit 37180->37142 scan unanchored->unanchored prefilter byte-class-bounded->byte-class-bounded
+  wild-logparse-base10num-noatomic     large plain x0.993 [0.978,1.011] n=19 7,515,153.4 vs 7,569,530.7 cause=K185 emit 26915->26877 scan unanchored->unanchored prefilter byte-class-bounded->byte-class-bounded
+  wild-logparse-base10num-noatomic     short plain x1.039 [1.020,1.067] n=75 881.8 vs 849.1 cause=K185 emit 26915->26877 scan unanchored->unanchored prefilter byte-class-bounded->byte-class-bounded
+  wild-secrets-github-pat              large plain x0.999 [0.984,1.023] n=19 351,281.0 vs 351,641.6 cause=K182 emit 42328->42399 scan unanchored->unanchored prefilter offset-set-bounded->offset-set-bounded
+  wild-secrets-github-pat              short plain x1.040 [0.987,1.052] n=75 376.5 vs 362.1 cause=K182 emit 42328->42399 scan unanchored->unanchored prefilter offset-set-bounded->offset-set-bounded

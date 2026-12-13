@@ -1,0 +1,72 @@
+ratio = pcrec/engine; LOSS = interval [min/max,max/min] entirely > 1; win = entirely < 1
+pcre2-jit {'LOSS': 24, 'win': 110, 'PCREC-FAIL': 3, 'gave-up/failed': 3} geomean ratio over ok cells x0.201 n_ok 134
+re2 {'absent': 50, 'win': 76, 'PCREC-FAIL': 2, 'LOSS': 7, 'tie': 1, 'wrong': 4} geomean ratio over ok cells x0.164 n_ok 84
+rust {'absent': 44, 'win': 74, 'PCREC-FAIL': 2, 'LOSS': 15, 'tie': 2, 'wrong': 3} geomean ratio over ok cells x0.486 n_ok 91
+vs-som {'absent': 52, 'LOSS': 16, 'win': 66, 'PCREC-FAIL': 2, 'wrong': 4} geomean ratio over ok cells x0.275 n_ok 82
+
+## pcre2-jit
+  wild-waf-crs-942270-union-select           large plain x9.502 [9.363,9.587] subj 19/19 pcrec 1,450,566.9 vs 152,651.6
+  wild-validator-email-owasp                 large plain x6.626 [4.781,6.734] subj 19/19 pcrec 31,116.9 vs 4,696.5
+  quoted-delim-match                         large plain x4.043 [3.840,4.271] subj 19/19 pcrec 1,423,532.0 vs 352,089.5
+  wild-datetime-moment-iso8601               large plain x3.725 [3.685,3.831] subj 19/19 pcrec 41,021.8 vs 11,013.3
+  pwd-strength-chain                         large plain x3.336 [3.246,3.385] subj 19/19 pcrec 450,037.8 vs 134,913.9
+  wild-semdiv-altorder-foo-foobar-rustregex  large plain x3.100 [3.065,3.148] subj 19/19 pcrec 506,440.6 vs 163,384.4
+  wild-datetime-datefinder-alternation       short plain x2.430 [2.324,2.733] subj 75/75 pcrec 57,372.3 vs 23,610.1
+  wild-datetime-datefinder-alternation       large plain x2.222 [2.166,2.344] subj 19/19 pcrec 698,260,605.6 vs 314,246,657.3
+  file-ext-order                             large plain x2.155 [2.106,2.160] subj 19/19 pcrec 322,483.4 vs 149,657.6
+  wild-secrets-github-pat                    large plain x2.116 [2.095,2.158] subj 19/19 pcrec 351,281.0 vs 165,987.1
+  utf8-lead-no-cont                          large plain x1.991 [1.953,2.027] subj 19/19 pcrec 2,326,497.6 vs 1,168,584.0
+  logparse-atomic                            large plain x1.968 [1.904,2.013] subj 19/19 pcrec 12,958.7 vs 6,583.8
+  logparse-atomic-removed                    large plain x1.937 [1.907,1.985] subj 19/19 pcrec 12,918.7 vs 6,668.5
+  pwd-strength-chain                         short plain x1.932 [1.909,1.968] subj 75/75 pcrec 5,925.1 vs 3,067.5
+  phone-list-nested-plus                     large plain x1.784 [1.416,2.273] subj 19/19 pcrec 3,700.6 vs 2,073.7
+  keyword-prefix-order                       large plain x1.666 [1.647,1.792] subj 19/19 pcrec 1,160,012.7 vs 696,350.9
+  wild-secrets-slack-webhook-url             large plain x1.662 [1.555,1.717] subj 19/19 pcrec 251,245.5 vs 151,186.9
+  balanced-parens-rec                        large plain x1.523 [1.497,1.565] subj 19/19 pcrec 611,352.6 vs 401,366.5
+  base10num-near-miss                        large plain x1.361 [1.188,1.704] subj 19/19 pcrec 2,700.5 vs 1,983.9
+  router-prefix-order                        large plain x1.256 [1.252,1.286] subj 19/19 pcrec 197,248.3 vs 157,033.1
+  numeric-id-nested-plus                     large plain x1.196 [1.147,1.225] subj 19/19 pcrec 2,447.9 vs 2,046.6
+  phone-palindrome-6                         large plain x1.196 [1.176,1.218] subj 19/19 pcrec 7,282,675.3 vs 6,091,254.9
+  wild-codegrammar-json-constant             large plain x1.061 [1.053,1.100] subj 19/19 pcrec 6,265,913.9 vs 5,908,271.7
+  high-byte-run                              large plain x1.010 [1.007,1.021] subj 19/19 pcrec 1,175,832.0 vs 1,164,031.7
+## re2
+  wild-datetime-moment-iso8601               large plain x35.692 [33.257,36.312] subj 19/19 pcrec 41,021.8 vs 1,149.3
+  wild-waf-crs-942360-concat-sqli            large plain x3.016 [2.923,3.284] subj 19/19 pcrec 18,661,832.2 vs 6,187,034.6
+  wild-waf-crs-942140-dbnames                large plain x1.485 [1.458,1.512] subj 19/19 pcrec 9,179,304.2 vs 6,180,646.5
+  wild-waf-crs-942270-union-select           large plain x1.186 [1.166,1.197] subj 19/19 pcrec 1,450,566.9 vs 1,222,599.8
+  file-ext-order                             large plain x1.094 [1.081,1.109] subj 19/19 pcrec 322,483.4 vs 294,718.9
+  wild-semdiv-altorder-foo-foobar-rustregex  large plain x1.091 [1.085,1.106] subj 19/19 pcrec 506,440.6 vs 464,376.4
+  wild-codegrammar-json-constant             large plain x1.016 [1.010,1.050] subj 19/19 pcrec 6,265,913.9 vs 6,165,757.0
+## rust
+  wild-codegrammar-json-constant             large plain x20.907 [20.759,21.413] subj 19/19 pcrec 6,265,913.9 vs 299,700.6
+  wild-datetime-datefinder-alternation       large plain x9.960 [9.772,10.394] subj 19/19 pcrec 698,260,605.6 vs 70,106,581.4
+  wild-semdiv-altorder-foo-foobar-rustregex  large plain x6.436 [6.374,6.541] subj 19/19 pcrec 506,440.6 vs 78,685.9
+  wild-waf-crs-942270-union-select           large plain x4.899 [4.778,4.921] subj 19/19 pcrec 1,450,566.9 vs 296,123.5
+  file-ext-order                             large plain x3.456 [3.332,3.476] subj 19/19 pcrec 322,483.4 vs 93,315.1
+  keyword-prefix-order                       large plain x3.218 [3.206,3.443] subj 19/19 pcrec 1,160,012.7 vs 360,438.7
+  wild-secrets-github-pat                    large plain x2.978 [2.935,3.035] subj 19/19 pcrec 351,281.0 vs 117,967.4
+  wild-waf-crs-942360-concat-sqli            large plain x2.707 [2.672,2.948] subj 19/19 pcrec 18,661,832.2 vs 6,893,358.4
+  router-prefix-order                        large plain x2.082 [2.054,2.112] subj 19/19 pcrec 197,248.3 vs 94,739.4
+  wild-datetime-datefinder-alternation       short plain x1.599 [1.547,1.798] subj 75/75 pcrec 57,372.3 vs 35,878.2
+  wild-waf-crs-942160-sleep-benchmark        large plain x1.496 [1.480,1.501] subj 19/19 pcrec 761,051.6 vs 508,860.0
+  wild-waf-crs-942140-dbnames                large plain x1.340 [1.311,1.353] subj 19/19 pcrec 9,179,304.2 vs 6,849,798.2
+  wild-waf-crs-942360-concat-sqli            short plain x1.304 [1.169,1.540] subj 75/75 pcrec 2,812.9 vs 2,156.5
+  wild-validator-us-zip-owasp                large plain x1.294 [1.286,1.302] subj 19/19 pcrec 95.1 vs 73.5
+  wild-validator-ipv4-owasp                  large plain x1.275 [1.270,1.280] subj 19/19 pcrec 93.6 vs 73.4
+## vs-som
+  wild-codegrammar-json-constant             large plain x25.118 [24.759,25.767] subj 19/19 pcrec 6,265,913.9 vs 249,461.4
+  logparse-atomic-removed                    large plain x18.701 [14.984,19.568] subj 19/19 pcrec 12,918.7 vs 690.8
+  wild-validator-email-owasp                 large plain x16.104 [11.709,16.407] subj 19/19 pcrec 31,116.9 vs 1,932.2
+  wild-waf-crs-942140-dbnames                large plain x16.046 [15.736,16.206] subj 19/19 pcrec 9,179,304.2 vs 572,062.4
+  high-byte-run                              large plain x11.118 [11.036,11.257] subj 19/19 pcrec 1,175,832.0 vs 105,757.1
+  wild-waf-crs-942360-concat-sqli            large plain x5.657 [5.435,6.107] subj 19/19 pcrec 18,661,832.2 vs 3,298,813.4
+  wild-datetime-datefinder-alternation       short plain x3.730 [3.615,4.289] subj 75/75 pcrec 57,372.3 vs 15,381.2
+  wild-waf-crs-942160-sleep-benchmark        large plain x3.236 [3.207,3.249] subj 19/19 pcrec 761,051.6 vs 235,178.8
+  wild-secrets-github-pat                    large plain x2.817 [2.796,2.890] subj 19/19 pcrec 351,281.0 vs 124,689.2
+  wild-waf-crs-942270-union-select           large plain x2.273 [2.164,2.535] subj 19/19 pcrec 1,450,566.9 vs 638,085.7
+  phone-list-nested-plus                     large plain x1.836 [1.703,2.311] subj 19/19 pcrec 3,700.6 vs 2,015.8
+  wild-secrets-slack-webhook-url             large plain x1.810 [1.696,1.859] subj 19/19 pcrec 251,245.5 vs 138,844.2
+  base10num-near-miss                        large plain x1.354 [1.208,1.668] subj 19/19 pcrec 2,700.5 vs 1,993.9
+  numeric-id-nested-plus                     large plain x1.227 [1.178,1.253] subj 19/19 pcrec 2,447.9 vs 1,995.7
+  keyword-prefix-order                       large plain x1.122 [1.112,1.205] subj 19/19 pcrec 1,160,012.7 vs 1,033,870.7
+  wild-secrets-slack-webhook-url             short plain x1.092 [1.078,1.112] subj 75/75 pcrec 525.3 vs 481.2
