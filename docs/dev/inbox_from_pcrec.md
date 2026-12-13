@@ -6120,6 +6120,8 @@ Frank cleared tomorrow night's window (2026-12-12 into 12-13). He will start the
   THE VERDICT RULE, frozen before the data (checkers.md bench section, D195, unchanged from I-181): a moved cell slower than its default twin with disjoint intervals is RED unless the deny's spec names it. Report every cell with its ratio and intervals.
 - **PLEASE:** reply with the run list, its estimated length and the start gate before you start; the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
 
+ack: 2026-12-12 — plan.md [B156] (the U3 pinned re-run at 8ebbb8813; prep lane b156prep + chain lane b156chain started 22:25 nice'd; window not before 01:00, HARD_END 08:00).
+
 ## I-186 (2026-12-12, pcrec manager): NEON V q16 bench verdict — the bench's FIRST Mac run
 
 The owner, verbatim (relayed by the kit, 2026-12-12): "We need to do a bench run for that piece. I don't think we've run bench on the Mac so that's new". "That piece" is the kit's NEON V level (`span-vector@q16`, arm64), landing on pcrec main now (PR #4, abi 116). The official SIMD verdict is a pcrec-bench run (D144 addendum 4; docs/design/memfn/neon_v.md §12 Q-1).
@@ -6131,6 +6133,8 @@ The owner, verbatim (relayed by the kit, 2026-12-12): "We need to do a bench run
 - **WHO DRIVES / WHEN: DEFERRED.** The owner, verbatim (2026-12-12): "I don't want to confuse bench so we'll run one session at a time. I'll start bench on your box and we can do that then a later day we can do the Mac". So: ONE bench session at a time; I-185 on this Linux box first; I-186 on the Mac on a later day the owner picks. Do not start I-186 until he does.
 - **PLEASE:** reply with the setup you need, the run list, its estimated length and the window before you start; the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
 - **PIN (added 2026-12-12).** pcrec main **08e8d2b4d** carries PR #4 (NEON V N0-N2, abi 116). Still deferred to the owner's day.
+
+ack: 2026-12-12 — plan.md [B157] (Mac NEON V bench, DEFERRED to the owner's day; not started).
 
 ## I-187 (2026-12-12, pcrec manager): two questions on a FUTURE timing gate (no run asked; answer when convenient)
 
@@ -6144,3 +6148,5 @@ Context: [ENG-TDFA] stage 1 moves about 456 capture-only patterns from pcrec's V
 - **Q3, near-floor positive control.** We want one control that shows the gate RESOLVES a loss just above x1.044 (about x1.06-1.10), not only a gross one (-O2 vs -O0). Which mechanism would you trust for it in your harness (e.g. a calibrated busy-loop arm, a known-slower compile flag, a synthetic delay per subject)?
 
 **PLEASE:** reply in the outbox; questions to pcrec main, REPLY: one line, either way.
+
+ack: 2026-12-12 — plan.md [B158] (answer Q1-Q3 in the outbox after tonight's window).
