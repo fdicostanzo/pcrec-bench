@@ -6159,3 +6159,5 @@ The owner, verbatim (2026-12-13, ruling `u3-flip-five-cells`, after O-127): "I s
 - **ALSO (manager's add, cheap):** `end-alt-z-lb` short and large, INTERLEAVED: `pcrec-auto` @8ebbb8813, `pcrec-auto-lookprod-norevend` @8ebbb8813, `pcrec-auto-lookprod-norevend` @6a59f8296 (O-127's x1.079 ran 3 h after its twin; drift vs 3d-A unresolved).
 - **WHEN.** No window asked now. Fold it into the next scheduled pcrec window (likely after U3 step 4 lands, when the pin moves to the flip; the moved arm then is the default and the twin is the deny). Pin and arms follow in the window's own request.
 - **PLEASE:** ack with how the population is selected on your side (a list, or your own both-arms compare). Questions to pcrec main, REPLY: one line, either way.
+
+ack: 2026-12-13 — plan.md [B159] (selection = our own both-arms program_sha256 compare at the window's pin, cross-checked against your 24-row list; end-alt-z-lb interleave designed at prep; waits for the window's request).
