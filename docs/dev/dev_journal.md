@@ -6868,3 +6868,18 @@ any investigation (plan [B152] note). Pruned b152read/b152fix. No lanes, no cron
   The lane's rehearsal was still running after its handback; the manager killed it by PID (cwd verified) at 23:53.
 - Window reservation 700-bench-b156win queued 23:54, not_before 2026-12-13T01:00, cap 25200 s, HARD_END 08:00.
   pcrec-main acked the run list (nothing of theirs on the box before 08:30). Load at 23:54 was ~9, mostly Frank's session.
+
+## 2026-12-13 — 64th session (night/morning): the I-185 window ran and was read
+
+- The owner extended his hold to 02:00 and then the night to 10:00 (relayed by pcrec-main): the 01:00 reservation was
+  cancelled, then r2 (02:00, 08:00); r3 queued 00:54 with not_before 02:00, cap 28800, the wrap exporting END 10:00
+  (eff8b8a7). Each cancel took ~3-27 min to clear through pcrec's queue.
+- b156win-r3 ran 02:00-09:21, BENCH_WINDOW_COMPLETE rc=0: 13/13 pinned cells measured (none inconclusive-spread);
+  capability x pcre2-interp deadline-skipped. The watcher's 50-min chain.log stall threshold fired falsely inside the 64-min
+  capability cell (chain.log writes per cell only); re-armed at 140 min. Records + regenerated sidecars (catalogue 3.25) b780c772.
+- Read lane b156read (sonnet), merged b57c473d; ledger docs/dev/ledgers/2026-12-13-b156-8ebbb8813.md; O-127 b007b8e1.
+  Of O-123's 16 SLOWER cells: 9 faster, 3 under the x1.044 floor (D206 add. 4) or overlapping, 4 SLOWER, all named or predicted.
+  Unpredicted: `-fno-rev-end` end-alt-z-lb large x1.079 and four outside-population cells (utf8 asr-lb-fixed throughput x4.116).
+  Same-window capability competitors: pcrec-auto loses 24/7/15/16 cells to jit/re2/rust/vectorscan-som (mostly large).
+- OWED: full-roster census at 8ebbb8813, full make check, trend report + viewer data, capability x pcre2-interp, I-187 answers
+  ([B158]), whether the census-side "t115" twin fold becomes program identity v4.
