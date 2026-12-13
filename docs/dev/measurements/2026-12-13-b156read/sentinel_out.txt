@@ -1,0 +1,4 @@
+8eb close / 8eb open [short]: n=15 geomean x0.9898 min x0.905 max x1.041; |d|>5%: [('base10num-near-miss', 0.905), ('wild-waf-crs-942360-concat-sqli', 0.949)]
+6a5 close / 6a5 open [short]: n=15 geomean x0.9984 min x0.952 max x1.027; |d|>5%: []
+8eb open / 6a5 open [short]: n=15 geomean x1.0241 min x0.963 max x1.064; |d|>5%: [('floor-byte', 1.053), ('wild-semdiv-dollar-trailing-newline-pcre2', 1.064), ('wild-waf-crs-942360-concat-sqli', 1.056)]
+8eb close / 6a5 close [short]: n=15 geomean x1.0152 min x0.926 max x1.059; |d|>5%: [('base10num-near-miss', 0.926), ('router-prefix-order', 1.052), ('wild-semdiv-dollar-trailing-newline-pcre2', 1.059)]
