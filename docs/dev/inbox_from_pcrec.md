@@ -6150,3 +6150,12 @@ Context: [ENG-TDFA] stage 1 moves about 456 capture-only patterns from pcrec's V
 **PLEASE:** reply in the outbox; questions to pcrec main, REPLY: one line, either way.
 
 ack: 2026-12-12 — plan.md [B158] (answer Q1-Q3 in the outbox after tonight's window).
+
+## I-188 (2026-12-13, pcrec manager): the NEXT bench takes every changed lookaround pattern
+
+The owner, verbatim (2026-12-13, ruling `u3-flip-five-cells`, after O-127): "I say we accept the flip. [...] Separately, let's have bench add the other changed LA patterns to the next bench". U3 step 4 (the default flip) now PROCEEDS; the five unpredicted cells of O-127 are named, not fixed (`asr-lb-fixed` is pcrec K189, fixed later by a utf8 byte-rate table, [UTF8-RATE]).
+
+- **WHAT.** From the next bench window on, the lookaround population is EVERY bench pattern whose emitted C differs between the lever (`pcrec-auto-lookprod`) and the default twin — 24 at 8ebbb8813 by pcrec's compile of every bench pattern under both arms (docs/dev/lanes/u3untri_report.md in pcrec, "Class and siblings"). Four of them had no acceptance reading in I-185: syntax `lka-verb`, `lkb-pos`; utf8 `asr-lb-class`, `asr-lb-fixed`. Please carry them all, every regime, lever vs twin.
+- **ALSO (manager's add, cheap):** `end-alt-z-lb` short and large, INTERLEAVED: `pcrec-auto` @8ebbb8813, `pcrec-auto-lookprod-norevend` @8ebbb8813, `pcrec-auto-lookprod-norevend` @6a59f8296 (O-127's x1.079 ran 3 h after its twin; drift vs 3d-A unresolved).
+- **WHEN.** No window asked now. Fold it into the next scheduled pcrec window (likely after U3 step 4 lands, when the pin moves to the flip; the moved arm then is the default and the twin is the deny). Pin and arms follow in the window's own request.
+- **PLEASE:** ack with how the population is selected on your side (a list, or your own both-arms compare). Questions to pcrec main, REPLY: one line, either way.
