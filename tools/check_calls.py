@@ -172,7 +172,8 @@ def _frames_giveup_and_flip(ok, bad, ad_mod):
     canonical pin AND the also_pin cb32eda28 (the first K134 pin, run in a child
     with the pin override) both answer all 256 calls. [B154] (canonical
     6a59f8296): cb32eda28 left the allowlist; the also_pin is d6c5e71a5. [B156]
-    (canonical 8ebbb8813): d6c5e71a5 left the allowlist; the also_pin is 6a59f8296."""
+    (canonical 8ebbb8813): d6c5e71a5 left the allowlist; the also_pin is 6a59f8296. [B159]
+    (canonical 9d90cb691): also_pins 8ebbb8813 and 6a59f8296; the flip probe still selects 6a59f8296."""
     exp_sha = None
     with open(os.path.join(ROOT, "bench", "unusual", "expectations_stream.tsv")) as f:
         for ln in f.read().splitlines()[1:]:
