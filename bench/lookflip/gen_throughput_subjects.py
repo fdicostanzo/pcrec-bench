@@ -18,6 +18,9 @@ first span and the non-overlapping match COUNT).
       cycling through the growers' satisfied / just-missed shapes
   tp-layered-256k        256 KiB of identifier-ish tokens, dense matches
       for the layered k=4 pattern
+  tp-dense-{foo,abc}-{256k,1m}  (0.2) `foo`/`abc` + 3 pseudo-random bytes, tiled:
+      the assertion-only find-all members' dense subjects
+  tp-prose-digit-1m      (0.2) 1 MiB [a-z0-9] tokens + spaces, for `(?<!ab)c+\\d{4}`
 
     python3 bench/lookflip/gen_throughput_subjects.py
 """
@@ -37,6 +40,7 @@ R = looktext.REACH_R
 N = looktext.GROW_COUNT
 M = looktext.AB_COUNT
 K256 = 256 * 1024
+IDENT_ALNUM = looktext.IDENT
 
 ROWS = []   # (id, bytes, desc)
 
@@ -99,6 +103,35 @@ add("tp-grow-256k", b"".join(parts)[:K256 - 1] + b"z",
 
 rng = Rng(0x64000)
 add("tp-layered-256k", ident_text(rng, K256), "256 KiB of identifier-ish tokens")
+
+
+# ---- 0.2 ([B159], I-188): appended after every 0.1 draw, own seeds ----------
+def dense(word, seed, n):
+    """`word` + 3 fresh deterministic pseudo-random bytes, tiled to n bytes
+    (every unit draws its own 3 bytes: NOT periodic)."""
+    rng = Rng(seed)
+    out = bytearray()
+    while len(out) < n:
+        out += word + bytes(rng.below(256) for _ in range(3))
+    return bytes(out[:n])
+
+
+for tag, word, seed in (("foo", b"foo", 0x65000), ("abc", b"abc", 0x66000)):
+    for sz, szn in (("256k", K256), ("1m", 4 * K256)):
+        add("tp-dense-%s-%s" % (tag, sz), dense(word, seed + szn // 1024, szn),
+            "%s: `%s` + 3 pseudo-random bytes per unit, tiled (a zero-width match every 6 B)"
+            % (sz, tag))
+
+rng = Rng(0x67000)
+_toks = []
+_size = 0
+while _size < 4 * K256:
+    _t = "".join(rng.pick(IDENT_ALNUM) for _ in range(2 + rng.below(8)))
+    _toks.append(_t)
+    _size += len(_t) + 1
+_body = " ".join(_toks).encode("ascii")[:4 * K256 - 1] + b"z"
+add("tp-prose-digit-1m", _body,
+    "1 MiB of [a-z0-9] tokens (2-9 long) separated by single spaces, last byte z")
 
 
 def main():

@@ -15,6 +15,8 @@ family. Every byte is deterministic (looktext.Rng, fixed seeds, no clock).
             short, a b{64} run at 63/64/65).
   layered-* identifier text for the composed k=4 pattern.
   floor-*   one line carrying the floor byte.
+  growla-*, zw-*, runc-*   (0.2) the look-ahead grower, the assertion-only
+            find-all patterns, the ab/c run patterns.
 
     python3 bench/lookflip/gen_subjects.py
 """
@@ -132,6 +134,24 @@ add("layered-digit-lead", b"abx9 q1w2e3r4 zzx5yy abc", "x[0-9] look-behind arm")
 
 # ---- floor -------------------------------------------------------------------
 add("floor-hash-line", b"# a comment line, one floor byte", "carries the floor byte '#'")
+
+# ---- 0.2 ([B159], I-188): appended AFTER every 0.1 subject, own seeds ---------
+# growla-*: `x(?=y{300})` -- an x then 299 / 300 / 301 y's (299 misses; 300
+# and 301 match: a look-ahead needs the count, not the end of the run).
+for k in (N - 1, N, N + 1):
+    rng = Rng(0x43000 + k)
+    add("growla-y%d-x" % k, prose(rng, 60) + b" x" + b"y" * k + b" tail",
+        "x then %d y's, for x(?=y{N})" % k)
+# zw-*: the assertion-only find-all patterns `(?<=foo)` / `(?=abc)`.
+add("zw-edges", b"abcXfoo", "abc at offset 0 and foo ending at the subject's last byte "
+    "(the empty matches at offsets 0 and n)")
+_z = Rng(0x44000)
+add("zw-mixed-300", prose(_z, 120) + b" foo1 abc2 fo abx foofoo abcabc " + prose(_z, 120),
+    "prose around foo / abc / near-misses / doubled runs")
+# runc-*: `(?<=ab)c+` and `(?<!ab)c+\\d{4}` over ab/c runs.
+add("runc-ab-mix", b"abccc xbcc aacc abc ab-c cc ccabcc abcccc.", "ab then c runs, with near-misses")
+add("runc-digit-mix", b"xcc1234 abc1234 ab c123 cc12345 c999 abcc5678 cccc0000",
+    "c runs then 4 / 3 / 5 digits, some right after ab")
 
 
 def main():
