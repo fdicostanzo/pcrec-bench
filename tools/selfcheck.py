@@ -3955,7 +3955,12 @@ STAMP_CASES = (
     # `auto`, so they never reach a VM prefilter decision to have one
     # declined. That is a FINDING for the ledger, not a reason to leave the
     # value unwitnessed.
-    ("VM hybrid, nullable language DECLINED ([OPT-4.2])", "pcrec-auto",
+    # [B159] (pin 9d90cb691, U3 step 4): the lookahead-forced VM hybrid is the
+    # PRE-FLIP default -- the default now hosts the lookahead on the DFA -- so
+    # these three witnesses ride `pcrec-auto-nolookdfa` (-fno-long-lookaround-
+    # dfa), whose program is the 8ebbb8813 default's (docs/dev/measurements/
+    # 2026-12-14-b159repin-denyid.tsv); every expectation below is unchanged.
+    ("VM hybrid, nullable language DECLINED ([OPT-4.2])", "pcrec-auto-nolookdfa",
      b"(?=abc)x*",
      # [B34]: no alternation, so both altcls counts are the honest 0.
      {"engine": "vm", "prefilter": "none",
@@ -3977,7 +3982,7 @@ STAMP_CASES = (
     # stamps the ordinary `selected`. Without this row the case above would
     # pass on a pcrec that declined every prefilter.
     ("VM hybrid, non-nullable language KEPT: the [OPT-4.2] control",
-     "pcrec-auto", b"(?=abc)x+",
+     "pcrec-auto-nolookdfa", b"(?=abc)x+",
      {"engine": "vm", "prefilter": "hybrid",
       "engine_sel": "selected",
       "vm_prefilter_lang": "exact",
@@ -4510,7 +4515,7 @@ STAMP_CASES = (
     # set of one-byte members, so the fold does not apply and auto still
     # forces the VM exactly as before.
     ("alternation ISLAND on a VM hybrid under auto",
-     "pcrec-auto", b"(?=foo)(?:foo|bar|baz)",
+     "pcrec-auto-nolookdfa", b"(?=foo)(?:foo|bar|baz)",
      {"engine": "vm", "prefilter": "hybrid", "engine_sel": "selected",
       "dfa_scan": "unanchored", "dfa_uniform_folds": 0,
       "vm_frameless": 1, "vm_alt_islands": 1,
@@ -11527,10 +11532,19 @@ def check_b118_ctxnode_engine_flip():
     saved = {k: os.environ.get(k) for k in ("PCREC_BIN", "PCREC_LOCAL_FLAGS")}
     try:
         os.environ["PCREC_BIN"] = adapter.pin_binary()
+        # [B159] (pin 9d90cb691, U3 step 4): the lookaround DFA is the
+        # DEFAULT, so `-fno-ctx-node` alone no longer reaches the VM (the
+        # lookaround DFA hosts the lookbehind: `*-ctxonly` read dfa) and the
+        # wide body is a DFA by default; the pre-flip readings need
+        # `-fno-long-lookaround-dfa` beside it.
+        DL = " -fno-long-lookaround-dfa"
         cases = (("ctx-default", "--features all", b"(?<=a)x+"),
-                ("ctx-denied", "--features all -fno-ctx-node", b"(?<=a)x+"),
+                ("ctx-denied", "--features all -fno-ctx-node" + DL, b"(?<=a)x+"),
+                ("ctx-ctxonly", "--features all -fno-ctx-node", b"(?<=a)x+"),
                 ("wide-default", "--features all", b"(?<=ab)x+"),
-                ("wide-denied", "--features all -fno-ctx-node", b"(?<=ab)x+"))
+                ("wide-nolookdfa", "--features all" + DL, b"(?<=ab)x+"),
+                ("wide-denied", "--features all -fno-ctx-node" + DL, b"(?<=ab)x+"),
+                ("wide-ctxonly", "--features all -fno-ctx-node", b"(?<=ab)x+"))
         got = {}
         for label, extra, pat in cases:
             cr = _b118_compile(adapter, tmp, label, extra, pat)
@@ -11539,8 +11553,9 @@ def check_b118_ctxnode_engine_flip():
                     "%s: %s" % (cr.outcome, cr.diagnostic))
                 return
             got[label] = cr.engine_metadata.get("engine")
-        want = {"ctx-default": "dfa", "ctx-denied": "vm",
-               "wide-default": "vm", "wide-denied": "vm"}
+        want = {"ctx-default": "dfa", "ctx-denied": "vm", "ctx-ctxonly": "dfa",
+               "wide-default": "dfa", "wide-nolookdfa": "vm",
+               "wide-denied": "vm", "wide-ctxonly": "dfa"}
         if got == want:
             ok("b118 ctx-node: (?<=a)x+ dfa->vm under -fno-ctx-node, "
                "(?<=ab)x+ vm on both (the width control)", "%r" % (got,))
