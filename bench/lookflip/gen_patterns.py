@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """gen_patterns.py -- `patterns/*.rx` for the lookflip sub-bench.
 
-Fifteen members, every text authored here (none copied): the eight END-
+Twenty members (fifteen at 0.1, five added at 0.2), every text authored here (none copied): the eight END-
 ANCHORED look-behind/empty-alternation shapes, the large-reach dense
 find-all (R from looktext.REACH_R), the four GROWERS, the layered composed
 look-around pattern, and the floor. NOTES.md says why each row exists;
@@ -55,6 +55,16 @@ TABLE = {
     # ---- the layered composed k=4 --------------------------------------
     "layered-k4": (rb"(?<=[a-z]{3})(?<!x[0-9])[a-z0-9]{2,6}(?=[a-z0-9]{4})(?![aeiou]{3})",
                    "none", "small", ["layered", "k4", "lookbehind", "lookahead"]),
+    # ---- 0.2 ([B159], I-188): the lookaround-flip additions -------------
+    "grow-la-y300": (b"x(?=y{%d})" % N, "large-count", "small",
+                     ["grower", "lookahead"]),
+    "zw-lb-foo": (rb"(?<=foo)", "none", "tiny",
+                  ["zero-width", "lookbehind", "find-all", "assertion-only"]),
+    "zw-la-abc": (rb"(?=abc)", "none", "tiny",
+                  ["zero-width", "lookahead", "find-all", "assertion-only"]),
+    "run-lb-ab-c": (rb"(?<=ab)c+", "none", "tiny", ["run", "lookbehind"]),
+    "run-nlb-ab-cd4": (rb"(?<!ab)c+\d{4}", "none", "tiny",
+                       ["run", "neg-lookbehind", "digits"]),
     # ---- the floor -----------------------------------------------------
     "floor": (looktext.FLOOR_BYTE, "none", "tiny", ["floor", "control", "one-literal"]),
 }

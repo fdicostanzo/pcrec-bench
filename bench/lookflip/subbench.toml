@@ -2,7 +2,7 @@
 # only, no grammar. The pattern blocks below mirror gen_patterns.py's TABLE.
 
 id = "lookflip"
-version = "0.1"
+version = "0.2"
 objective_kind = "hazard"
 objective = """\
 How an engine pays for LOOK-AROUND whose answer depends on bytes far from \
@@ -12,16 +12,18 @@ grow with the count, and a layered composition of four assertions. Each \
 shape is given real matches and near-misses, so a mechanism that wins on \
 one ending or run length is read against the one that just misses."""
 description = """\
-Fifteen patterns. EIGHT END-ANCHORED members (`end-*`): look-behind / \
+Twenty patterns (fifteen at 0.1; 0.2 adds five, below). EIGHT END-ANCHORED members (`end-*`): look-behind / \
 negative look-behind before an end anchor, `\\z`, `$` and `\\Z` forms, and \
 two empty-alternation tails. ONE LARGE-REACH DENSE FIND-ALL \
 (`reach-dense`, `(?<=(?s).{R})x`, R a generator parameter, 64). FOUR \
 GROWERS (`grow-*`): counted look-behinds of 300, a 36-byte literal \
 look-behind, and `(?<=ab{64})b*`. ONE LAYERED composed look-around \
-(`layered-k4`). Plus the floor (`#`). 48 short subjects (long lines whose \
+(`layered-k4`). Plus the floor (`#`). 0.2 ADDS the look-ahead grower \
+`x(?=y{300})`, the assertion-only dense find-all pair `(?<=foo)` / \
+`(?=abc)`, and the ab/c run pair `(?<=ab)c+` / `(?<!ab)c+\\d{4}`. 55 short subjects (long lines whose \
 last bytes decide the end-anchored members, [ab] runs, the reach boundary, \
-count-1/count/count+1 runs, identifier text) and 9 throughput subjects \
-(2.6 MB). The set is engine-neutral: the patterns are ordinary PCRE. See \
+count-1/count/count+1 runs, identifier text) and 14 throughput subjects \
+(6.3 MB). The set is engine-neutral: the patterns are ordinary PCRE. See \
 NOTES.md for why each row exists."""
 
 regimes = ["search_short", "throughput"]
@@ -164,6 +166,56 @@ hazard_class = "none"
 size_class = "small"
 convention = "perl-leftmost-first"
 tags = ["lookflip", "layered", "k4", "lookbehind", "lookahead"]
+role = "member"
+
+[[patterns]]
+name = "grow-la-y300"
+file = "patterns/grow-la-y300.rx"
+feature_tier = "base+assertions"
+hazard_class = "large-count"
+size_class = "small"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "grower", "lookahead"]
+role = "member"
+
+[[patterns]]
+name = "zw-lb-foo"
+file = "patterns/zw-lb-foo.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "zero-width", "lookbehind", "find-all", "assertion-only"]
+role = "member"
+
+[[patterns]]
+name = "zw-la-abc"
+file = "patterns/zw-la-abc.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "zero-width", "lookahead", "find-all", "assertion-only"]
+role = "member"
+
+[[patterns]]
+name = "run-lb-ab-c"
+file = "patterns/run-lb-ab-c.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "run", "lookbehind"]
+role = "member"
+
+[[patterns]]
+name = "run-nlb-ab-cd4"
+file = "patterns/run-nlb-ab-cd4.rx"
+feature_tier = "base+assertions"
+hazard_class = "none"
+size_class = "tiny"
+convention = "perl-leftmost-first"
+tags = ["lookflip", "run", "neg-lookbehind", "digits"]
 role = "member"
 
 [[patterns]]

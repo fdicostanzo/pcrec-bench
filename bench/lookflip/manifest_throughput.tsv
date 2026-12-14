@@ -8,3 +8,8 @@ tp-reach-dense-1m	1048576	4547a97f0f850fc4697afe99841377dd72d960a5b31a8538d2a34b
 tp-reach-sparse-256k	262144	7b5ebdf0930c507725696efaefc6ba0a4c9be1699cf733845c4c7497f6f5bc51	256 KiB: x once per 1021 bytes (R filler bytes first)	no
 tp-grow-256k	262144	11f198d182aa7d5cf8f87b5c18dfe335135c17d181802d786954268cbfec7b7d	256 KiB prose, a grower motif (299/300/301 x or a runs + ccc, the 36-byte literal + !, a b{63,64,65} run) every ~2 KiB	no
 tp-layered-256k	262144	b9b891ae65c6bdf8af3c17934693326af8435bbfd547c58180ba4df441c2bbf2	256 KiB of identifier-ish tokens	no
+tp-dense-foo-256k	262144	b397b5a6fb526dda70788083c2162eec9aeb8488e1b5f66beb1e0ed61b9857f8	256k: `foo` + 3 pseudo-random bytes per unit, tiled (a zero-width match every 6 B)	no
+tp-dense-foo-1m	1048576	60c64cc92b7f03e3e3a3f1a7b4422941bc643872d914c2a0af2c135563f06578	1m: `foo` + 3 pseudo-random bytes per unit, tiled (a zero-width match every 6 B)	no
+tp-dense-abc-256k	262144	46b8e5c4842ffbd51e1f686ed93362199164ecbccf8656e020068b77c2b87076	256k: `abc` + 3 pseudo-random bytes per unit, tiled (a zero-width match every 6 B)	no
+tp-dense-abc-1m	1048576	8e017aa2915363e9e46cf3dc81ed964193b17102f46a4222de41d0d9eee1f12b	1m: `abc` + 3 pseudo-random bytes per unit, tiled (a zero-width match every 6 B)	no
+tp-prose-digit-1m	1048576	f428be91202335a3faa683f022a5729609cd9d397ccd49997cdb19697e7eff6b	1 MiB of [a-z0-9] tokens (2-9 long) separated by single spaces, last byte z	no

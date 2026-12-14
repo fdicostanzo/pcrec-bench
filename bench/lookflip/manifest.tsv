@@ -47,3 +47,10 @@ layered-vowels	39	2bd96d1b7adb9204fbf3f4c101a216800973e8aa74f88383b784ec3a06fea9
 layered-short	6	68a1f80b7d7eb1bbba4600e652386627ccfafbae170ec5fd79ae513009535b05	tokens shorter than the 4-byte look-ahead	no
 layered-digit-lead	24	11c5d0c1fe415f43fc483087184591437b11924daffe7edc1d452db5c3f88d39	x[0-9] look-behind arm	no
 floor-hash-line	32	63a67ff4bb0f031653c8366149cf5aa1da2ee4c5bc3ab6b942adb837dee33ffa	carries the floor byte '#'	no
+growla-y299-x	366	44381b394b1b24067b01e376dfd774f2df1502ddcc3d035c32b64cd17ecb187f	x then 299 y's, for x(?=y{N})	no
+growla-y300-x	366	c1ffc4a970cdfdcf25fb9523a6f913a1e007e94eabcb0584386623e6d902137e	x then 300 y's, for x(?=y{N})	no
+growla-y301-x	368	1ef94ac5ae03981bb416a13d9e44aceccf09329f434b8b457e51dc3cfa97925f	x then 301 y's, for x(?=y{N})	no
+zw-edges	7	cc770ed9680b52b1dcc493e3a09cfeaf53b70481d6977acc67fbf3bdd9eae764	abc at offset 0 and foo ending at the subject's last byte (the empty matches at offsets 0 and n)	no
+zw-mixed-300	271	fbb5eaca1eed937565f69c188b1e0b2b927f6ca9442b5489be5571f775949543	prose around foo / abc / near-misses / doubled runs	no
+runc-ab-mix	42	4a54507e648653d700bc3e57b9b37f60eec0699177cda570555fd1f898a4562f	ab then c runs, with near-misses	no
+runc-digit-mix	54	62e9b25296a2d5f406af38450a737fc571690fc38688af8a1f71c35c2b44efb6	c runs then 4 / 3 / 5 digits, some right after ab	no
