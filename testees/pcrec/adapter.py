@@ -1156,8 +1156,10 @@ METADATA_DECL = {
                    # cells budget or a DFA/size limit and was DECLINED; the
                    # artifact is the -fno-long-lookaround-dfa one and the
                    # value OUTRANKS any fallback value it would carry
-                   # (match_api.md 6.3). Reached only under the
-                   # --harness=product lever at this pin.
+                   # (match_api.md 6.3). [B159] (pin 9d90cb691, U3 step 4):
+                   # the lookaround DFA is the DEFAULT, so this value is
+                   # reachable under plain `pcrec` (the budget/limit decline
+                   # of the DEFAULT route); it was lever-only at 8ebbb8813.
                    "declined-lookaround-dfa"],
         "source": "<PREFIX>_ENGINE_SEL ([OPT-4], pcrec abi 12+; two values "
                   "added at 263b013 -- [OPT-4.1]'s `declined-nullable` and "
@@ -3917,16 +3919,19 @@ DENY_FLAGS = (
      "instead of finding each rare landmark L and walking the reverse "
      "machine of P.L back from it -- answer-identical"),
     # [B154] (pin 6a59f8296, U3 steps 1-2, pcrec checkers.md): the
-    # `ctx-node` axis's order-2 row `product`, bit 58. ONLY meaningful under
-    # the test lever `--harness=product` (pcrec-harness): there it keeps a
-    # long lookaround on the VM, which I-181 states is today's default
-    # `pcrec` artifact byte for byte (measured by the lane, b154prep report).
-    # Under the default `pcrec` it is inert. NO pinned testee.
+    # `ctx-node` axis's order-2 row `product`, bit 58. [B159] (pin 9d90cb691,
+    # U3 step 4): the lookaround DFA is the DEFAULT, and this is the PUBLIC
+    # DENY that restores the pre-flip default program (a lookaround the
+    # one-character context node does not take stays a VM sub-match). At
+    # 6a59f8296/8ebbb8813 it was ONLY meaningful under the test lever
+    # `--harness=product` (inert under default `pcrec`). Pinned testees:
+    # `pcrec-auto-nolookdfa` / `-utf8` ([B159]).
     ("-fno-long-lookaround-dfa", "nolonglookarounddfa",
      "the [CHECKERS] U3 LOOKAROUND DFA denied (--list-axes `ctx-node` "
      "`product`, bit 58): a lookaround the one-character context node does "
-     "not take stays a VM sub-match (today's default) instead of a checker "
-     "product in the DFA -- answer-identical"),
+     "not take stays a VM sub-match (the PRE-FLIP default, [B159]) instead "
+     "of a checker product in the DFA (the default since U3 step 4) -- "
+     "answer-identical"),
 )
 
 
@@ -4149,7 +4154,8 @@ def effective_analysis(testee_id, flags):
 # that accepts every `pcrec` option plus internal `--harness=WORD` levers
 # (U3's `--harness=product`: a lookaround the context node does not take
 # goes to the DFA as a checker product -- the default flip's MOVED arm, a
-# test lever until U3 step 4). The key names WHICH binary of the pin build
+# test lever until U3 step 4, RETIRED at 9d90cb691 -- see
+# HARNESS_LEVER_PINS). The key names WHICH binary of the pin build
 # compiles the pattern; ABSENT is `pcrec`, byte for byte as before (no
 # token, no build_flags clause, the same derived testee_id -- the frozen-id
 # arms prove it). PRESENT is an identity claim: the token joins the
@@ -4161,6 +4167,13 @@ def effective_analysis(testee_id, flags):
 # harness binary with no lever is the default compiler under a misleading
 # name.
 COMPILER_BINARIES = ("pcrec", "pcrec-harness")
+
+#: [B159] the pins whose build has the `--harness=product` lever. U3 step 4
+#: (9d90cb691) RETIRED it: `pcrec`/`pcrec-harness` both refuse
+#: `--harness=product` there as an unknown option (measured 2026-12-14). A
+#: config naming `compiler = "pcrec-harness"` is refused BY NAME, before any
+#: compile, at a pin outside its `lever_pins` (default: this set).
+HARNESS_LEVER_PINS = ("6a59f8296", "8ebbb8813")
 
 
 def effective_compiler(testee_id, cfg, flags):
@@ -4818,6 +4831,17 @@ class Adapter(_ad.Adapter):
             return self.pin_binary()
         # [B154] a sibling of the pin build's `pcrec` (pcrec's `make all`);
         # never built here on demand -- pin.sh's build is the only builder.
+        lever_pins = self.config(testee_id).get("lever_pins") \
+            or list(HARNESS_LEVER_PINS)
+        if self.pin() not in lever_pins:
+            raise _ad.AdapterError(
+                "%s: the `--harness=` lever exists only at pin(s) %s; %s "
+                "retired it ([B159], U3 step 4: the lookaround DFA is the "
+                "default, `-fno-long-lookaround-dfa` the deny -- use "
+                "`pcrec-auto-nolookdfa`, or select the old pin with "
+                "$%s=6a59f8296 / `testee@6a59f8296`)"
+                % (testee_id, ", ".join(lever_pins), self.pin(),
+                   PIN_OVERRIDE_ENV))
         path = os.path.join(os.path.dirname(self.pin_binary()), name)
         if not (os.path.isfile(path) and os.access(path, os.X_OK)):
             raise _ad.AdapterError(

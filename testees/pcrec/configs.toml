@@ -74,7 +74,7 @@
 # still an environment dimension"): on a `-clang` testee it still reads gcc,
 # and the artifact's compiler is read off `testee.build_flags` /
 # `testee_id`. Flagged for the schema panel, not worked around here.
-pin = "8ebbb8813"
+pin = "9d90cb691"
 
 # [B135] A SECOND pin measurable in the same window. `pin` is the canonical
 # one; a process selects one of these with $PCRECBENCH_PCREC_PIN (adapter.py
@@ -131,7 +131,17 @@ pin = "8ebbb8813"
 # BEFORE of the step and the last window's pin. d6c5e71a5 LEAVES the
 # allowlist (the BEFORE of nothing here; its build stays on disk,
 # `testee@d6c5e71a5` is refused by name).
-also_pins = ["6a59f8296"]
+# [B159] (2026-12-14, inbox I-189): the canonical pin ADVANCED 8ebbb8813 -> 9d90cb691
+# (abi 116, [CHECKERS] U3 step 4: the lookaround DFA is the DEFAULT; `-fno-long-
+# lookaround-dfa` is the public deny; `--harness=product` is RETIRED: an unknown
+# option, refused by pcrec itself at the pin) and the list became [8ebbb8813,
+# 6a59f8296]: 8ebbb8813 is the BEFORE of the flip (the default there = the new
+# deny arm's program) and the last window's pin; 6a59f8296 stays ONLY because the
+# end-alt-z-lb interleave's arm C, `pcrec-auto-lookprod-norevend@6a59f8296`, is the
+# old pin's own lever (`--harness=product`, `compiler = "pcrec-harness"`). The
+# `lever_pins` key on the three lookprod testees below says where the lever
+# exists; at any other pin they are refused BY NAME (adapter.binary_for).
+also_pins = ["8ebbb8813", "6a59f8296"]
 
 [testees.pcrec-auto]
 engine_mode = "auto"
@@ -1148,7 +1158,13 @@ description = "pcrec-vm's inline callout arm: the VM forced, the callee C bodies
 # tied (adapter.effective_compiler); `config_extra` gains `harness-product`
 # LAST. Not on bench/capability's roster (EXCLUDED_TESTEES: a lever, not a
 # product config).
+# [B159] RETIRED AT THE MAIN PIN (9d90cb691, U3 step 4): the lever is gone, the
+# product is the default. The three configs STAY (committed records at
+# 6a59f8296/8ebbb8813 name their derived ids) with `lever_pins` = where the
+# lever exists; at 9d90cb691 each is refused BY NAME. Replacements: the deny
+# twin `pcrec-auto-nolookdfa` / `-utf8` below (the old default's program).
 [testees.pcrec-auto-lookprod]
+lever_pins = ["6a59f8296", "8ebbb8813"]
 engine_mode = "auto"
 captures = "on"
 compiler = "pcrec-harness"
@@ -1156,6 +1172,7 @@ flags = ["--features", "all", "--harness=product"]
 description = "U3's moved arm: pcrec-auto compiled by the pin build's pcrec-harness with --harness=product (the lookaround DFA, a test lever until U3 step 4) ([B154])"
 
 [testees.pcrec-auto-lookprod-norevend]
+lever_pins = ["6a59f8296", "8ebbb8813"]
 engine_mode = "auto"
 captures = "on"
 compiler = "pcrec-harness"
@@ -1163,8 +1180,26 @@ flags = ["--features", "all", "-fno-rev-end", "--harness=product"]
 description = "pcrec-auto-lookprod with [OPT-REVEND]'s reverse-from-end locate denied (-fno-rev-end, bit 52): the rev-end movers' second lever arm ([B154])"
 
 [testees.pcrec-auto-lookprod-utf8]
+lever_pins = ["6a59f8296", "8ebbb8813"]
 engine_mode = "auto"
 captures = "on"
 compiler = "pcrec-harness"
 flags = ["--features", "all", "-e", "utf8", "--harness=product"]
 description = "pcrec-auto-lookprod's -e utf8 sibling, for bench/utf8 asr-lb-varwidth / asr-lb-neg ([B154])"
+
+# [B159] (pin 9d90cb691, inbox I-189, U3 step 4): the lookaround DFA is the
+# DEFAULT; this is the public deny `-fno-long-lookaround-dfa` (--list-axes
+# `ctx-node` `product`, bit 58) -- the TWIN arm: a lookaround the one-
+# character context node does not take stays a VM sub-match, the 8ebbb8813
+# default's program. The end-alt-z-lb interleave's arm A.
+[testees.pcrec-auto-nolookdfa]
+engine_mode = "auto"
+captures = "on"
+flags = ["--features", "all", "-fno-long-lookaround-dfa"]
+description = "pcrec defaults with the [CHECKERS] U3 lookaround DFA DENIED (-fno-long-lookaround-dfa, --list-axes `ctx-node` `product`, bit 58) at the SAME pin: the pre-flip default's program, the TWIN of the post-flip default ([B159], I-189)"
+
+[testees.pcrec-auto-nolookdfa-utf8]
+engine_mode = "auto"
+captures = "on"
+flags = ["--features", "all", "-e", "utf8", "-fno-long-lookaround-dfa"]
+description = "pcrec-auto-nolookdfa's -e utf8 sibling, the twin for bench/utf8 asr-lb-varwidth / asr-lb-neg ([B159])"
