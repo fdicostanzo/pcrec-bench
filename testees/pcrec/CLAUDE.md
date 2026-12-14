@@ -679,6 +679,49 @@ steps, and records both in its report:
    sentinel set, `bench/sentinel`, then reads it in the window itself).
 
 
+## Re-pin at 9d90cb691 (abi 115 -> 116) — 2026-12-14, lane b159repin, inbox I-189
+
+The WHOLE ROSTER re-pins. Canonical pin **9d90cb691** (abi 116, pcrec main, [CHECKERS] U3 STEP 4: the lookaround
+checker-product DEFAULT flip); `configs.toml` `also_pins = ["8ebbb8813", "6a59f8296"]`: 8ebbb8813 is the flip's BEFORE
+and the last window's pin, 6a59f8296 stays ONLY for the end-alt-z-lb interleave's arm C
+(`pcrec-auto-lookprod-norevend@6a59f8296`, the old pin's own lever); the earlier allowlist retirements stand. Report
+docs/dev/lanes/b159repin_report.md; census docs/dev/measurements/2026-12-14-b159repin-census.tsv
+(`probe_b159repin_census.py`, MODE=flag) and `-denyid.tsv` (`probe_b159repin_denyid.py`).
+
+1. **abi stays 116 as a stamp set; no new macro, no `rx_info` field; shim floor STAYS 16.** D207: the flip changes
+   PROGRAMS, not the interface. Default `pcrec` hosts a lookaround on the DFA (`RX_ENGINE "dfa"`,
+   `RX_DFA_PREFILTER "handoff"` on `(?<=ab)c+`); `-fno-long-lookaround-dfa` (`ctx-node` `product`, bit 58, now the
+   PUBLIC DENY) restores the VM sub-match (`RX_ENGINE_WHY "(\?<=...) at pattern offset 0"`). `declined-lookaround-dfa`
+   (declared at 8ebbb8813) is now reachable under plain `pcrec`.
+2. **`--harness=product` is RETIRED**: BOTH `pcrec` and `pcrec-harness` refuse it as an unknown option at the pin
+   (check_b154_stamps asserts both). The compiler axis (`compiler = "pcrec-harness"`, `effective_compiler`) STAYS in
+   the adapter because arm C needs it at 6a59f8296; `HARNESS_LEVER_PINS` / a config's `lever_pins` say where the lever
+   exists, and `binary_for` refuses a lever testee BY NAME at any other pin (`pcrec-auto-lookprod`,
+   `-lookprod-norevend`, `-lookprod-utf8` are therefore RETIRED AT THE MAIN PIN but kept in configs.toml: committed
+   records at 6a59f8296/8ebbb8813 derive their ids from them).
+3. **New testees**: `pcrec-auto-nolookdfa` (`-fno-long-lookaround-dfa`) and `pcrec-auto-nolookdfa-utf8`: the TWIN of
+   the post-flip default, the 8ebbb8813 default's program. `pcrec-auto-norevend` (arm B) already existed. capability
+   roster row (the norevend token set) + utf8 roster row added; both `patterns.rxt` regenerated.
+4. **THE DENY ARM == THE 8ebbb8813 DEFAULT**: `pcrec -fno-long-lookaround-dfa` at 9d90cb691 against `pcrec` at
+   8ebbb8813, all 880 rows (every pattern, plain + whole, per-set variants): **846 identical (v3 AND v2), 34
+   refused-both, 0 differ** (no t115 fold needed: both builds are past the twin split). The first run of the probe
+   raced on a shared PIN global (10 spurious rows) and was discarded; the committed rerun passes the pin as an argument.
+5. **Both-arms census at 9d90cb691** (MODE=flag, twin = deny, moved = default): 880 rows, 750 same / 96 DIFFER / 34
+   refused-both / 0 refusal movers; the 96 rows are **29 patterns** (lookflip 19, syntax 6, utf8 4) = the 24 at
+   8ebbb8813 (lookflip 14, syntax 6, utf8 4) + the FIVE lookflip@0.2 patterns (`zw-lb-foo`, `zw-la-abc`,
+   `run-lb-ab-c`, `run-nlb-ab-cd4`, `grow-la-y300`: 20 rows); every other class identical; no disagreement with
+   the prep census on the 860 shared rows. `syntax lka-nonatomic` differs with no lookaround TEXT (la_text `-`).
+6. **Selfcheck re-aims**: `check_b154_stamps` clause 2 inverted (default `(?<!ab)c` dfa, nolookdfa vm), clause 3 =
+   `pcrec-harness` == `pcrec` byte for byte + the deny differs + both binaries refuse the lever, clause 4 + the three
+   lookprod testees refused by name at the pin; the three lookahead-forced-VM STAMP_CASES (`(?=abc)x*`,
+   `(?=abc)x+`, `(?=foo)(?:foo|bar|baz)`) ride `pcrec-auto-nolookdfa` (their expectations unchanged); the b118
+   ctx-node flip check gained the `-fno-long-lookaround-dfa` arms (`-fno-ctx-node` ALONE no longer reaches the VM);
+   `check_b135_two_pin_window` re-aimed (canonical 9d90cb691, before 8ebbb8813).
+7. **Registries**: axes MAIN +1 row (`span-vector-q16`, arm64, a [MEMFN] axis row; `span-vector`/`seed primed`/
+   `ctx-node product` descriptions reworded, bit 58's lever clause gone); limits 83 (one description reworded);
+   definitions 75 / schema 83 BYTE-IDENTICAL. Catalogue **3.26** (`[[pin_order]]` append; sidecar regeneration OWED,
+   reports/ off-limits to the lane).
+
 ## Re-pin at 8ebbb8813 (abi 114 -> 115) — 2026-12-12, lane b156prep, inbox I-185
 
 The WHOLE ROSTER re-pins. Canonical pin **8ebbb8813** (abi 115, pcrec main, the U3 pinned re-run's pin);

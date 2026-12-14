@@ -394,6 +394,13 @@ REFUSED); `RX_ENGINE_SEL` gains `declined-lookaround-dfa` (lever-only); programs
 on the lever, K182/K185 on 5 default capability rows); registries axes 185/50 · limits 83 · definitions/schema
 byte-identical; run-list census docs/dev/measurements/2026-12-12-b156prep-census.tsv; catalogue 3.25;
 docs/dev/lanes/b156prep_report.md, testees/pcrec/CLAUDE.md "Re-pin at 8ebbb8813".
+2026-12-14: [B159] (lane b159repin, inbox I-189) RE-PINNED the WHOLE roster to **9d90cb691 (abi 116)**, `also_pins` =
+`8ebbb8813`, `6a59f8296`: [CHECKERS] U3 step 4, the lookaround DFA is the DEFAULT, `-fno-long-lookaround-dfa` the public deny,
+`--harness=product` RETIRED (both binaries refuse it); `lever_pins` refuse the three lookprod testees by name at the main pin
+(arm C `pcrec-auto-lookprod-norevend@6a59f8296` keeps the compiler axis); new `pcrec-auto-nolookdfa[-utf8]`; shim floor
+STAYS 16; the deny arm == the 8ebbb8813 default on 846/846 compiled rows (0 differ); both-arms census 96 differing rows =
+29 patterns = the 24 + the 5 lookflip@0.2 patterns; registries axes +1 row (`span-vector-q16`), limits/definitions/schema
+text-only or identical; catalogue 3.26; docs/dev/lanes/b159repin_report.md. NOT YET MEASURED at 9d90cb691.
 Manager sessions start with the
 `pcrec-bench-manager` skill (.claude/skills/).
 

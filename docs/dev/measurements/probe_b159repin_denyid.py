@@ -16,13 +16,36 @@ PI = P.PI
 OLD, NEW = "8ebbb8813", "9d90cb691"
 
 
+def emit(pin, flags, pat, workdir):
+    """P.emit with the PIN as an ARGUMENT (P.emit reads the module global PIN: with JOBS > 1 two threads
+    flipping it race -- the first run of this probe did, 10 spurious rows)."""
+    import subprocess
+    os.makedirs(workdir, exist_ok=True)
+    out = os.path.join(workdir, "a.c")
+    b = os.path.join(P.MAIN_BUILD, "pcrec-%s/build/pcrec" % pin)
+    try:
+        r = subprocess.run(["nice", "-n", "19", "taskset", "-c", "0-5", b, "-p", "rx", "-fcomments",
+                            "--warn-emit-bytes=1"] + flags + ["-o", out, "--pattern", bytes(pat)],
+                           capture_output=True, env=PI.C_ENV, timeout=900)
+    except subprocess.TimeoutExpired:
+        return None, "-", "TIMEOUT"
+    if r.returncode != 0:
+        return None, "-", r.stderr.decode("utf-8", "replace").strip().split("\n")[-1][:140]
+    ms = P.WARN.findall(r.stderr)
+    sz = "%s:%s" % (ms[-1][0].decode(), ms[-1][1].decode()) if ms else "-"
+    parts = []
+    for q in (out, out[:-2] + ".h"):
+        if os.path.exists(q):
+            with open(q, "rb") as fh:
+                parts.append(fh.read().decode("utf-8", "surrogateescape"))
+    return PI.SEP.join(parts), sz, None
+
+
 def one(job):
     setid, pname, vname, vflags, form, pat = job
     with tempfile.TemporaryDirectory(dir=P.TMPROOT) as tmp:
-        P.PIN = OLD
-        ot, osz, oerr = P.emit("pcrec", vflags, pat, os.path.join(tmp, "o"))
-        P.PIN = NEW
-        nt, nsz, nerr = P.emit("pcrec", vflags + [P.DENY], pat, os.path.join(tmp, "n"))
+        ot, osz, oerr = emit(OLD, vflags, pat, os.path.join(tmp, "o"))
+        nt, nsz, nerr = emit(NEW, vflags + [P.DENY], pat, os.path.join(tmp, "n"))
     if ot is None and nt is None:
         cls, moved = "refused-both", ""
     elif ot is None or nt is None:
