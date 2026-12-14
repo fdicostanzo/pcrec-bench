@@ -662,6 +662,14 @@ EXT_BENCH_ROSTER = [
     ("pcrec-nocaps-norevend", [t for t in REQUIRES_VOCAB
                                if t not in ("callouts", "captures", "conditionals",
                                             "control-verbs", "lookbehind-variable")]),
+    # [B159] (pin 9d90cb691, U3 step 4): `-fno-long-lookaround-dfa` is an
+    # engine-ROUTE denial (a lookaround stays a VM sub-match: the pre-flip
+    # default), answer-identical, the same reasoning as the rows above: it
+    # satisfies exactly the base row's own tokens (the refusal-set identity
+    # is the b159repin census's job, MODE=flag).
+    ("pcrec-auto-nolookdfa", [t for t in REQUIRES_VOCAB
+                              if t not in ("callouts", "conditionals",
+                                           "control-verbs", "lookbehind-variable")]),
     # THE FORCED-DFA + VM-NOCAPS TESTEES ([B121], pin fc719ca4, inbox
     # I-125 Q2/Q3; docs/dev/measurements/2026-10-01-b121-dfa-nocaps-
     # census.txt is the WITNESS CENSUS this row set rests on -- all four
@@ -1137,6 +1145,10 @@ EXCLUDED_TESTEES = {
     # capability set's question (what does a CONFIG accept) is answered by
     # `pcrec-auto` at the same pin, and the lever is chartered for the
     # lookaround movers (syntax, utf8, the U3 mover cells) only.
+    # [B159]: RETIRED at the main pin 9d90cb691 (the lever is gone, the
+    # product is the default; `lever_pins` refuses them by name there). They
+    # stay for the old pins' committed records; the twin is
+    # `pcrec-auto-nolookdfa` (a roster row above).
     "pcrec-auto-lookprod": (
         "U3 test lever (pcrec-harness --harness=product), not a product "
         "config; chartered for the lookaround movers only ([B154])"),
@@ -1185,6 +1197,8 @@ for _utf8_id in (
     "pcrec-auto-clang-nohybreseed-utf8",
     # [B136]: pcrec-auto-noreqhandoff's -utf8 sibling (I-147's utf8 movers).
     "pcrec-auto-utf8-noreqhandoff",
+    # [B159]: the deny twin's -utf8 sibling (bench/utf8's lookbehind movers).
+    "pcrec-auto-nolookdfa-utf8",
 ):
     EXCLUDED_TESTEES[_utf8_id] = _UTF8_SIBLING_REASON
 del _utf8_id

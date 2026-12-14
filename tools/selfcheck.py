@@ -3955,7 +3955,12 @@ STAMP_CASES = (
     # `auto`, so they never reach a VM prefilter decision to have one
     # declined. That is a FINDING for the ledger, not a reason to leave the
     # value unwitnessed.
-    ("VM hybrid, nullable language DECLINED ([OPT-4.2])", "pcrec-auto",
+    # [B159] (pin 9d90cb691, U3 step 4): the lookahead-forced VM hybrid is the
+    # PRE-FLIP default -- the default now hosts the lookahead on the DFA -- so
+    # these three witnesses ride `pcrec-auto-nolookdfa` (-fno-long-lookaround-
+    # dfa), whose program is the 8ebbb8813 default's (docs/dev/measurements/
+    # 2026-12-14-b159repin-denyid.tsv); every expectation below is unchanged.
+    ("VM hybrid, nullable language DECLINED ([OPT-4.2])", "pcrec-auto-nolookdfa",
      b"(?=abc)x*",
      # [B34]: no alternation, so both altcls counts are the honest 0.
      {"engine": "vm", "prefilter": "none",
@@ -3977,7 +3982,7 @@ STAMP_CASES = (
     # stamps the ordinary `selected`. Without this row the case above would
     # pass on a pcrec that declined every prefilter.
     ("VM hybrid, non-nullable language KEPT: the [OPT-4.2] control",
-     "pcrec-auto", b"(?=abc)x+",
+     "pcrec-auto-nolookdfa", b"(?=abc)x+",
      {"engine": "vm", "prefilter": "hybrid",
       "engine_sel": "selected",
       "vm_prefilter_lang": "exact",
@@ -4510,7 +4515,7 @@ STAMP_CASES = (
     # set of one-byte members, so the fold does not apply and auto still
     # forces the VM exactly as before.
     ("alternation ISLAND on a VM hybrid under auto",
-     "pcrec-auto", b"(?=foo)(?:foo|bar|baz)",
+     "pcrec-auto-nolookdfa", b"(?=foo)(?:foo|bar|baz)",
      {"engine": "vm", "prefilter": "hybrid", "engine_sel": "selected",
       "dfa_scan": "unanchored", "dfa_uniform_folds": 0,
       "vm_frameless": 1, "vm_alt_islands": 1,
@@ -11527,10 +11532,19 @@ def check_b118_ctxnode_engine_flip():
     saved = {k: os.environ.get(k) for k in ("PCREC_BIN", "PCREC_LOCAL_FLAGS")}
     try:
         os.environ["PCREC_BIN"] = adapter.pin_binary()
+        # [B159] (pin 9d90cb691, U3 step 4): the lookaround DFA is the
+        # DEFAULT, so `-fno-ctx-node` alone no longer reaches the VM (the
+        # lookaround DFA hosts the lookbehind: `*-ctxonly` read dfa) and the
+        # wide body is a DFA by default; the pre-flip readings need
+        # `-fno-long-lookaround-dfa` beside it.
+        DL = " -fno-long-lookaround-dfa"
         cases = (("ctx-default", "--features all", b"(?<=a)x+"),
-                ("ctx-denied", "--features all -fno-ctx-node", b"(?<=a)x+"),
+                ("ctx-denied", "--features all -fno-ctx-node" + DL, b"(?<=a)x+"),
+                ("ctx-ctxonly", "--features all -fno-ctx-node", b"(?<=a)x+"),
                 ("wide-default", "--features all", b"(?<=ab)x+"),
-                ("wide-denied", "--features all -fno-ctx-node", b"(?<=ab)x+"))
+                ("wide-nolookdfa", "--features all" + DL, b"(?<=ab)x+"),
+                ("wide-denied", "--features all -fno-ctx-node" + DL, b"(?<=ab)x+"),
+                ("wide-ctxonly", "--features all -fno-ctx-node", b"(?<=ab)x+"))
         got = {}
         for label, extra, pat in cases:
             cr = _b118_compile(adapter, tmp, label, extra, pat)
@@ -11539,8 +11553,9 @@ def check_b118_ctxnode_engine_flip():
                     "%s: %s" % (cr.outcome, cr.diagnostic))
                 return
             got[label] = cr.engine_metadata.get("engine")
-        want = {"ctx-default": "dfa", "ctx-denied": "vm",
-               "wide-default": "vm", "wide-denied": "vm"}
+        want = {"ctx-default": "dfa", "ctx-denied": "vm", "ctx-ctxonly": "dfa",
+               "wide-default": "dfa", "wide-nolookdfa": "vm",
+               "wide-denied": "vm", "wide-ctxonly": "dfa"}
         if got == want:
             ok("b118 ctx-node: (?<=a)x+ dfa->vm under -fno-ctx-node, "
                "(?<=ab)x+ vm on both (the width control)", "%r" % (got,))
@@ -13033,8 +13048,8 @@ def check_b135s3_stamps():
 
 
 def check_b135_two_pin_window():
-    """[B135] the TWO-PIN WINDOW mechanism ([B156]: canonical 8ebbb8813, the
-    one also_pin 6a59f8296; d6c5e71a5, cb32eda28, 614d45eb3, 9ae59f5d4, 6b2dbd3e, 00c97769 and b8337c33
+    """[B135] the TWO-PIN WINDOW mechanism ([B159]: canonical 9d90cb691, the
+    also_pins 8ebbb8813 (the flip's BEFORE) and 6a59f8296 (arm C's lever); d6c5e71a5, cb32eda28, 614d45eb3, 9ae59f5d4, 6b2dbd3e, 00c97769 and b8337c33
     left the allowlist and are refused BY NAME): one process selects a15fb77b
     (configs.toml `also_pins`) through $PCRECBENCH_PCREC_PIN, the other
     keeps the canonical pin; the override is refused BY NAME when it names
@@ -13058,11 +13073,11 @@ def check_b135_two_pin_window():
         os.environ.pop(env, None)
         os.environ.pop("CC", None)
         canon = adapter.pin()
-        os.environ[env] = "6a59f8296"
+        os.environ[env] = "8ebbb8813"
         before = adapter.pin()
         os.environ[env] = canon
         same = adapter.pin()
-        if (canon, before, same) == ("8ebbb8813", "6a59f8296", "8ebbb8813"):
+        if (canon, before, same) == ("9d90cb691", "8ebbb8813", "9d90cb691"):
             ok("b135 two-pin: the override selects an also_pin, the canonical "
                "value is a no-op", "%s / %s / %s" % (canon, before, same))
         else:
@@ -13097,7 +13112,7 @@ def check_b135_two_pin_window():
         # distinct ids, one config
         ids, shas = {}, {}
         drv = os.path.join(tmp, "pcrec_driver")
-        for tag, pin in (("before", "6a59f8296"), ("after", "8ebbb8813")):
+        for tag, pin in (("before", "8ebbb8813"), ("after", "9d90cb691")):
             os.environ[env] = pin
             adapter.prepare("pcrec-auto", tmp)
             blk = adapter.describe("pcrec-auto", tmp)
@@ -13106,9 +13121,9 @@ def check_b135_two_pin_window():
             if not blk.get("engine_commit", "").startswith(pin):
                 bad("b135 two-pin: describe() names the selected pin",
                     "engine_commit %r for pin %s" % (blk.get("engine_commit"), pin))
-        if ids["before"] != ids["after"] and "6a59f8296" in ids["before"] \
-                and "8ebbb8813" in ids["after"] \
-                and ids["before"].replace("6a59f8296", "8ebbb8813") == ids["after"]:
+        if ids["before"] != ids["after"] and "8ebbb8813" in ids["before"] \
+                and "9d90cb691" in ids["after"] \
+                and ids["before"].replace("8ebbb8813", "9d90cb691") == ids["after"]:
             ok("b135 two-pin: the two pins derive DISTINCT testee_ids that "
                "differ in the pin alone", "%s / %s" % (ids["before"], ids["after"]))
         else:
@@ -14154,19 +14169,22 @@ def check_b154_stamps():
       (1) K178 BY VALUE: `a$b` (never matches) under pcrec-auto reads
           `engine` dfa / `dfa_scan` `empty` -- the never-match run walk's
           own witness; `ab` the control (not `empty`).
-      (2) THE U3 LEVER through the real adapter: `(?<!ab)c` under pcrec-auto
-          is a VM hybrid, under pcrec-auto-lookprod (pcrec-harness
-          --harness=product) a DFA -- the lever moves it; the lookaround-free
-          `abc` is program-identical across the two (v3), the lever touching
-          lookarounds only.
-      (3) I-181's IDENTITY CONTROL: default `pcrec` == `pcrec-harness
-          --harness=product -fno-long-lookaround-dfa` BYTE FOR BYTE on the
-          witness (same basename in separate dirs); the lever arm without the
-          deny DIFFERS (the comparator can fail).
+      (2) [B159] THE U3 FLIP (inverted at 9d90cb691, step 4) through the
+          real adapter: `(?<!ab)c` under the DEFAULT pcrec-auto is a DFA,
+          under pcrec-auto-nolookdfa (`-fno-long-lookaround-dfa`) a VM
+          hybrid; the lookaround-free `abc` is program-identical across the
+          two (v3), the deny touching lookarounds only.
+      (3) [B159] THE DENY CONTROLS, raw binaries: the default `pcrec`
+          differs from `pcrec -fno-long-lookaround-dfa` on the witness
+          (the comparator can fail) and `pcrec-harness` == `pcrec` byte
+          for byte (no lever left in it); `--harness=product` is REFUSED
+          by BOTH binaries ("unknown option": the lever is retired).
       (4) THE COMPILER AXIS refuses BY NAME: an unknown `compiler`, a bare
           `--harness` (two tokens), `--harness=` on a config with no
           `compiler = "pcrec-harness"`, and a harness config with no lever;
-          the shipped lookprod config is accepted (the control).
+          the shipped lookprod config is accepted (the control); [B159] and
+          the lookprod testees are refused BY NAME at the main pin (their
+          `lever_pins` exclude it) -- `binary_for`.
       (5) K177 (a non-abi decline): utf8 prp-l-anchored under pcrec-auto-utf8
           compiles as vm / size-cap-retry / RX_ENGINE_WHY "dfa over the
           emitted-size cap" with no prefilter WHY (refused at d6c5e71a5);
@@ -14213,34 +14231,34 @@ def check_b154_stamps():
                                  "%s engine=%s sel=%s why=%r pf=%s pwhy=%s" % (
                                      cr.outcome, em.get("engine"), em.get("engine_sel"), why[:60],
                                      em.get("vm_prefilter"), em.get("vm_prefilter_why")))
-        # (2) the lever through the adapter
-        d = comp("pcrec-auto", "lever default", b"(?<!ab)c")
-        l = comp("pcrec-auto-lookprod", "lever lookprod", b"(?<!ab)c")
+        # (2) the flip through the adapter ([B159]: default = lookaround DFA)
+        d = comp("pcrec-auto", "flip default", b"(?<!ab)c")
+        l = comp("pcrec-auto-nolookdfa", "flip nolookdfa", b"(?<!ab)c")
         de, le = d.engine_metadata or {}, l.engine_metadata or {}
-        if d.outcome == l.outcome == "compiled" and de.get("engine") == "vm" and le.get("engine") == "dfa":
-            ok("b154: the U3 lever moves (?<!ab)c vm -> dfa",
-               "default vm (%s), lookprod dfa scan=%s" % (de.get("engine_sel"), le.get("dfa_scan")))
+        if d.outcome == l.outcome == "compiled" and de.get("engine") == "dfa" and le.get("engine") == "vm":
+            ok("b159: the default flip: (?<!ab)c is a DFA by default, a VM under -fno-long-lookaround-dfa",
+               "default dfa scan=%s, nolookdfa vm (%s)" % (de.get("dfa_scan"), le.get("engine_sel")))
         else:
-            bad("b154: the U3 lever moves (?<!ab)c vm -> dfa",
+            bad("b159: the default flip: (?<!ab)c is a DFA by default, a VM under -fno-long-lookaround-dfa",
                 "%s/%s %s/%s" % (d.outcome, l.outcome, de.get("engine"), le.get("engine")))
         a = comp("pcrec-auto", "noloook default", b"abc")
-        b = comp("pcrec-auto-lookprod", "nolook lookprod", b"abc")
+        b = comp("pcrec-auto-nolookdfa", "nolook nolookdfa", b"abc")
         av3 = (a.engine_metadata or {}).get("program_sha256_v3")
         bv3 = (b.engine_metadata or {}).get("program_sha256_v3")
         if av3 and av3 == bv3:
-            ok("b154: a lookaround-free pattern is program-identical (v3) under the lever", av3[:16])
+            ok("b159: a lookaround-free pattern is program-identical (v3) under the deny", av3[:16])
         else:
-            bad("b154: a lookaround-free pattern is program-identical (v3) under the lever",
+            bad("b159: a lookaround-free pattern is program-identical (v3) under the deny",
                 "%r vs %r" % (av3, bv3))
-        # (3) the identity control, raw binaries
+        # (3) the deny controls, raw binaries
         pin = adapter.pin()
         # pin.sh --path resolves the MAIN tree's build/ from a worktree too
         pp = run([_pcrec_adapter_module().PIN_SH, "--path", pin], timeout=60)
         bdir = os.path.dirname(pp.stdout.strip())
         texts = {}
         for arm, binary, extra in (("default", "pcrec", []),
-                                   ("leverdeny", "pcrec-harness", ["--harness=product", "-fno-long-lookaround-dfa"]),
-                                   ("lever", "pcrec-harness", ["--harness=product"])):
+                                   ("harness", "pcrec-harness", []),
+                                   ("deny", "pcrec", ["-fno-long-lookaround-dfa"])):
             dd = os.path.join(tmp, "id-" + arm)
             os.makedirs(dd)
             r = subprocess.run([os.path.join(bdir, binary), "-p", "rx", "-fcomments", "--features", "all"]
@@ -14249,14 +14267,23 @@ def check_b154_stamps():
             texts[arm] = b"" if r.returncode else b"".join(
                 open(os.path.join(dd, f), "rb").read() for f in ("a.c", "a.h")
                 if os.path.exists(os.path.join(dd, f)))
-        if texts["default"] and texts["default"] == texts["leverdeny"] and texts["lever"] != texts["default"]:
-            ok("b154: default pcrec == pcrec-harness --harness=product -fno-long-lookaround-dfa byte for byte",
-               "%d B; the lever arm alone differs (the control)" % len(texts["default"]))
+        if texts["default"] and texts["default"] == texts["harness"] and texts["deny"] \
+                and texts["deny"] != texts["default"]:
+            ok("b159: pcrec-harness == pcrec byte for byte; -fno-long-lookaround-dfa differs (the control)",
+               "%d B default, %d B deny" % (len(texts["default"]), len(texts["deny"])))
         else:
-            bad("b154: the I-181 identity control",
-                "default %d B, leverdeny %d B, equal=%s; lever equal=%s"
-                % (len(texts["default"]), len(texts["leverdeny"]),
-                   texts["default"] == texts["leverdeny"], texts["lever"] == texts["default"]))
+            bad("b159: the deny control",
+                "default %d B, harness %d B, deny %d B, default==harness %s, default==deny %s"
+                % (len(texts["default"]), len(texts["harness"]), len(texts["deny"]),
+                   texts["default"] == texts["harness"], texts["default"] == texts["deny"]))
+        for binary in ("pcrec", "pcrec-harness"):
+            r = subprocess.run([os.path.join(bdir, binary), "-p", "rx", "--features", "all",
+                                "--harness=product", "-o", os.path.join(tmp, "id-gone.c"),
+                                "--pattern", "(?<!ab)c"], capture_output=True, timeout=120)
+            err = (r.stderr or b"").decode("utf-8", "replace")
+            (ok if r.returncode != 0 and "unknown option '--harness=product'" in err else bad)(
+                "b159: %s REFUSES --harness=product (the lever is retired)" % binary,
+                "rc=%d %s" % (r.returncode, err.strip()[:90]))
         # (4) the compiler axis
         base = {"engine_mode": "auto", "captures": "on"}
         for label, cfg, flags, needle in (
@@ -14277,6 +14304,14 @@ def check_b154_stamps():
                 "b154: the shipped lookprod shape is accepted (the control)", repr(got))
         except _ad.AdapterError as e:
             bad("b154: the shipped lookprod shape is accepted (the control)", str(e)[:200])
+        # [B159] the lever testees are refused BY NAME at the main pin
+        for tid in ("pcrec-auto-lookprod", "pcrec-auto-lookprod-norevend", "pcrec-auto-lookprod-utf8"):
+            try:
+                adapter.binary_for(tid)
+                bad("b159: %s is refused BY NAME at pin %s" % (tid, pin), "accepted")
+            except _ad.AdapterError as e:
+                (ok if "lever exists only at pin" in str(e) else bad)(
+                    "b159: %s is refused BY NAME at pin %s" % (tid, pin), str(e)[:100])
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

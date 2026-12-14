@@ -477,6 +477,13 @@ EXT_BENCH_ROSTER = [
     ("pcrec-auto-lookprod-utf8", ("utf8-encoding", "ascii-class-scope",
                                   "lookaround", "true-end-anchor",
                                   "unicode-properties")),
+    # [B159] (pin 9d90cb691, U3 step 4): the deny twin of the flipped default
+    # (`-fno-long-lookaround-dfa`) moves WHICH engine a lookaround lands on,
+    # never which constructs the compiler accepts: `pcrec-auto-utf8`'s set
+    # verbatim (the lookprod row above is retired at the main pin).
+    ("pcrec-auto-nolookdfa-utf8", ("utf8-encoding", "ascii-class-scope",
+                                   "lookaround", "true-end-anchor",
+                                   "unicode-properties")),
     ("pcrec-nocaps-utf8", ("utf8-encoding", "ascii-class-scope",
                            "lookaround", "true-end-anchor",
                            "unicode-properties")),

@@ -2,8 +2,17 @@
 # pin, archived VERBATIM (pcrec D35: stable name, verbatim output, a source
 # header). Everything below this header is the unmodified output of:
 #
-#     build/pcrec-8ebbb8813/build/pcrec --list-axes
+#     build/pcrec-9d90cb691/build/pcrec --list-axes
 #
+# pcrec commit 9d90cb691 (rx_info.abi 116, pcrec main; [CHECKERS] U3 step 4, the lookaround DFA DEFAULT flip, D207: no abi bump past
+# the abi-116 stamp set),
+# archived 2026-12-14 by lane b159repin ([B159], inbox I-189): the pin ADVANCED 8ebbb8813 (abi 115) -> 9d90cb691 (abi 116;
+# 8ebbb8813 stays runnable as an also_pin).
+# MAIN TABLE 185 -> 186 data rows / 50 axes (no new axis): `memfn`-family `span-vector-q16` (order `deny`, arm64 16-byte
+# vector span test, `--memfn=no-span-vector-q16`) is a NEW ROW; `span-vector`'s description reworded; `seed` `primed` and
+# `ctx-node` `product` descriptions reworded (the lever clause of `product` is gone: U3 step 4 made the lookaround DFA the
+# DEFAULT, `-fno-long-lookaround-dfa` bit 58 is now the public deny). No stamp/flag/bit moved. `#section` blocks unchanged.
+# PREVIOUS archiving (8ebbb8813), from the header it carried:
 # pcrec commit 8ebbb8813 (rx_info.abi 115, read off a plain `abc` witness at this build),
 # archived 2026-12-12 by lane b156prep ([B156], inbox I-185): the pin ADVANCED 6a59f8296 (abi 114) -> 8ebbb8813 (abi 115,
 # ONE abi step 115 [CHECKERS] U3 3d-C 'one twin rule'; 3d-A/3d-B/K185 move programs with no abi step, D207;
@@ -210,7 +219,7 @@ view	1	end+eol	list								both a \z view and a $/\Z view exist on this machine
 view	2	end	list								a \z view exists and no $/\Z view does
 view	3	eol	list								a $/\Z view exists and no \z view does
 view	4	none	list								always (fallback) — no position view at all
-seed	1	primed	list								a consumed-side checker makes the start depend on more than the byte before (pcrec_dfa_seed_rows(d) > 1, the machine fact `primed`): the priming table walked over the bytes before the start, then the start-index column read at that row and the context byte's class ([CHECKERS] U2e-2 (a); reached only under --harness=product until U3)
+seed	1	primed	list								a consumed-side checker makes the start depend on more than the byte before (pcrec_dfa_seed_rows(d) > 1, the machine fact `primed`): the priming table walked over the bytes before the start, then the start-index column read at that row and the context byte's class ([CHECKERS] U2e-2 (a); reached by default, not under -fno-long-lookaround-dfa)
 seed	2	seeded	list								mechanism 4: the start state depends on a context byte (\b, (?m)^, ...)
 seed	3	constant	list								always (fallback)
 accept	1	by-class	list								some state's accept depends on the next byte (\b/(?m)$'s class axis)
@@ -312,7 +321,7 @@ memfn-simd	2	simd	predicate	RX_MEMFN_FORMS				PCREC_FORCE_MEMFN_SIMD	49	-fmemfn-
 atomic-discharge	1	discharged	predicate			PCREC_NO_ATOMIC_DISCHARGE	12			-fno-atomic-discharge	possessify's own verdict proves the A_ATOMIC node's cut is a no-op (docs/design/atomic_groups_design.md §5.3)
 atomic-discharge	2	denied	predicate								always (fallback) — ENGINE-SELECTING: the A_ATOMIC node stays, which is DFA-excluding, so RX_ENGINE can move to "vm"
 ctx-node	1	ctx-node	predicate			PCREC_NO_CTX_NODE	35			-fno-ctx-node	the body is capture-free and assertion-free, its LANGUAGE is a set of single characters, and every member is one byte of the encoding (ucp_design.md §2.3)
-ctx-node	2	product	predicate			PCREC_NO_LONG_LOOKAROUND_DFA	58			-fno-long-lookaround-dfa	the lever is on, and the body is capture-free, assertion-free, cut-free and reference-free, with every repeat bounded; a body row 1 admits takes row 1 first unless `-fno-ctx-node` denies it; `-fprefilter` also removes the row
+ctx-node	2	product	predicate			PCREC_NO_LONG_LOOKAROUND_DFA	58			-fno-long-lookaround-dfa	the body is capture-free, assertion-free, cut-free and reference-free, with every repeat bounded; a body row 1 admits takes row 1 first unless `-fno-ctx-node` denies it; `-fprefilter` also removes the row
 ctx-node	3	lookaround	predicate								always (fallback) — today's A_LOOK lowering: a VM sub-match
 hyb-reseed	1	exact	list	RX_VM_RESEED	exact						the prefilter answers for the pattern's own language (no cut, no lookaround, no count collapse -- Vm.mrl_win), so nothing is gained: today's retry, the clamp recompute where an MRL clamp exists, else a step
 hyb-reseed	2	clamped	list	RX_VM_RESEED	clamped						an MRL clamp exists, so today's retry already re-seeds after every failed attempt: kept, because a step block would add attempts it skips (an answer could become a give-up) for a gain measured mixed
@@ -387,7 +396,8 @@ window-search	deny	any	scalar	--memfn=no-window-search	the window search: jump t
 window-skip	deny	any	scalar	--memfn=no-window-skip	the window search's skip for a common byte set: read the window's last byte and skip by a table of where that byte can sit in a match; denied, the search finds its byte and steps one byte at a time
 run-verify-wide	deny	any	scalar	--memfn=no-run-verify-wide	verify wide run positions: the run pre-check also tests the run's positions of three or more bytes, each against its whole byte set; denied, it tests only the stretch of one- and two-byte positions around the position it searches for
 span-loop	pair	any	scalar	--memfn=no-span-loop|--memfn=span-loop	long window spans test a run of one byte set in a loop after an inline head; forced, every such run of two or more positions loops; denied, every position is tested inline (the text before the loop forms)
-span-vector	deny	any	scalar	--memfn=no-span-vector	long window spans of one byte set are tested by a call of a function, at every setting: its one body is the inline test, or, where the SIMD layer admits a 32-byte level, a block test of 32 (under 32 positions, 16) bytes per step; denied, the span is tested inline as before, at every setting
+span-vector	deny	any	scalar	--memfn=no-span-vector	long window spans of one byte set are tested by a call of a function, at every setting: its one body is the inline test, or, where the SIMD layer admits a level the vector span serves, a block test of that level's width (under it, 16) bytes per step; denied, the span is tested inline as before, at every setting
+span-vector-q16	deny	any	simd	--memfn=no-span-vector-q16	a long window span of one byte set is tested 16 bytes per step with the target's 16-byte vector table lookups (arm64); denied, the span's function tests it byte by byte as at -fno-memfn-simd; -fmemfn-simd=armv8-a only
 #section part-layout
 # The part-layout controls (docs/spec/tuning.md sections 2.51-2.53):
 # valued parameters, not flag bits. `field` names the pcrec_options

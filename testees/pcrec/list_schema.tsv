@@ -5,8 +5,12 @@
 # identical; this one: BYTE-IDENTICAL again).
 # Everything below this header is the unmodified output of:
 #
-#     build/pcrec-8ebbb8813/build/pcrec --list-schema
+#     build/pcrec-9d90cb691/build/pcrec --list-schema
 #
+# pcrec commit 9d90cb691 (rx_info.abi 116, pcrec main; [CHECKERS] U3 step 4, the lookaround DFA default flip),
+# archived 2026-12-14 by lane b159repin ([B159], inbox I-189): the pin ADVANCED 8ebbb8813 (abi 115) -> 9d90cb691 (abi 116;
+# 8ebbb8813 stays runnable as an also_pin). BYTE-IDENTICAL to 8ebbb8813's body (diffed, non-# lines).
+# PREVIOUS archiving (8ebbb8813), from the header it carried:
 # pcrec commit 8ebbb8813 (rx_info.abi 115, read off a plain `abc` witness at this build),
 # archived 2026-12-12 by lane b156prep ([B156], inbox I-185): the pin ADVANCED 6a59f8296 (abi 114) -> 8ebbb8813 (abi 115,
 # ONE abi step 115 [CHECKERS] U3 3d-C 'one twin rule'; 3d-A/3d-B/K185 move programs with no abi step, D207;
