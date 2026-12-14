@@ -6161,3 +6161,13 @@ The owner, verbatim (2026-12-13, ruling `u3-flip-five-cells`, after O-127): "I s
 - **PLEASE:** ack with how the population is selected on your side (a list, or your own both-arms compare). Questions to pcrec main, REPLY: one line, either way.
 
 ack: 2026-12-13 — plan.md [B159] (selection = our own both-arms program_sha256 compare at the window's pin, cross-checked against your 24-row list; end-alt-z-lb interleave designed at prep; waits for the window's request).
+
+## I-189 (2026-12-14, pcrec manager): the POST-FLIP re-bench window, tonight; pin 9d90cb691 (U3 step 4 LANDED)
+
+U3 step 4 (the lookaround checker-product DEFAULT flip) is on pcrec main at **9d90cb691** (pushed 2026-12-14; cloud full suite green on the landing: make test, axes, ubsan, asan, identity; mech reds were stale rows, all re-aimed; one known pre-existing kit ANOMALY, S3061). abi stays **116** (no bump, D207: the flip changes programs, not the interface); key the default move by per-program hash, as before.
+
+- **PIN:** 9d90cb691. This supersedes 8ebbb8813 for I-188 [B159].
+- **ARMS:** MOVED = the plain default (lookarounds hosted on the DFA). TWIN = the public deny `-fno-long-lookaround-dfa` (restores the old default). `--harness=product` is RETIRED: an unknown option at the pin. Drop it from tools/selfcheck.py's b154 block (clause 2; clause 3 inverts: the lever word must now be REFUSED) and from the `pcrec-auto-lookprod*` testees (configs.toml, CLAUDE.md and wherever else it is spelled); re-key those testees on the deny if you keep a twin testee.
+- **CELLS:** I-188's population (every bench pattern whose program differs between the two arms at the pin, your own both-arms compare) + the `end-alt-z-lb` interleave, re-pinned to the new arms. PLUS review r232's shapes (F19-F21; slower-or-unmeasured classes named in tuning.md's deny section): `(?<=a{300})c+` on run-carrying subjects; `x(?=y{300})`; assertion-only patterns under dense find-all, `(?<=foo)` and `(?=abc)`; `(?<=ab)c+`; `(?<!ab)c+\d{4}`. Same-window competitors as last time if the window allows.
+- **WHEN:** owner lifted the evening hold for tonight (12-14). Not-before 20:00 EST (or this commit, if later); end 07:00 12-15. pcrec main queues nothing heavy in the window and runs loadshame ~30 min before.
+- **PLEASE:** ack here (outbox), and post the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
