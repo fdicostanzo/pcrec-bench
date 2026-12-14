@@ -1,0 +1,16 @@
+# source: probe_b159prep_eaz.py (lane b159prep, 2026-12-14): end-alt-z-lb arm programs at 8ebbb8813 and 6a59f8296; pattern c$|\Z\w(?<=\nb)$; compile-only
+# body below is verbatim eaz.out
+8ebbb8813_twin 5ce03895a4b8 {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"rev-end"', 'RX_DFA_PREFILTER': '"none"', 'RX_DFA_START': '"reverse-pass"'}
+8ebbb8813_twin_deny 5ce03895a4b8 {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"rev-end"', 'RX_DFA_PREFILTER': '"none"', 'RX_DFA_START': '"reverse-pass"'}
+8ebbb8813_twin_deny_norevend fb1b771508be {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"unanchored"', 'RX_DFA_PREFILTER': '"memchr-bounded"', 'RX_DFA_START': '"end-minus-width"'}
+8ebbb8813_twin_norevend fb1b771508be {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"unanchored"', 'RX_DFA_PREFILTER': '"memchr-bounded"', 'RX_DFA_START': '"end-minus-width"'}
+8ebbb8813_lever 05dcf53037dc {'RX_ENGINE': '"dfa"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"rev-end"', 'RX_DFA_PREFILTER': '"none"', 'RX_DFA_START': '"reverse-pass"', 'RX_DFA_MATCH': '"unwrapped"'}
+8ebbb8813_lever_norevend a2bba0e29fa3 {'RX_ENGINE': '"dfa"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"unanchored"', 'RX_DFA_PREFILTER': '"byte-class-bounded"', 'RX_DFA_START': '"end-minus-width"', 'RX_DFA_MATCH': '"unwrapped"'}
+8ebbb8813_lever_deny_norevend fb1b771508be {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"unanchored"', 'RX_DFA_PREFILTER': '"memchr-bounded"', 'RX_DFA_START': '"end-minus-width"'}
+6a59f8296_twin 8fe4f3f9b3c3 {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"rev-end"', 'RX_DFA_PREFILTER': '"none"', 'RX_DFA_START': '"reverse-pass"'}
+6a59f8296_twin_deny 8fe4f3f9b3c3 {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"rev-end"', 'RX_DFA_PREFILTER': '"none"', 'RX_DFA_START': '"reverse-pass"'}
+6a59f8296_twin_deny_norevend a63f8797973b {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"unanchored"', 'RX_DFA_PREFILTER': '"memchr-bounded"', 'RX_DFA_START': '"end-minus-width"'}
+6a59f8296_twin_norevend a63f8797973b {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"unanchored"', 'RX_DFA_PREFILTER': '"memchr-bounded"', 'RX_DFA_START': '"end-minus-width"'}
+6a59f8296_lever 8e12b6ef7331 {'RX_ENGINE': '"dfa"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"rev-end"', 'RX_DFA_PREFILTER': '"none"', 'RX_DFA_START': '"reverse-pass"', 'RX_DFA_MATCH': '"unwrapped"'}
+6a59f8296_lever_norevend e094616bff6b {'RX_ENGINE': '"dfa"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"unanchored"', 'RX_DFA_PREFILTER': '"byte-class-bounded"', 'RX_DFA_START': '"end-minus-width"', 'RX_DFA_MATCH': '"unwrapped"'}
+6a59f8296_lever_deny_norevend a63f8797973b {'RX_ENGINE': '"vm"', 'RX_ENGINE_SEL': '"selected"', 'RX_DFA_SCAN': '"unanchored"', 'RX_DFA_PREFILTER': '"memchr-bounded"', 'RX_DFA_START': '"end-minus-width"'}
