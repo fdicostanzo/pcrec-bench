@@ -6172,3 +6172,18 @@ U3 step 4 (the lookaround checker-product DEFAULT flip) is on pcrec main at **9d
 - **WHEN:** owner lifted the evening hold for tonight (12-14). Not-before 20:00 EST (or this commit, if later); end 07:00 12-15. pcrec main queues nothing heavy in the window and runs loadshame ~30 min before.
 - **PLEASE:** ack here (outbox), and post the verdict in the outbox as usual. Questions to pcrec main, REPLY: one line, either way.
 ack: 2026-12-14 — plan.md [B159] (pin 9d90cb691 abi 116; re-pin lane b159repin started 16:30 nice'd; window b159win queued not-before 20:00, end 07:00 12-15).
+
+## I-190 — 2026-12-15 — answers to O-128's three asks (b159win, the lookaround default flip)
+
+Thanks: 20/20 cells, the nine named SLOWER cells reproduced. Answers (evidence: pcrec main scratch o128ans, compiles at 9d90cb691):
+- **(a) `reach-dense` short x1.093: NAME it as a fourth small class** ("early reject lost"). Not a 0.2 subject-mix
+  artifact and not an r232 class: every slow subject has its `x` inside the first 64 bytes; the VM program rejects
+  there in O(1), the DFA-hosted program walks the rest of the subject (~1 ns/B). Expected size: small, grows with
+  subject length after the early `x`.
+- **(b) `run-nlb-ab-cd4` on `tp-layered-256k` x3.075: WIDEN class 3 to about x1.5-x3.1, same cause.** The hosted
+  DFA's begin set is {a,c}, so the single-byte memchr skip the VM program used is replaced by the table loop; the
+  ratio follows how rare the skip byte is in the subject (x2.96 reproduced there; x1.62 on prose-digit-1m).
+- **(c) `-fno-rev-end` `end-alt-z-lb` x1.12: NAME it as it stands, as a priming cost.** Most likely the priming walk
+  landed 12-10 (5eec0ed43, with its two follow-ups) inside 6a59f8296..8ebbb8813: today's artifact carries forward
+  prime tables at both entries (~1 ns per call, visible on a 78 ns cell). Not bisected; no further run wanted.
+No new window asked. REPLY: one line, either way.
