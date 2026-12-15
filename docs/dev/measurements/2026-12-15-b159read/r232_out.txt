@@ -1,0 +1,108 @@
+
+grow-la-y300 short: cell x0.462; subjects 55: slower(both visits, >x1.044) 3, faster 52, other 0; sum moved 3642 twin 7883
+   +     241.5 ns  growla-y300-x            moved      378.2 twin      136.7 x2.767  (v1 x2.772) bytes None
+   +     230.7 ns  growla-y301-x            moved      381.1 twin      150.4 x2.534  (v1 x2.562) bytes None
+   +     229.7 ns  growla-y299-x            moved      380.7 twin      151.0 x2.521  (v1 x2.529) bytes None
+   +      -1.2 ns  grow-a300-c              moved        6.6 twin        7.8 x0.847  (v1 x0.853) bytes None
+   +      -1.4 ns  abrun-ba-900             moved        8.2 twin        9.6 x0.855  (v1 x0.854) bytes None
+      -1068.6 ns  reach-dense-512          moved      568.4 twin     1637.1 x0.347
+       -990.8 ns  grow-x301-c              moved      381.6 twin     1372.4 x0.278
+
+grow-la-y300 large: cell x0.378; subjects 14: slower(both visits, >x1.044) 0, faster 14, other 0; sum moved 1732598 twin 4575068
+   +      -1.5 ns  tp-abrun-ba-1536         moved       11.5 twin       12.9 x0.885  (v1 x0.879) bytes None
+   +      -1.9 ns  tp-abrun-ab-1536         moved       11.6 twin       13.5 x0.860  (v1 x0.862) bytes None
+   +   -1344.8 ns  tp-reach-sparse-256k     moved     2884.7 twin     4229.5 x0.682  (v1 x0.677) bytes None
+   +   -2474.1 ns  tp-dense-foo-256k        moved     3830.2 twin     6304.2 x0.608  (v1 x0.603) bytes None
+   +   -2484.1 ns  tp-dense-abc-256k        moved     3867.2 twin     6351.4 x0.609  (v1 x0.604) bytes None
+   -2492340.1 ns  tp-reach-dense-1m        moved  1417609.5 twin  3909949.6 x0.363
+    -192516.6 ns  tp-prose-digit-1m        moved   178651.8 twin   371168.3 x0.481
+
+zw-lb-foo short: cell x0.994; subjects 55: slower(both visits, >x1.044) 5, faster 23, other 27; sum moved 829 twin 839
+   +       2.7 ns  zw-mixed-300             moved        9.7 twin        7.0 x1.391  (v1 x1.361) bytes None
+   +       1.9 ns  zw-edges                 moved        8.3 twin        6.4 x1.299  (v1 x1.277) bytes None
+   +       1.3 ns  end-ab-nl                moved       12.6 twin       11.4 x1.113  (v1 x1.111) bytes None
+   +       1.1 ns  grow-x300-c              moved        8.8 twin        7.7 x1.143  (v1 x1.140) bytes None
+   +       1.0 ns  end-ba                   moved       39.7 twin       38.7 x1.027  (v1 x1.024) bytes None
+         -1.9 ns  reach-early-x-512        moved       49.0 twin       50.9 x0.962
+         -1.8 ns  layered-ident-600        moved       59.5 twin       61.4 x0.970
+
+zw-lb-foo large: cell x1.756; subjects 14: slower(both visits, >x1.044) 2, faster 0, other 12; sum moved 3706090 twin 2108479
+   + 1277295.5 ns  tp-dense-foo-1m          moved  2616264.2 twin  1338968.7 x1.954  (v1 x1.980) bytes None
+   +  320364.8 ns  tp-dense-foo-256k        moved   654633.5 twin   334268.8 x1.958  (v1 x1.984) bytes None
+   +    1594.2 ns  tp-reach-dense-1m        moved   184525.0 twin   182930.8 x1.009  (v1 x1.017) bytes None
+   +       0.2 ns  tp-abrun-ba-1536         moved       10.8 twin       10.7 x1.015  (v1 x1.015) bytes None
+   +       0.1 ns  tp-abrun-ab-1536         moved       10.9 twin       10.8 x1.010  (v1 x1.011) bytes None
+       -710.2 ns  tp-reach-sparse-256k     moved    38383.9 twin    39094.1 x0.982
+       -344.7 ns  tp-layered-256k          moved    24325.1 twin    24669.7 x0.986
+
+zw-la-abc short: cell x1.016; subjects 55: slower(both visits, >x1.044) 15, faster 5, other 35; sum moved 5429 twin 5340
+   +      17.7 ns  abrun-ba-900             moved     1627.7 twin     1610.0 x1.011  (v1 x0.999) bytes None
+   +      10.1 ns  abrun-ab-nl-256          moved      496.9 twin      486.8 x1.021  (v1 x1.009) bytes None
+   +       6.0 ns  grow-ab65-b              moved      241.2 twin      235.2 x1.025  (v1 x1.021) bytes None
+   +       5.7 ns  end-abccx                moved       18.4 twin       12.7 x1.447  (v1 x1.433) bytes None
+   +       5.5 ns  abrun-ba-256             moved      484.6 twin      479.1 x1.011  (v1 x1.006) bytes None
+         -2.1 ns  abrun-alt-512            moved      893.9 twin      896.0 x0.998
+         -1.3 ns  end-dot                  moved       10.3 twin       11.6 x0.889
+
+zw-la-abc large: cell x1.702; subjects 14: slower(both visits, >x1.044) 2, faster 0, other 12; sum moved 3324707 twin 1952834
+   + 1091797.2 ns  tp-dense-abc-1m          moved  2262192.6 twin  1170395.5 x1.933  (v1 x1.929) bytes None
+   +  273427.3 ns  tp-dense-abc-256k        moved   565731.7 twin   292304.4 x1.935  (v1 x1.931) bytes None
+   +    4200.2 ns  tp-prose-digit-1m        moved   153102.2 twin   148902.0 x1.028  (v1 x1.031) bytes None
+   +     913.3 ns  tp-reach-sparse-256k     moved    39078.6 twin    38165.3 x1.024  (v1 x1.022) bytes None
+   +     473.9 ns  tp-layered-256k          moved    24718.1 twin    24244.2 x1.020  (v1 x1.017) bytes None
+       -249.2 ns  tp-reach-dense-1m        moved   192618.1 twin   192867.3 x0.999
+          5.0 ns  tp-abrun-ab-1536         moved     2776.5 twin     2771.5 x1.002
+
+run-lb-ab-c short: cell x0.394; subjects 55: slower(both visits, >x1.044) 7, faster 45, other 3; sum moved 1169 twin 2969
+   +       7.5 ns  runc-digit-mix           moved       21.6 twin       14.1 x1.531  (v1 x1.545) bytes None
+   +       4.8 ns  layered-digit-lead       moved       13.3 twin        8.5 x1.560  (v1 x1.559) bytes None
+   +       4.5 ns  grow-alnum36-hit         moved       13.6 twin        9.1 x1.495  (v1 x1.509) bytes None
+   +       4.4 ns  grow-alnum36-swap        moved       13.5 twin        9.1 x1.482  (v1 x1.495) bytes None
+   +       3.7 ns  layered-short            moved       12.6 twin        8.9 x1.413  (v1 x1.390) bytes None
+       -148.3 ns  reach-early-x-512        moved       52.6 twin      200.9 x0.262
+       -142.6 ns  end-ccc                  moved       50.4 twin      193.0 x0.261
+
+run-lb-ab-c large: cell x1.180; subjects 14: slower(both visits, >x1.044) 2, faster 12, other 0; sum moved 3448313 twin 2921823
+   +  928900.5 ns  tp-dense-abc-1m          moved  2256993.5 twin  1328093.0 x1.699  (v1 x1.686) bytes None
+   +  232563.1 ns  tp-dense-abc-256k        moved   563852.3 twin   331289.2 x1.702  (v1 x1.704) bytes None
+   +      -1.8 ns  tp-abrun-ba-1536         moved       10.6 twin       12.4 x0.856  (v1 x0.866) bytes None
+   +      -2.1 ns  tp-abrun-ab-1536         moved       10.9 twin       13.0 x0.840  (v1 x0.839) bytes None
+   +    -219.4 ns  tp-dense-foo-256k        moved     3944.9 twin     4164.4 x0.947  (v1 x0.952) bytes None
+    -276025.5 ns  tp-reach-dense-1m        moved   249423.6 twin   525449.1 x0.475
+    -169515.1 ns  tp-prose-digit-1m        moved   209673.5 twin   379188.6 x0.553
+
+run-nlb-ab-cd4 short: cell x0.907; subjects 55: slower(both visits, >x1.044) 2, faster 46, other 7; sum moved 927 twin 1022
+   +       1.1 ns  end-b-nl                 moved       21.6 twin       20.5 x1.053  (v1 x1.056) bytes None
+   +       0.9 ns  end-abccc                moved       17.5 twin       16.6 x1.056  (v1 x1.050) bytes None
+   +      -0.5 ns  end-dashdash             moved       10.8 twin       11.2 x0.959  (v1 x0.957) bytes None
+   +      -0.7 ns  reach-x-at-64            moved        8.2 twin        8.9 x0.921  (v1 x0.918) bytes None
+   +      -0.7 ns  zw-mixed-300             moved       21.0 twin       21.7 x0.967  (v1 x0.932) bytes None
+        -10.2 ns  layered-ident-120        moved       17.2 twin       27.4 x0.628
+        -10.1 ns  runc-digit-mix           moved       19.9 twin       30.0 x0.663
+
+run-nlb-ab-cd4 large: cell x1.243; subjects 14: slower(both visits, >x1.044) 2, faster 2, other 10; sum moved 2138007 twin 1717493
+   +  317212.2 ns  tp-prose-digit-1m        moved   814471.3 twin   497259.1 x1.638  (v1 x1.639) bytes None
+   +  106860.9 ns  tp-layered-256k          moved   158362.2 twin    51501.3 x3.075  (v1 x3.086) bytes None
+   +      -1.0 ns  tp-abrun-ba-1536         moved       10.8 twin       11.8 x0.919  (v1 x0.935) bytes None
+   +      -1.4 ns  tp-abrun-ab-1536         moved       11.0 twin       12.4 x0.884  (v1 x0.907) bytes None
+   +      -7.3 ns  tp-dense-foo-256k        moved     3669.1 twin     3676.4 x0.998  (v1 x1.002) bytes None
+      -1782.3 ns  tp-dense-abc-1m          moved   676909.8 twin   678692.1 x0.997
+      -1464.0 ns  tp-reach-dense-1m        moved   190940.6 twin   192404.6 x0.992
+
+grow-lb-a300 short: cell x0.914; subjects 55: slower(both visits, >x1.044) 2, faster 53, other 0; sum moved 3519 twin 3857
+   +     756.9 ns  grow-a301-c              moved      891.9 twin      135.0 x6.605  (v1 x6.586) bytes None
+   +     754.1 ns  grow-a300-c              moved      909.1 twin      154.9 x5.867  (v1 x5.859) bytes None
+   +      -2.4 ns  abrun-ba-256             moved        5.2 twin        7.6 x0.690  (v1 x0.691) bytes None
+   +      -2.4 ns  abrun-ba-900             moved        7.1 twin        9.5 x0.742  (v1 x0.747) bytes None
+   +      -2.5 ns  abrun-alt-512            moved        5.9 twin        8.4 x0.705  (v1 x0.709) bytes None
+       -556.9 ns  grow-a299-c              moved      465.9 twin     1022.8 x0.456
+        -79.2 ns  layered-ident-600        moved       91.8 twin      171.0 x0.537
+
+grow-lb-a300 large: cell x0.222; subjects 14: slower(both visits, >x1.044) 0, faster 14, other 0; sum moved 1589602 twin 7201963
+   +      -3.1 ns  tp-abrun-ab-1536         moved       11.1 twin       14.2 x0.784  (v1 x0.545) bytes None
+   +      -4.1 ns  tp-abrun-ba-1536         moved        9.4 twin       13.4 x0.698  (v1 x0.498) bytes None
+   +   -1513.2 ns  tp-dense-foo-256k        moved     3964.7 twin     5478.0 x0.724  (v1 x0.716) bytes None
+   +   -6385.9 ns  tp-dense-foo-1m          moved    17633.9 twin    24019.8 x0.734  (v1 x0.732) bytes None
+   +  -15126.8 ns  tp-prose-end-bnl-256k    moved    20206.7 twin    35333.6 x0.572  (v1 x0.540) bytes None
+   -4071649.8 ns  tp-dense-abc-1m          moved   726033.1 twin  4797683.0 x0.151
+   -1020823.3 ns  tp-dense-abc-256k        moved   180855.9 twin  1201679.3 x0.151

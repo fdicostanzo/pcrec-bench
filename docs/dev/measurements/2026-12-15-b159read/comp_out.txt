@@ -1,0 +1,68 @@
+
+lookflip@0.2 moved vs pcre2-interp: {'WIN': 39, 'overlap': 1}
+
+lookflip@0.2 moved vs pcre2-jit: {'WIN': 34, 'LOSS': 6}
+   LOSS grow-la-y300 short x1.532 [1.407,1.539]
+   LOSS grow-lb-a300 short x1.467 [1.405,1.536]
+   LOSS grow-nlb-x300 short x1.462 [1.224,1.523]
+   LOSS run-nlb-ab-cd4 large x1.460 [1.451,1.473]
+   LOSS reach-dense short x1.340 [1.218,1.414]
+   LOSS grow-lb-a300 large x1.209 [1.199,1.216]
+
+lookflip@0.2 moved vs re2: {'absent': 38, 'WIN': 2}
+
+lookflip@0.2 moved vs rust: {'absent': 38, 'WIN': 2}
+
+lookflip@0.2 moved vs vs-som: {'absent': 38, 'WIN': 2}
+
+lookflip@0.2 twin vs pcre2-interp: {'WIN': 38, 'LOSS': 1, 'overlap': 1}
+
+lookflip@0.2 twin vs pcre2-jit: {'LOSS': 18, 'WIN': 22}
+
+lookflip@0.2 twin vs re2: {'absent': 38, 'WIN': 2}
+
+lookflip@0.2 twin vs rust: {'absent': 38, 'WIN': 2}
+
+lookflip@0.2 twin vs vs-som: {'absent': 38, 'WIN': 2}
+
+syntax@0.2 moved vs pcre2-jit: {'LOSS': 34, 'absent': 83, 'WIN': 128, 'overlap': 3, 'PCREC-FAIL': 3}
+   LOSS cls-s-lc large x3.256 [3.246,3.266]
+   LOSS lkb-neg large x2.609 [2.567,2.653]
+   LOSS qnt-poss-quest large x2.566 [2.549,2.607]
+   LOSS anc-m-dollar large x2.418 [2.385,2.445]
+   LOSS asr-wb large x2.349 [2.317,2.395]
+   LOSS grp-atomic-alt large x2.249 [2.066,2.579]
+   LOSS qnt-quest large x2.246 [2.111,2.274]
+   LOSS asr-nwb large x2.107 [2.017,2.132]
+   LOSS alt-nested large x2.047 [2.019,2.082]
+   LOSS alt-two large x1.982 [1.879,2.009]
+   LOSS bak-k-named large x1.960 [1.891,1.994]
+   LOSS lka-neg large x1.906 [1.867,1.986]
+   LOSS cls-v large x1.822 [1.679,1.855]
+   LOSS lkb-pos large x1.615 [1.582,1.627]
+   LOSS mod-i large x1.567 [1.422,1.598]
+   LOSS mod-r large x1.533 [1.493,1.547]
+   LOSS mod-j-uc large x1.451 [1.440,1.458]
+   LOSS mod-j-uc short x1.381 [1.353,1.432]
+   LOSS lka-verb large x1.290 [1.250,1.318]
+   LOSS grp-named large x1.282 [1.135,1.289]
+   LOSS grp-named-quote large x1.281 [1.238,1.309]
+   LOSS anc-m-caret large x1.267 [1.243,1.282]
+   LOSS grp-cap large x1.262 [1.147,1.272]
+   LOSS lka-pos large x1.260 [1.157,1.298]
+   LOSS mod-reset large x1.224 [1.215,1.244]
+   LOSS cls-fold-pair large x1.218 [1.131,1.234]
+   LOSS esc-nl large x1.168 [1.167,1.172]
+   LOSS cls-dot large x1.161 [1.137,1.222]
+   LOSS mod-unset large x1.160 [1.140,1.189]
+   LOSS bak-2 large x1.099 [1.090,1.107]
+   LOSS lit-cat large x1.098 [1.062,1.104]
+   LOSS esc-hex large x1.081 [1.004,1.108]
+   LOSS grp-callout large x1.074 [1.056,1.084]
+   LOSS cls-s-uc large x1.037 [1.032,1.040]
+
+syntax@0.2 twin vs pcre2-jit: {'LOSS': 34, 'absent': 83, 'WIN': 129, 'overlap': 2, 'PCREC-FAIL': 3}
+
+utf8@0.1 moved vs pcre2-utf-jit: {'WIN': 140}
+
+utf8@0.1 twin vs pcre2-utf-jit: {'WIN': 140}

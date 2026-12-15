@@ -1,0 +1,114 @@
+set	pattern	regime	engine	moved/engine (status)	twin/engine (status)	flip ratio
+lookflip	end-ab-lb-dollar	large	pcre2-jit	x0.000 (WIN)	x1.665 (LOSS)	x0.000
+lookflip	end-ab-lb-dollar	large	pcre2-interp	x0.000 (WIN)	x0.060 (WIN)	x0.000
+lookflip	end-ab-lb-dollar	short	pcre2-jit	x0.038 (WIN)	x272.467 (LOSS)	x0.000
+lookflip	end-ab-lb-dollar	short	pcre2-interp	x0.000 (WIN)	x0.202 (WIN)	x0.000
+lookflip	end-ab-nlb-dollar	large	pcre2-jit	x0.000 (WIN)	x2.219 (LOSS)	x0.000
+lookflip	end-ab-nlb-dollar	large	pcre2-interp	x0.000 (WIN)	x0.075 (WIN)	x0.000
+lookflip	end-ab-nlb-dollar	short	pcre2-jit	x0.081 (WIN)	x49.454 (LOSS)	x0.002
+lookflip	end-ab-nlb-dollar	short	pcre2-interp	x0.000 (WIN)	x0.099 (WIN)	x0.002
+lookflip	end-alt-z-lb	large	pcre2-jit	x0.000 (WIN)	x0.000 (WIN)	x0.613
+lookflip	end-alt-z-lb	large	pcre2-interp	x0.000 (WIN)	x0.000 (WIN)	x0.613
+lookflip	end-alt-z-lb	short	pcre2-jit	x0.014 (WIN)	x0.024 (WIN)	x0.609
+lookflip	end-alt-z-lb	short	pcre2-interp	x0.001 (WIN)	x0.001 (WIN)	x0.609
+lookflip	end-empty-alt-dash	large	pcre2-jit	x0.000 (WIN)	x0.000 (WIN)	x0.265
+lookflip	end-empty-alt-dash	large	pcre2-interp	x0.000 (WIN)	x0.000 (WIN)	x0.265
+lookflip	end-empty-alt-dash	short	pcre2-jit	x0.008 (WIN)	x0.032 (WIN)	x0.249
+lookflip	end-empty-alt-dash	short	pcre2-interp	x0.000 (WIN)	x0.002 (WIN)	x0.249
+lookflip	end-empty-alt-w	large	pcre2-jit	x0.000 (WIN)	x0.000 (WIN)	x0.508
+lookflip	end-empty-alt-w	large	pcre2-interp	x0.000 (WIN)	x0.000 (WIN)	x0.508
+lookflip	end-empty-alt-w	short	pcre2-jit	x0.005 (WIN)	x0.011 (WIN)	x0.475
+lookflip	end-empty-alt-w	short	pcre2-interp	x0.000 (WIN)	x0.001 (WIN)	x0.475
+lookflip	end-lb-c-z	large	pcre2-jit	x0.000 (WIN)	x0.323 (WIN)	x0.000
+lookflip	end-lb-c-z	large	pcre2-interp	x0.000 (WIN)	x0.012 (WIN)	x0.000
+lookflip	end-lb-c-z	short	pcre2-jit	x0.015 (WIN)	x0.483 (WIN)	x0.031
+lookflip	end-lb-c-z	short	pcre2-interp	x0.001 (WIN)	x0.020 (WIN)	x0.031
+lookflip	end-nlb-c-z	large	pcre2-jit	x0.000 (WIN)	x3.245 (LOSS)	x0.000
+lookflip	end-nlb-c-z	large	pcre2-interp	x0.000 (WIN)	x0.196 (WIN)	x0.000
+lookflip	end-nlb-c-z	short	pcre2-jit	x0.015 (WIN)	x3.063 (LOSS)	x0.005
+lookflip	end-nlb-c-z	short	pcre2-interp	x0.001 (WIN)	x0.180 (WIN)	x0.005
+lookflip	end-nlb-nl-c-dollar	large	pcre2-jit	x0.000 (WIN)	x2.817 (LOSS)	x0.000
+lookflip	end-nlb-nl-c-dollar	large	pcre2-interp	x0.000 (WIN)	x0.191 (WIN)	x0.000
+lookflip	end-nlb-nl-c-dollar	short	pcre2-jit	x0.016 (WIN)	x2.767 (LOSS)	x0.006
+lookflip	end-nlb-nl-c-dollar	short	pcre2-interp	x0.001 (WIN)	x0.190 (WIN)	x0.006
+lookflip	grow-la-y300	large	pcre2-jit	x0.946 (WIN)	x2.502 (LOSS)	x0.378
+lookflip	grow-la-y300	large	pcre2-interp	x0.230 (WIN)	x0.607 (WIN)	x0.378
+lookflip	grow-la-y300	short	pcre2-jit	x1.532 (LOSS)	x3.316 (LOSS)	x0.462
+lookflip	grow-la-y300	short	pcre2-interp	x0.533 (WIN)	x1.155 (LOSS)	x0.462
+lookflip	grow-lb-a300	large	pcre2-jit	x1.209 (LOSS)	x5.452 (LOSS)	x0.222
+lookflip	grow-lb-a300	large	pcre2-interp	x0.223 (WIN)	x1.006 (overlap)	x0.222
+lookflip	grow-lb-a300	short	pcre2-jit	x1.467 (LOSS)	x1.606 (LOSS)	x0.914
+lookflip	grow-lb-a300	short	pcre2-interp	x0.548 (WIN)	x0.600 (WIN)	x0.914
+lookflip	grow-lb-ab64	large	pcre2-jit	x0.186 (WIN)	x0.191 (WIN)	x0.974
+lookflip	grow-lb-ab64	large	pcre2-interp	x0.010 (WIN)	x0.010 (WIN)	x0.974
+lookflip	grow-lb-ab64	short	pcre2-jit	x0.250 (WIN)	x0.326 (WIN)	x0.766
+lookflip	grow-lb-ab64	short	pcre2-interp	x0.013 (WIN)	x0.017 (WIN)	x0.766
+lookflip	grow-lb-alnum36	large	pcre2-jit	x0.442 (WIN)	x0.539 (WIN)	x0.819
+lookflip	grow-lb-alnum36	large	pcre2-interp	x0.499 (WIN)	x0.610 (WIN)	x0.819
+lookflip	grow-lb-alnum36	short	pcre2-jit	x0.318 (WIN)	x0.291 (WIN)	x1.095
+lookflip	grow-lb-alnum36	short	pcre2-interp	x0.395 (WIN)	x0.361 (WIN)	x1.095
+lookflip	grow-nlb-x300	large	pcre2-jit	x0.496 (WIN)	x0.644 (WIN)	x0.771
+lookflip	grow-nlb-x300	large	pcre2-interp	x0.258 (WIN)	x0.334 (WIN)	x0.771
+lookflip	grow-nlb-x300	short	pcre2-jit	x1.462 (LOSS)	x0.608 (WIN)	x2.404
+lookflip	grow-nlb-x300	short	pcre2-interp	x0.976 (overlap)	x0.406 (WIN)	x2.404
+lookflip	layered-k4	large	pcre2-jit	x0.960 (WIN)	x2.409 (LOSS)	x0.399
+lookflip	layered-k4	large	pcre2-interp	x0.150 (WIN)	x0.376 (WIN)	x0.399
+lookflip	layered-k4	short	pcre2-jit	x0.339 (WIN)	x3.389 (LOSS)	x0.100
+lookflip	layered-k4	short	pcre2-interp	x0.032 (WIN)	x0.321 (WIN)	x0.100
+lookflip	reach-dense	large	pcre2-jit	x0.347 (WIN)	x1.358 (LOSS)	x0.256
+lookflip	reach-dense	large	pcre2-interp	x0.176 (WIN)	x0.687 (WIN)	x0.256
+lookflip	reach-dense	short	pcre2-jit	x1.340 (LOSS)	x1.226 (LOSS)	x1.093
+lookflip	reach-dense	short	pcre2-interp	x0.661 (WIN)	x0.604 (WIN)	x1.093
+lookflip	run-lb-ab-c	large	pcre2-jit	x0.651 (WIN)	x0.551 (WIN)	x1.180
+lookflip	run-lb-ab-c	large	pcre2-interp	x0.279 (WIN)	x0.236 (WIN)	x1.180
+lookflip	run-lb-ab-c	short	pcre2-jit	x0.647 (WIN)	x1.641 (LOSS)	x0.394
+lookflip	run-lb-ab-c	short	pcre2-interp	x0.206 (WIN)	x0.522 (WIN)	x0.394
+lookflip	run-nlb-ab-cd4	large	pcre2-jit	x1.460 (LOSS)	x1.175 (LOSS)	x1.243
+lookflip	run-nlb-ab-cd4	large	pcre2-interp	x0.261 (WIN)	x0.210 (WIN)	x1.243
+lookflip	run-nlb-ab-cd4	short	pcre2-jit	x0.456 (WIN)	x0.502 (WIN)	x0.907
+lookflip	run-nlb-ab-cd4	short	pcre2-interp	x0.138 (WIN)	x0.153 (WIN)	x0.907
+lookflip	zw-la-abc	large	pcre2-jit	x0.590 (WIN)	x0.347 (WIN)	x1.702
+lookflip	zw-la-abc	large	pcre2-interp	x0.245 (WIN)	x0.144 (WIN)	x1.702
+lookflip	zw-la-abc	short	pcre2-jit	x0.894 (WIN)	x0.880 (WIN)	x1.016
+lookflip	zw-la-abc	short	pcre2-interp	x0.170 (WIN)	x0.168 (WIN)	x1.016
+lookflip	zw-lb-foo	large	pcre2-jit	x0.415 (WIN)	x0.236 (WIN)	x1.756
+lookflip	zw-lb-foo	large	pcre2-interp	x0.028 (WIN)	x0.016 (WIN)	x1.756
+lookflip	zw-lb-foo	short	pcre2-jit	x0.061 (WIN)	x0.062 (WIN)	x0.994
+lookflip	zw-lb-foo	short	pcre2-interp	x0.003 (WIN)	x0.003 (WIN)	x0.994
+syntax	lka-neg	large	pcre2-jit	x1.906 (LOSS)	x2.056 (LOSS)	x0.927
+syntax	lka-neg	match	pcre2-jit	absent	absent	x0.976
+syntax	lka-neg	short	pcre2-jit	x0.241 (WIN)	x0.340 (WIN)	x0.709
+syntax	lka-nonatomic	large	pcre2-jit	x0.495 (WIN)	x0.896 (WIN)	x0.552
+syntax	lka-nonatomic	match	pcre2-jit	absent	absent	x1.472
+syntax	lka-nonatomic	short	pcre2-jit	x0.176 (WIN)	x0.260 (WIN)	x0.676
+syntax	lka-pos	large	pcre2-jit	x1.260 (LOSS)	x1.094 (LOSS)	x1.152
+syntax	lka-pos	match	pcre2-jit	absent	absent	x0.856
+syntax	lka-pos	short	pcre2-jit	x0.211 (WIN)	x0.219 (WIN)	x0.965
+syntax	lka-verb	large	pcre2-jit	x1.290 (LOSS)	x1.106 (LOSS)	x1.166
+syntax	lka-verb	match	pcre2-jit	absent	absent	x0.896
+syntax	lka-verb	short	pcre2-jit	x0.213 (WIN)	x0.222 (WIN)	x0.961
+syntax	lkb-neg	large	pcre2-jit	x2.609 (LOSS)	x2.946 (LOSS)	x0.886
+syntax	lkb-neg	match	pcre2-jit	absent	absent	x0.777
+syntax	lkb-neg	short	pcre2-jit	x0.267 (WIN)	x0.357 (WIN)	x0.746
+syntax	lkb-pos	large	pcre2-jit	x1.615 (LOSS)	x1.431 (LOSS)	x1.129
+syntax	lkb-pos	match	pcre2-jit	absent	absent	x1.327
+syntax	lkb-pos	short	pcre2-jit	x0.245 (WIN)	x0.279 (WIN)	x0.879
+utf8	asr-lb-class	large	pcre2-utf-jit	x0.407 (WIN)	x0.760 (WIN)	x0.536
+utf8	asr-lb-class	short	pcre2-utf-jit	x0.259 (WIN)	x0.284 (WIN)	x0.914
+utf8	asr-lb-fixed	large	pcre2-utf-jit	x0.093 (WIN)	x0.022 (WIN)	x4.175
+utf8	asr-lb-fixed	short	pcre2-utf-jit	x0.198 (WIN)	x0.261 (WIN)	x0.758
+utf8	asr-lb-neg	large	pcre2-utf-jit	x0.022 (WIN)	x0.032 (WIN)	x0.673
+utf8	asr-lb-neg	short	pcre2-utf-jit	x0.208 (WIN)	x0.345 (WIN)	x0.602
+utf8	asr-lb-varwidth	large	pcre2-utf-jit	x0.016 (WIN)	x0.026 (WIN)	x0.623
+utf8	asr-lb-varwidth	short	pcre2-utf-jit	x0.189 (WIN)	x0.344 (WIN)	x0.550
+
+('pcre2-interp', 'WIN', 'LOSS') 1
+('pcre2-interp', 'WIN', 'WIN') 35
+('pcre2-interp', 'WIN', 'overlap') 1
+('pcre2-interp', 'overlap', 'WIN') 1
+('pcre2-jit', 'LOSS', 'LOSS') 10
+('pcre2-jit', 'LOSS', 'WIN') 1
+('pcre2-jit', 'WIN', 'LOSS') 13
+('pcre2-jit', 'WIN', 'WIN') 26
+('pcre2-jit', 'absent', 'absent') 6
+('pcre2-utf-jit', 'WIN', 'WIN') 8

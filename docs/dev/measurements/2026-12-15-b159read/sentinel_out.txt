@@ -1,0 +1,13 @@
+9d9 open ('sentinel@0.1__pcrec_9d90cb691_auto-caps-simdna__ryzen7700x__20261215T010315Z', 'measured', 'agree', 'loaded', 1.94, 2.47, '2026-12-15T01:03:10Z', '2026-12-15T01:08:58Z')
+9d9 close ('sentinel@0.1__pcrec_9d90cb691_auto-caps-simdna__ryzen7700x__20261215T074851Z', 'measured', 'agree', 'loaded', 1.45, 2.19, '2026-12-15T07:48:46Z', '2026-12-15T07:54:19Z')
+8eb open ('sentinel@0.1__pcrec_8ebbb8813_auto-caps-simdna__ryzen7700x__20261213T070433Z', 'measured', 'agree', 'loaded', 1.67, 2.07, '2026-12-13T07:04:28Z', '2026-12-13T07:10:00Z')
+8eb close ('sentinel@0.1__pcrec_8ebbb8813_auto-caps-simdna__ryzen7700x__20261213T141428Z', 'measured', 'agree', 'loaded', 1.55, 2.74, '2026-12-13T14:14:23Z', '2026-12-13T14:20:04Z')
+6a5 open ('sentinel@0.1__pcrec_6a59f8296_auto-caps-simdna__ryzen7700x__20261209T060337Z', 'measured', 'agree', 'loaded', 1.24, 2.18, '2026-12-09T06:03:32Z', '2026-12-09T06:08:44Z')
+6a5 close ('sentinel@0.1__pcrec_6a59f8296_auto-caps-simdna__ryzen7700x__20261209T123104Z', 'measured', 'agree', 'loaded', 1.66, 2.42, '2026-12-09T12:30:59Z', '2026-12-09T12:36:23Z')
+['short-subject-search']
+9d9 close / 9d9 open [short]: n=15 geomean x0.9841 min x0.929 max x1.038; |d|>5%: [('ipv4-near-miss', 0.929), ('numeric-id-nested-plus', 0.949), ('wild-validator-email-owasp', 0.934)]
+8eb close / 8eb open [short]: n=15 geomean x0.9898 min x0.905 max x1.041; |d|>5%: [('base10num-near-miss', 0.905), ('wild-waf-crs-942360-concat-sqli', 0.949)]
+6a5 close / 6a5 open [short]: n=15 geomean x0.9984 min x0.952 max x1.027; |d|>5%: []
+9d9 open / 8eb open [short]: n=15 geomean x1.0009 min x0.940 max x1.059; |d|>5%: [('wild-validator-email-owasp', 1.059), ('wild-waf-crs-942360-concat-sqli', 0.94)]
+9d9 close / 8eb close [short]: n=15 geomean x0.9952 min x0.910 max x1.049; |d|>5%: [('ipv4-near-miss', 0.947), ('numeric-id-nested-plus', 0.91)]
+9d9 open / 6a5 open [short]: n=15 geomean x1.0250 min x0.969 max x1.092; |d|>5%: [('file-ext-order', 1.058), ('floor-byte', 1.056), ('router-prefix-order', 1.051), ('trim-nested-star', 1.054), ('wild-semdiv-dollar-trailing-newline-pcre2', 1.092), ('wild-validator-email-owasp', 1.055)]

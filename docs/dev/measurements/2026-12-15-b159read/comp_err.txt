@@ -1,0 +1,7 @@
+lookflip@0.2 pcre2-jit lookflip@0.2__libpcre2_10.46_jit-caps-simdna__ryzen7700x__20261215T055714Z measured captures on grain full loaded
+lookflip@0.2 pcre2-interp lookflip@0.2__libpcre2_10.46_interp-caps-simdna__ryzen7700x__20261215T060643Z measured captures on grain full loaded
+lookflip@0.2 re2 lookflip@0.2__re2_11.0.0_default-caps-simdna__ryzen7700x__20261215T062147Z measured captures on grain full loaded
+lookflip@0.2 vs-som lookflip@0.2__vectorscan_5.4.11_block-som-nocaps-simd__ryzen7700x__20261215T062411Z measured captures off grain full loaded
+lookflip@0.2 rust lookflip@0.2__rust_1.13.1_default-caps-simdna__ryzen7700x__20261215T062546Z measured captures on grain full quiet
+syntax@0.2 pcre2-jit syntax@0.2__libpcre2_10.46_jit-caps-simdna__ryzen7700x__20261215T062758Z measured captures on grain full loaded
+utf8@0.1 pcre2-utf-jit utf8@0.1__libpcre2_10.46_jit-caps-simdna_utf8__ryzen7700x__20261215T070958Z measured captures on grain full loaded
