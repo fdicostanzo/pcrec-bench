@@ -1,0 +1,36 @@
+
+syntax@0.2 lka-pos large (plain): 5 subjects, sum delta +58801.5 ns
+   t-lka-dense-256k             +61109.0 ns (103.9% of the cell delta)  moved 268074.8 twin 206965.8 x1.295
+   t-64k                           -50.4 ns ( -0.1% of the cell delta)  moved 5845.2 twin 5895.6 x0.991
+   t-lka-sparse-256k              -365.1 ns ( -0.6% of the cell delta)  moved 18633.0 twin 18998.1 x0.981
+   t-256k                         -441.2 ns ( -0.8% of the cell delta)  moved 22874.6 twin 23315.8 x0.981
+
+syntax@0.2 lka-verb large (plain): 5 subjects, sum delta +65118.4 ns
+   t-lka-dense-256k             +64470.7 ns ( 99.0% of the cell delta)  moved 271477.7 twin 207007.0 x1.311
+   t-1m                           +981.0 ns (  1.5% of the cell delta)  moved 132679.0 twin 131698.1 x1.007
+   t-64k                           -27.9 ns ( -0.0% of the cell delta)  moved 5866.7 twin 5894.6 x0.995
+   t-lka-sparse-256k              -109.5 ns ( -0.2% of the cell delta)  moved 18845.5 twin 18955.0 x0.994
+
+syntax@0.2 lkb-pos large (plain): 5 subjects, sum delta +64226.7 ns
+   t-lka-dense-256k             +43141.2 ns ( 67.2% of the cell delta)  moved 238654.0 twin 195512.8 x1.221
+   t-1m                         +21244.2 ns ( 33.1% of the cell delta)  moved 241865.5 twin 220621.3 x1.096
+   t-64k                          +215.8 ns (  0.3% of the cell delta)  moved 9301.8 twin 9086.1 x1.024
+   t-256k                           +2.4 ns (  0.0% of the cell delta)  moved 37189.2 twin 37186.7 x1.000
+
+syntax@0.2 lkb-pos match (whole-subject): 42 subjects, sum delta +40.1 ns
+   f-done                           +1.1 ns (  2.7% of the cell delta)  moved 4.0 twin 2.9 x1.379
+   f-aaab                           +1.1 ns (  2.7% of the cell delta)  moved 4.0 twin 2.9 x1.370
+   f-item                           +1.1 ns (  2.7% of the cell delta)  moved 4.0 twin 2.9 x1.370
+   f-abba                           +1.1 ns (  2.7% of the cell delta)  moved 4.0 twin 2.9 x1.368
+
+syntax@0.2 lka-nonatomic match (whole-subject): 42 subjects, sum delta +69.6 ns
+   f-item-nl-done                   +2.5 ns (  3.6% of the cell delta)  moved 6.2 twin 3.7 x1.686
+   f-item-done-nl                   +2.5 ns (  3.6% of the cell delta)  moved 6.2 twin 3.7 x1.687
+   f-item-crlf-done                 +2.5 ns (  3.6% of the cell delta)  moved 6.1 twin 3.7 x1.678
+   l-multi                          +2.5 ns (  3.6% of the cell delta)  moved 6.1 twin 3.7 x1.677
+
+utf8@0.1 asr-lb-fixed large (plain): 7 subjects, sum delta +88167.2 ns
+   t-1m                         +55749.7 ns ( 63.2% of the cell delta)  moved 73770.2 twin 18020.6 x4.094
+   t-64k-lat                    +17658.9 ns ( 20.0% of the cell delta)  moved 18683.4 twin 1024.5 x18.237
+   t-256k                       +13754.4 ns ( 15.6% of the cell delta)  moved 18028.8 twin 4274.4 x4.218
+   t-64k                         +3190.4 ns (  3.6% of the cell delta)  moved 4235.7 twin 1045.3 x4.052
