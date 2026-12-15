@@ -327,3 +327,15 @@ already define — a ratio (`× best-in-row`) and a derived rate
 CLIENT-SIDE arithmetic on this page, both stated in the design note (R4)
 and both computed from numbers the exporter already reduced, never from
 raw trials.
+
+## 2026-12-15 data refresh ([B159], lane b159viewer)
+
+`viewer/data/` re-exported with `--all-pins --machine ryzen7700x` (the
+Makefile's `VIEWER_MACHINE` default moved from the retired `budu-ryzen1600`
+to `ryzen7700x`, the dev box since 2026-10-18): 16 sets, pcrec pins up to
+9d90cb691 (incl. lookflip@0.2, capability@0.3/0.4, sentinel, subst,
+syntax@0.2, unusual). The viewer is per host, so the six sets measured only
+on budu-ryzen1600 (altwide@0.1/0.2, bounded@0.1/0.2, capability@0.1,
+email-specimen@0.1) are no longer exported; their last export is in git
+history (before this commit). `viewer.html` hard-codes no pin, set or
+testee label; every one comes from the data files.

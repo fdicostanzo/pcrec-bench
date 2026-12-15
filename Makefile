@@ -304,7 +304,7 @@ archive-inbox:
 ## on top of it (a development slice); call
 ## `python3 tools/viewer_export.py` directly (no Makefile) for the old
 ## newest-pin-only export.
-VIEWER_MACHINE ?= budu-ryzen1600
+VIEWER_MACHINE ?= ryzen7700x
 viewer-data:
 	$(PYTHON) tools/viewer_export.py --all-pins --machine $(VIEWER_MACHINE) $(ARGS)
 
@@ -315,9 +315,9 @@ viewer-data:
 ## window. Override the set or pin on the command line, e.g.
 ## `make frontpage FRONT_SET=capability@0.2 FRONT_PIN=6b2dbd3e`.
 FRONT_SET   ?= capability@0.2
-FRONT_PIN   ?= 6b2dbd3e
+FRONT_PIN   ?= 9ae59f5d4
 FRONT_OTHER ?= email-specimen@0.2 loglines@0.1 bounded@0.3 altwide@0.3 syntax@0.1 utf8@0.1 litrun@0.1
-FRONT_MACHINE ?= budu-ryzen1600
+FRONT_MACHINE ?= ryzen7700x
 frontpage:
 	$(PYTHON) tools/frontpage.py --set $(FRONT_SET) --pin $(FRONT_PIN) --other-sets $(FRONT_OTHER) --machine $(FRONT_MACHINE)
 

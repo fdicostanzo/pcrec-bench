@@ -11,12 +11,9 @@ The front-page table shows one count per competitor in its Excluded column; this
 |---|--:|---|---|
 | PCRE2 10.46 JIT | 8 | 4 unsupported or refused, 1 no oracle expectation to judge against | 3 gave up |
 | RE2 11.0.0 | 58 | 4 unsupported or refused, 1 no oracle expectation to judge against | 3 wrong answer, 50 unsupported or refused |
-| RE2 11.0.0 (longest-match) | 61 | 4 unsupported or refused, 1 no oracle expectation to judge against | 6 wrong answer, 50 unsupported or refused |
 | Rust regex 1.13.1 | 52 | 4 unsupported or refused, 1 no oracle expectation to judge against | 3 wrong answer, 44 unsupported or refused |
-| Vectorscan 5.4.11 (SOM) | 60 | 4 unsupported or refused, 1 no oracle expectation to judge against | 3 wrong answer, 52 unsupported or refused |
 | Vectorscan 5.4.11 (no SOM) | 51 | 4 unsupported or refused, 1 no oracle expectation to judge against | 46 unsupported or refused |
 | PCRE2 10.46 interpreter | 8 | 4 unsupported or refused, 1 no oracle expectation to judge against | 3 gave up |
-| PCRE2 10.46 DFA | 23 | 4 unsupported or refused, 1 no oracle expectation to judge against | 4 wrong answer, 12 unsupported or refused, 2 not measured |
 | Oniguruma 6.9.10 | 11 | 4 unsupported or refused, 1 no oracle expectation to judge against | 4 gave up, 2 unsupported or refused |
 | TRE 0.9.0 | 69 | 4 unsupported or refused, 1 no oracle expectation to judge against | 7 wrong answer, 56 unsupported or refused, 1 not measured |
 
@@ -28,12 +25,12 @@ A pair is excluded when one side has no verified number; it is attributed to the
 <!-- frontpage:env:begin -->
 | Item | Value (from the records' `environment` blocks) |
 |---|---|
-| Machine | `budu-ryzen1600` (ubuntubudu) |
-| CPU | AMD Ryzen 5 1600 Six-Core Processor, 12 hardware threads |
-| Kernel | Linux 7.0.0-29-generic |
+| Machine | `ryzen7700x` (frank-desktop) |
+| CPU | AMD Ryzen 7 7700X 8-Core Processor, 16 hardware threads |
+| Kernel | Linux 7.0.0-38-generic |
 | Compiler for drivers and for pcrec's emitted C | gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0 |
-| Governor / turbo | schedutil / enabled |
-| Timed process pinning | taskset cpu 11 |
+| Governor / turbo | performance / enabled |
+| Timed process pinning | taskset cpu 7 |
 | Quiet-box pre-flight verdict | quiet |
 <!-- frontpage:env:end -->
 
@@ -44,17 +41,14 @@ Kind and match semantics are the records' own `testee` fields. Per-engine adapte
 <!-- frontpage:engines:begin -->
 | Engine | Testee | Version | Mode | Compile-cost class | Automaton class | Match semantics | Captures | Measured | Trial agreement |
 |---|---|---|---|---|---|---|---|---|---|
-| pcrec 0.2.0-beta+6b2dbd3e | `pcrec_6b2dbd3e_auto-caps-simdna` | 6b2dbd3e | auto | compiled-aot | hybrid | perl-leftmost-first | on | 2026-10-12 | agree |
-| PCRE2 10.46 DFA | `libpcre2_10.46_dfa-nocaps-simdna` | 10.46 | dfa | interpretive | nfa-simulation | perl-leftmost-first | off | 2026-10-08 | agree |
-| PCRE2 10.46 interpreter | `libpcre2_10.46_interp-caps-simdna` | 10.46 | interp | interpretive | backtracking | perl-leftmost-first | on | 2026-10-08 | agree |
-| PCRE2 10.46 JIT | `libpcre2_10.46_jit-caps-simdna` | 10.46 | jit | eager-jit | backtracking | perl-leftmost-first | on | 2026-10-08 | agree |
-| Oniguruma 6.9.10 | `oniguruma_6.9.10_default-caps-simdna` | 6.9.10 | default | interpretive | backtracking | perl-leftmost-first | on | 2026-10-09 | agree |
-| RE2 11.0.0 | `re2_11.0.0_default-caps-simdna` | 11.0.0 | default | eager-jit | nfa-simulation | perl-leftmost-first | on | 2026-10-09 | agree |
-| RE2 11.0.0 (longest-match) | `re2_11.0.0_longest-caps-simdna` | 11.0.0 | longest | eager-jit | nfa-simulation | posix-leftmost-longest | on | 2026-10-09 | agree |
-| Rust regex 1.13.1 | `rust_1.13.1_default-caps-simdna` | 1.13.1 | default | eager-jit | nfa-simulation | perl-leftmost-first | on | 2026-10-09 | agree |
-| TRE 0.9.0 | `tre_0.9.0_default-caps-simdna` | 0.9.0 | default | interpretive | hybrid | posix-leftmost-longest | on | 2026-10-09 | agree |
-| Vectorscan 5.4.11 (no SOM) | `vectorscan_5.4.11_block-nosom-nocaps-simd` | 5.4.11 | block-nosom | eager-jit | simd-multipattern | all-ends | off | 2026-10-09 | agree |
-| Vectorscan 5.4.11 (SOM) | `vectorscan_5.4.11_block-som-nocaps-simd` | 5.4.11 | block-som | eager-jit | simd-multipattern | all-ends | off | 2026-10-09 | agree |
+| pcrec 0.2.0-beta+9ae59f5d4 | `pcrec_9ae59f5d4_auto-caps-simdna` | 9ae59f5d4 | auto | compiled-aot | hybrid | perl-leftmost-first | on | 2026-10-25 | agree |
+| PCRE2 10.46 interpreter | `libpcre2_10.46_interp-caps-simdna` | 10.46 | interp | interpretive | backtracking | perl-leftmost-first | on | 2026-10-19 | agree |
+| PCRE2 10.46 JIT | `libpcre2_10.46_jit-caps-simdna` | 10.46 | jit | eager-jit | backtracking | perl-leftmost-first | on | 2026-10-19 | agree |
+| Oniguruma 6.9.10 | `oniguruma_6.9.10_default-caps-simdna` | 6.9.10 | default | interpretive | backtracking | perl-leftmost-first | on | 2026-10-19 | agree |
+| RE2 11.0.0 | `re2_11.0.0_default-caps-simdna` | 11.0.0 | default | eager-jit | nfa-simulation | perl-leftmost-first | on | 2026-10-20 | agree |
+| Rust regex 1.13.1 | `rust_1.13.1_default-caps-simdna` | 1.13.1 | default | eager-jit | nfa-simulation | perl-leftmost-first | on | 2026-10-20 | agree |
+| TRE 0.9.0 | `tre_0.9.0_default-caps-simdna` | 0.9.0 | default | interpretive | hybrid | posix-leftmost-longest | on | 2026-10-19 | agree |
+| Vectorscan 5.4.11 (no SOM) | `vectorscan_5.4.11_block-nosom-nocaps-simd` | 5.4.11 | block-nosom | eager-jit | simd-multipattern | all-ends | off | 2026-10-19 | agree |
 
 Compile-cost class is the record's `execution_model` field: WHEN the engine builds its matcher, not how. `eager-jit` means the matcher is built in full at compile time; only PCRE2 JIT emits machine code at runtime, while RE2, Rust regex and Vectorscan build automata. `compiled-aot` means the matcher is C source compiled before the program runs.
 <!-- frontpage:engines:end -->
@@ -78,7 +72,7 @@ A cell's number is the sum over all subjects of the regime of the per-subject ti
 **The timed loop.** Everything between a subject's two clock reads lives in one small function per driver (`timed_run`), compiled in its own translation unit, never inlined, and aligned to a 64-byte boundary (Rust: its own crate, section-aligned). We did this because adding unrelated stamp-reading lines to a driver's `main()` once moved short-call timings by 10-17% (about 40-50 ns per call) on programs that were byte-for-byte identical, a bench-side shift that had been read as an engine regression. A proof script adds forty dummy lines to each driver and checks that the timed function's instruction stream is unchanged and still 64-byte aligned, and a small fixed set of short-call cells is timed first in every measurement window beside pcre2-jit, so a shift in the instrument shows up as a shift there with the control flat. Records written before and after the change are told apart by the harness commit they carry. Details: [docs/dev/decisions.md](dev/decisions.md) BD16.
 
 <!-- frontpage:trials:begin -->
-Trials per cell in these records: 5. Per-row calibration target (ns of timed work per trial): 50000000. Trial-agreement rule in these records: v1.4-group (k=1.5, d_min=2, share_c=3).
+Trials per cell in these records: 5. Per-row calibration target (ns of timed work per trial): 50000000. Trial-agreement rule in these records: v1.10-group (k=1.5, d_min=2, share_c=3); v1.4-group (k=1.5, d_min=2, share_c=3).
 <!-- frontpage:trials:end -->
 
 ### Compile cost
@@ -86,17 +80,14 @@ Trials per cell in these records: 5. Per-row calibration target (ns of timed wor
 <!-- frontpage:compile:begin -->
 | Engine | Cost class | Patterns compiled | Median compile cost | pcrec compile ÷ this engine (median over common patterns) |
 |---|---|--:|--:|--:|
-| pcrec 0.2.0-beta+6b2dbd3e | compiled-aot | 69 | 224 ms | — |
-| PCRE2 10.46 DFA | interpretive | 65 | 2.04 µs | ×101,000 |
-| PCRE2 10.46 interpreter | interpretive | 71 | 2.45 µs | ×103,000 |
-| PCRE2 10.46 JIT | eager-jit | 71 | 16.7 µs | ×13,200 |
-| Oniguruma 6.9.10 | interpretive | 69 | 6.03 µs | ×36,300 |
-| RE2 11.0.0 | eager-jit | 45 | 21.7 µs | ×10,700 |
-| RE2 11.0.0 (longest-match) | eager-jit | 45 | 23.2 µs | ×10,700 |
-| Rust regex 1.13.1 | eager-jit | 48 | 105 µs | ×2,670 |
-| TRE 0.9.0 | interpretive | 41 | 10.8 µs | ×19,600 |
-| Vectorscan 5.4.11 (no SOM) | eager-jit | 47 | 660 µs | ×331 |
-| Vectorscan 5.4.11 (SOM) | eager-jit | 44 | 743 µs | ×250 |
+| pcrec 0.2.0-beta+9ae59f5d4 | compiled-aot | 69 | 110 ms | — |
+| PCRE2 10.46 interpreter | interpretive | 71 | 1.11 µs | ×110,000 |
+| PCRE2 10.46 JIT | eager-jit | 71 | 5.19 µs | ×20,600 |
+| Oniguruma 6.9.10 | interpretive | 69 | 2.98 µs | ×46,200 |
+| RE2 11.0.0 | eager-jit | 45 | 3.85 µs | ×24,600 |
+| Rust regex 1.13.1 | eager-jit | 48 | 30.8 µs | ×3,930 |
+| TRE 0.9.0 | interpretive | 41 | 4.26 µs | ×25,500 |
+| Vectorscan 5.4.11 (no SOM) | eager-jit | 47 | 220 µs | ×554 |
 
 Median over patterns of each pattern's median `cost.total_ns` across trials, plain form, compile rows only. A ratio above ×1 means pcrec's compile is slower. pcrec's figure includes the C compiler run that turns the emitted source into a loadable object.
 <!-- frontpage:compile:end -->
