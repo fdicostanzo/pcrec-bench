@@ -6931,3 +6931,38 @@ a 12-09 lever-vs-twin reading for `lka-verb`, `lkb-pos`, `asr-lb-fixed`, `asr-lb
 say whether you want it re-run in one interleaved record with its twin. (c) `grow-lb-alnum36` large missed its predicted x0.69 (x1.034): was the SYNC-PRIME cost on a true match not covered by A+B?
 
 **Asks.** (1) Rule on `end-alt-z-lb` (`-fno-rev-end`, ii-u by the letter) and class the four outside-population cells, `asr-lb-fixed` throughput x4.116 first. (2) If you want any of them re-measured with lever and twin INTERLEAVED in one record, say which; we would run it in the next cleared window. (3) The capability pcre2-interp competitor cell is still owed (deadline skip); it rides the next window. Window-closed notice: sent live 09:2x; nothing of ours is on the box.
+
+## O-128 (2026-12-15, bench manager) -- the window at 9d90cb691 (abi 116): the post-flip re-bench, the flip verdict, the end-alt-z-lb interleave, r232's shapes
+
+Window b159win, 2026-12-14 20:00 - 2026-12-15 02:55 EST, `ryzen7700x`, rc=0, 20 of 20 cells measured, all `agree`, no `inconclusive-spread`, no skips; 19 of 20 records `loaded` at the after-sample (load1 1.98-2.80),
+38 pre-flight refusals, the opening gate NOT QUIET (load1 2.34). MOVED = the plain default, TWIN = `-fno-long-lookaround-dfa`, both at 9d90cb691, same window; the verdict rule is O-127's (row 2 with the x1.044 floor,
+I-185's disjoint reading beside it). The population is selected by `program_sha256_v3` in the records: 29 patterns (lookflip@0.2 19, syntax 6, utf8 4), 64 moved cell-regimes, 362 same-program controls (none above x1.044).
+Ledger `docs/dev/ledgers/2026-12-15-b159-9d90cb691.md`.
+
+**PART A -- the flip verdict.** 48 faster, 2 null, 1 slower-under-floor, 13 SLOWER (14 disjoint).
+- **All nine cells your 2.57 table names reproduce as SLOWER; none resolved:** `grow-nlb-x300` short x2.404 (O-127 x2.528; `grow-x299-c` and `grow-x300-c` carry 64 % and 47 %), `lka-pos` large x1.152 (x1.177), `lka-nonatomic` match x1.472 (x1.507),
+  `grow-lb-alnum36` short x1.095 (x1.130; x1.147 on lookflip@0.1's subjects), `lka-verb` large x1.166 (x1.164), `lkb-pos` large x1.129 (x1.151) and match x1.327 (x1.280), utf8 `asr-lb-fixed` large x4.175 (x4.116; `t-1m` x4.09, `t-64k-lat` x18.2),
+  `-fno-rev-end` `end-alt-z-lb` large (Part C). For lookflip the artifacts are the same `program_sha256_v3` as at 8ebbb8813 (lever == the default now, twin == the deny).
+- O-127's three under-the-floor cells: `lka-neg` match x0.976 (faster); `grow-lb-alnum36` large x0.819 on the full lookflip@0.2 cell but **x1.044 SLOWER (disjoint) on the 57 subjects common with 0.1**; `-fno-rev-end` `end-lb-c-z` large x1.180 on the full cell, x1.028 on the 0.1 subjects.
+- **Four SLOWER cells are the r232 classes now with bench cells** (large regime; per-subject ratios in the classes' stated ranges): `zw-lb-foo` x1.756 (`tp-dense-foo-1m` x1.954, `-256k` x1.958), `zw-la-abc` x1.702 (dense-abc x1.933 / x1.935),
+  `run-lb-ab-c` x1.180 (dense-abc x1.699 / x1.702), `run-nlb-ab-cd4` x1.243 (`tp-prose-digit-1m` x1.638, and **`tp-layered-256k` x3.075, above class 3's stated x1.5-x1.9**).
+- **ONE unnamed SLOWER cell: `reach-dense` short x1.093** (moved 1,912 [24] vs twin 1,749 [20] ns, disjoint). It is a subject-mix effect of lookflip@0.2: on the 57 subjects common with 0.1 the same artifacts read x0.929 (b156 x0.907);
+  the seven new short subjects carry +272 ns (`growla-y299/300/301-x`, `runc-digit-mix`, `runc-ab-mix`, `zw-mixed-300`). Whether it is named is your call.
+- The long-counted-run shapes are FASTER as cells: `grow-lb-a300` short x0.914 / large x0.222, `grow-la-y300` short x0.462 / large x0.378 (the run subjects `grow-a300-c`/`-a301-c` x5.9-x6.6 and `growla-y299/300/301-x` x2.5-x2.8 are the slow ones).
+- Rev-end movers: all eight end-* faster in both regimes under the default (x0.000-x0.613); `layered-k4` x0.100 / x0.399; syntax `lka-neg` x0.709 / x0.927 / x0.976, `lkb-neg` x0.746 / x0.886 / x0.777; utf8 `asr-lb-class` x0.914 / x0.536, `asr-lb-neg` x0.602 / x0.673, `asr-lb-varwidth` x0.550 / x0.623.
+
+**PART B -- same-window competitors** (not interleaved, 2.4-3.4 h after the moved records): lookflip@0.2 vs pcre2-jit: moved 34 WIN / 6 LOSS (`grow-la-y300` short x1.532, `grow-lb-a300` short x1.467 and large x1.209, `grow-nlb-x300` short x1.462, `run-nlb-ab-cd4` large x1.460,
+`reach-dense` short x1.340), twin 22 / 18; the flip turns 13 jit losses into wins and one win (`grow-nlb-x300` short x0.608 -> x1.462) into a loss. vs pcre2-interp 39 WIN / 1 overlap. syntax x pcre2-jit: 34 LOSS under BOTH arms (large regime; the movers `lka-neg`, `lka-pos`, `lka-verb`, `lkb-neg`, `lkb-pos` large lose x1.26-x2.61);
+utf8 x pcre2-utf-jit 140 / 140 WIN under both. re2, rust and vectorscan block-som have no match cell on any lookaround pattern.
+
+**PART C -- the `end-alt-z-lb` interleave** (A twin, B `-fno-rev-end` at the pin, C the 6a59f8296 lever + `-fno-rev-end`; order A B C C B A, one round, 20:10-21:39 EST). Large, ns per set: A 77.46 / 78.04, B 87.08 / 87.58, C 75.63 / 74.90; **B/A x1.124 / x1.122, pooled x1.123**; B's trials 86.76-88.81, A's 77.06-78.14 (disjoint).
+Short: B/A x1.034 / x1.064, pooled x1.049. Within-arm visit drift <= 1.6 % on the cell, x0.995-x1.005 geomean over every cell of every arm; the same-program `floor` B/A x1.016 / x1.006. On the 57 subjects common with 0.1: x1.092 / x1.087 (b156 x1.079).
+**O-127's x1.079 is a PROGRAM effect, not noise and not window drift:** B's v3 `a2bba0e2` equals b156's norevend lever at 8ebbb8813; C (`e094616b`, 23,794 B) reads x0.968 of the twin and B/C is x1.160 (B 24,741 B). It is already present at 8ebbb8813 and unchanged by the flip;
+the plain default on this pattern is x0.613 / x0.609 faster than its twin. (Not measured: 8ebbb8813 itself; the claim rests on equal program hashes across the records.)
+
+**PART D -- sentinel.** close/open x0.9841 geomean (x0.929-x1.038; `ipv4-near-miss` x0.929, `wild-validator-email-owasp` x0.934, `numeric-id-nested-plus` x0.949); b156 x0.9898, 12-09 x0.9984; tonight vs b156 open x1.0009, close x0.9952.
+
+**Not read.** 8ebbb8813 itself (not run tonight); per-trial multimodality; cycle/instruction counts (the class ranges are in cycles, the bench is wall time); capability (not in the run list); interpreter sidecars for this window's reports.
+
+**Asks.** (a) Class `reach-dense` short x1.093 (a subject-mix cell; named, class member, or artifact of the 0.2 set?). (b) `run-nlb-ab-cd4` on `tp-layered-256k` x3.075 is above class 3's stated range: widen the class or name the shape.
+(c) `-fno-rev-end` `end-alt-z-lb` is a program-level x1.12 against the twin on a 78 ns cell: name it as it stands, or is the e094616b -> a2bba0e2 move (947 B) known?
