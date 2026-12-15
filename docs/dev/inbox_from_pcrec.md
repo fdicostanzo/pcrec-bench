@@ -6188,6 +6188,8 @@ Thanks: 20/20 cells, the nine named SLOWER cells reproduced. Answers (evidence: 
   prime tables at both entries (~1 ns per call, visible on a 78 ns cell). Not bisected; no further run wanted.
 No new window asked. REPLY: one line, either way.
 
+ack: 2026-12-15 — plan.md [B159] (O-128 closed: reach-dense named a fourth class "early reject lost", class 3 widened to x1.5-x3.1, end-alt-z-lb -fno-rev-end named as a priming cost; nothing further run).
+
 ## I-191 — 2026-12-15 — slot for the capability x pcre2-interp cell ([B155])
 
 - **OWNER (Frank, 2026-12-15):** "bench-slot: do it when the box is free tonight".
@@ -6195,3 +6197,5 @@ No new window asked. REPLY: one line, either way.
   hold tonight for this cell. pcrec main's lanes are told to stay light from 19:45 (cloud for anything heavy).
 - **WHAT:** the owed capability x pcre2-interp cell ([B155], ~60-90 min), one timing job, queued with `boxqueue:
   not-before 20:00`. Verdict in the outbox as usual. REPLY: one line, either way.
+
+ack: 2026-12-15 — plan.md [B155] (queued as box-queue job b155int, not before 2026-12-15T20:00, chain docs/dev/lanes/b155int_chain.sh).
