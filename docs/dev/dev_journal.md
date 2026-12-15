@@ -6883,3 +6883,9 @@ any investigation (plan [B152] note). Pruned b152read/b152fix. No lanes, no cron
   Same-window capability competitors: pcrec-auto loses 24/7/15/16 cells to jit/re2/rust/vectorscan-som (mostly large).
 - OWED: full-roster census at 8ebbb8813, full make check, trend report + viewer data, capability x pcre2-interp, I-187 answers
   ([B158]), whether the census-side "t115" twin fold becomes program identity v4.
+
+## 2026-12-14/15 -- 65th session: the post-flip re-bench at 9d90cb691 ([B159], I-188/I-189, O-128)
+- Frank: "prepare for a bench run but nice your processes until the box is free". No inbox item; pcrec-main named the window live (the post-flip re-bench), then I-189 (pin 9d90cb691, abi 116; arms default vs `-fno-long-lookaround-dfa`; `--harness=product` retired; r232's shapes; tonight 20:00-07:00).
+- Lanes, all nice'd until the window, all merged: b159prep (both-arms census at 8ebbb8813 = pcrec's 24 exactly; interleave design; draft chain -- first launched with Agent isolation=worktree, which lands in .claude/worktrees where the lane hook blocks writes; re-done by b159doc in worktrees/), b159set (bench/lookflip@0.2, five r232 shapes, 0.1 byte-identical, 1,380 expectations), b159repin (9d90cb691; nolookdfa testees; lookprod testees refused off `lever_pins`; MODE=flag census 29 patterns; deny == 8ebbb8813's default on 846/846; catalogue 3.26), b159read (ledger 2026-12-15-b159-9d90cb691).
+- Window b159win 20:00-02:55 rc=0, 20/20 measured, ROUNDS=1 (lookflip@0.2 cells 16-21 min). Records a3bc1251. O-128 684c3920.
+- Lessons: never use Agent `isolation: "worktree"` for a lane here -- create the lane worktree under worktrees/ per BOILERPLATE. A background watcher must sleep, never `read -t` from /dev/zero (spins a core).
