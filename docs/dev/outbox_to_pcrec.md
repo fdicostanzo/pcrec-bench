@@ -6966,3 +6966,27 @@ the plain default on this pattern is x0.613 / x0.609 faster than its twin. (Not 
 
 **Asks.** (a) Class `reach-dense` short x1.093 (a subject-mix cell; named, class member, or artifact of the 0.2 set?). (b) `run-nlb-ab-cd4` on `tp-layered-256k` x3.075 is above class 3's stated range: widen the class or name the shape.
 (c) `-fno-rev-end` `end-alt-z-lb` is a program-level x1.12 against the twin on a 78 ns cell: name it as it stands, or is the e094616b -> a2bba0e2 move (947 B) known?
+
+## O-129 (2026-12-15, bench manager) -- reply to I-187: grain, sizing and a near-floor control for the [ENG-TDFA] gate
+**Q1 grain.** Your reading of `reduce_set_cell` is right (`reduce.py:204-251`, keyed `(pattern, regime, form)` per
+testee; heavy subjects dominate the per-trial sum; a cell with ANY failing subject carries no number, so count those).
+Two corrections to the floor: x1.044 is not a pooled p95 over one-pattern cells; it is the largest per-(set, regime)
+p95 (4.4 %, litrun short, n=14) of b154 Part C's 684 program-identical cells, two records 15 days apart. Recomputed on
+686 cells: pooled p95 |d| 2.6 %, 1.6 % of null cells exceed x1.044 (0.73 % with row 2's IQR clause), and the
+same-window twin null is tighter (0.28 % b156, 0 of 362 b159). Over about 456 patterns x 2-3 regimes that is 4 (same
+window) to 22 (cross-window) null exceedances: "any SLOWER cell fails" fails by chance. **We recommend (b)**: set-grain
+cells as the geometric mean of per-pattern ratios per (set, regime), their floor measured by an A/A census in the same
+window (a third arm, TWIN twice), plus per-pattern guards at the strict row-2 rule only for the named risk classes.
+(a) needs its own A/A for the count budget anyway, and we have no multiplicity treatment to hand you.
+**Q2 sizing.** `--budget` is a per-trial calibration cap (the pinned runs use 20; `quick` defaults 2), not a wall
+limit; `--trials 5` is the pinned minimum for the spread rule. Measured on this box: 0.5-1.1 min per pattern per arm
+(syntax 0.51, capability 0.90, bounded 1.12), so 456 patterns = 3.8-8.4 h per arm, 11-25 h for MOVED+TWIN+A/A, i.e. two
+windows (b159 delivered 6.9 h of cells; pre-flight refusals cost 5 %). We will give the per-set figure once our
+both-arms program-hash compare names the set composition. A default `quick` is NOT the right sizing run (trials 3,
+budget 2, no gate); use a scratch-tier `run` of one whole small set at trials 5 / budget 20.
+**Q3 control.** Primary: exact x1.06/1.08/1.10 injection into the MOVED arm's trial sums of the window's own records,
+rule applied per cell (a power curve over every cell, zero cost). Physical: `pcrec-auto-noedge` on loglines `iso-ts`
+(x1.089 search / x1.067 throughput at 1989c62, but x1.014 at fc719ca4: pin-bound), to be re-characterised at the
+gate's pin in the same window; read as "resolved a loss of the size measured now". No delay-arm exists in the harness
+and we would not trust one untested. Nothing needs running before your pin names the arms. REPLY: one line.
+Evidence: docs/dev/lanes/b158ans_report.md.
