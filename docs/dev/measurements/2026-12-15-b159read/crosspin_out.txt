@@ -1,0 +1,123 @@
+0.1 subjects 57 0.2 subjects 69 common by id+sha 57
+pattern	reg	r_0.2_full(vs T2)	r_0.2_on_0.1_subjects	r_b156_8ebbb	prog: moved9==lever8?	twin9==twin8?
+end-ab-lb-dollar	large	0.000	0.000	0.000	True	True
+end-ab-lb-dollar	short	0.000	0.000	0.000	True	True
+end-ab-nlb-dollar	large	0.000	0.000	0.000	True	True
+end-ab-nlb-dollar	short	0.002	0.002	0.002	True	True
+end-alt-z-lb	large	0.613	0.611	0.612	True	True
+end-alt-z-lb	short	0.609	0.612	0.616	True	True
+end-empty-alt-dash	large	0.265	0.273	0.263	True	True
+end-empty-alt-dash	short	0.249	0.251	0.248	True	True
+end-empty-alt-w	large	0.508	0.494	0.497	True	True
+end-empty-alt-w	short	0.475	0.476	0.469	True	True
+end-lb-c-z	large	0.000	0.000	0.000	True	True
+end-lb-c-z	short	0.031	0.028	0.029	True	True
+end-nlb-c-z	large	0.000	0.000	0.000	True	True
+end-nlb-c-z	short	0.005	0.005	0.005	True	True
+end-nlb-nl-c-dollar	large	0.000	0.000	0.000	True	True
+end-nlb-nl-c-dollar	short	0.006	0.005	0.005	True	True
+floor	large	1.005	1.000	1.008	True	True
+floor	short	1.009	1.009	0.999	True	True
+grow-lb-a300	large	0.222	0.543	0.550	True	True
+grow-lb-a300	short	0.914	0.963	0.966	True	True
+grow-lb-ab64	large	0.974	0.973	0.964	True	True
+grow-lb-ab64	short	0.766	0.765	0.760	True	True
+grow-lb-alnum36	large	0.819	1.044	1.034	True	True
+grow-lb-alnum36	short	1.095	1.147	1.130	True	True
+grow-nlb-x300	large	0.771	0.848	0.847	True	True
+grow-nlb-x300	short	2.404	2.572	2.528	True	True
+layered-k4	large	0.399	0.647	0.648	True	True
+layered-k4	short	0.100	0.097	0.096	True	True
+reach-dense	large	0.256	0.243	0.295	True	True
+reach-dense	short	1.093	0.929	0.907	True	True
+
+== row-2 verdict on the 0.1 subject subset (moved vs twin visit 2 / visit 1), moved cells with a verdict != faster on either basis
+grow-lb-a300	large	full: x0.222 faster	0.1-subjects: x0.543 faster (disjoint=False)	vs visit1: x0.535 faster
+grow-lb-a300	short	full: x0.914 faster	0.1-subjects: x0.963 faster (disjoint=False)	vs visit1: x0.968 faster
+grow-lb-ab64	large	full: x0.974 null	0.1-subjects: x0.973 faster (disjoint=False)	vs visit1: x0.976 faster
+grow-lb-ab64	short	full: x0.766 faster	0.1-subjects: x0.765 faster (disjoint=False)	vs visit1: x0.761 faster
+grow-lb-alnum36	large	full: x0.819 faster	0.1-subjects: x1.044 SLOWER (disjoint=True)	vs visit1: x1.056 SLOWER
+grow-lb-alnum36	short	full: x1.095 SLOWER	0.1-subjects: x1.147 SLOWER (disjoint=True)	vs visit1: x1.164 SLOWER
+grow-nlb-x300	large	full: x0.771 faster	0.1-subjects: x0.848 faster (disjoint=False)	vs visit1: x0.849 faster
+grow-nlb-x300	short	full: x2.404 SLOWER	0.1-subjects: x2.572 SLOWER (disjoint=True)	vs visit1: x2.529 SLOWER
+layered-k4	large	full: x0.399 faster	0.1-subjects: x0.647 faster (disjoint=False)	vs visit1: x0.646 faster
+layered-k4	short	full: x0.100 faster	0.1-subjects: x0.097 faster (disjoint=False)	vs visit1: x0.097 faster
+reach-dense	large	full: x0.256 faster	0.1-subjects: x0.243 faster (disjoint=False)	vs visit1: x0.272 faster
+reach-dense	short	full: x1.093 SLOWER	0.1-subjects: x0.929 faster (disjoint=False)	vs visit1: x0.922 faster
+
+per-subject (moved-twin ns; moved, twin; in0.1?) reach-dense short
+  growla-y299-x	+73.7	105.8	32.1	NEW
+  grow-a299-c	+64.5	88.0	23.6	0.1
+  grow-a301-c	+62.2	85.6	23.3	0.1
+  end-ccc	+56.0	102.8	46.7	0.1
+  growla-y300-x	+50.5	73.8	23.3	NEW
+  runc-digit-mix	+50.5	71.5	21.0	NEW
+  (most-faster) grow-x301-c	-36.8	24.1	60.9	0.1
+  (most-faster) grow-x299-c	-37.9	11.8	49.7	0.1
+  (most-faster) reach-early-x-512	-46.8	172.9	219.7	0.1
+
+per-subject (moved-twin ns; moved, twin; in0.1?) grow-lb-a300 large
+  tp-abrun-ab-1536	-3.1	11.1	14.2	0.1
+  tp-abrun-ba-1536	-4.1	9.4	13.4	0.1
+  tp-dense-foo-256k	-1513.2	3964.7	5478.0	NEW
+  tp-dense-foo-1m	-6385.9	17633.9	24019.8	NEW
+  tp-prose-end-bnl-256k	-15126.8	20206.7	35333.6	0.1
+  tp-prose-end-dash-256k	-15212.0	20458.6	35670.5	0.1
+  (most-faster) tp-reach-dense-1m	-172991.2	260200.4	433191.6	0.1
+  (most-faster) tp-dense-abc-256k	-1020823.3	180855.9	1201679.3	NEW
+  (most-faster) tp-dense-abc-1m	-4071649.8	726033.1	4797683.0	NEW
+
+per-subject (moved-twin ns; moved, twin; in0.1?) grow-lb-alnum36 large
+  tp-grow-256k	+886.4	3195.2	2308.8	0.1
+  tp-prose-digit-1m	+70.3	7723.4	7653.1	NEW
+  tp-reach-sparse-256k	-0.2	1582.0	1582.2	0.1
+  tp-prose-end-ab-256k	-0.4	1589.3	1589.7	0.1
+  tp-prose-end-dash-256k	-1.6	1580.6	1582.2	0.1
+  tp-prose-end-bnl-256k	-1.6	1579.5	1581.1	0.1
+  (most-faster) tp-dense-abc-256k	-1900.2	4331.5	6231.7	NEW
+  (most-faster) tp-dense-foo-1m	-6209.1	19824.2	26033.3	NEW
+  (most-faster) tp-dense-abc-1m	-7288.2	18364.3	25652.5	NEW
+
+per-subject (moved-twin ns; moved, twin; in0.1?) layered-k4 large
+  tp-reach-dense-1m	+1816164.6	7355935.7	5539771.1	0.1
+  tp-reach-sparse-256k	+482326.0	1840360.2	1358034.1	0.1
+  tp-abrun-ab-1536	+1995.1	11074.5	9079.4	0.1
+  tp-abrun-ba-1536	+1785.8	11195.8	9410.0	0.1
+  tp-dense-foo-256k	-1413618.4	276494.4	1690112.9	NEW
+  tp-dense-abc-256k	-1415447.6	275168.4	1690616.0	NEW
+  (most-faster) tp-dense-foo-1m	-5629522.2	1122369.8	6751892.0	NEW
+  (most-faster) tp-dense-abc-1m	-5637893.5	1120940.2	6758833.7	NEW
+  (most-faster) tp-prose-digit-1m	-6826913.6	3235156.1	10062069.7	NEW
+
+per-subject (moved-twin ns; moved, twin; in0.1?) grow-lb-a300 short
+  grow-a301-c	+756.9	891.9	135.0	0.1
+  grow-a300-c	+754.1	909.1	154.9	0.1
+  abrun-ba-256	-2.4	5.2	7.6	0.1
+  abrun-ba-900	-2.4	7.1	9.5	0.1
+  abrun-alt-512	-2.5	5.9	8.4	0.1
+  abrun-ab-256	-2.5	5.1	7.6	0.1
+  (most-faster) runc-ab-mix	-76.9	74.3	151.2	NEW
+  (most-faster) layered-ident-600	-79.2	91.8	171.0	0.1
+  (most-faster) grow-a299-c	-556.9	465.9	1022.8	0.1
+
+per-subject (moved-twin ns; moved, twin; in0.1?) grow-lb-alnum36 short
+  grow-alnum36-hit	+47.9	56.7	8.7	0.1
+  grow-alnum36-swap	+42.2	49.9	7.8	0.1
+  grow-alnum36-miss	+38.7	51.1	12.4	0.1
+  reach-nl-filler	-1.0	4.6	5.6	0.1
+  reach-x-at-64	-1.0	4.6	5.7	0.1
+  layered-ident-600	-1.3	6.5	7.8	0.1
+  (most-faster) grow-x301-c	-2.0	5.4	7.4	0.1
+  (most-faster) grow-x299-c	-2.1	5.3	7.4	0.1
+  (most-faster) growla-y299-x	-2.4	5.2	7.6	NEW
+
+per-subject (moved-twin ns; moved, twin; in0.1?) grow-nlb-x300 short
+  grow-x299-c	+876.6	894.0	17.4	0.1
+  grow-x300-c	+633.0	890.5	257.5	0.1
+  reach-early-x-512	+1.1	15.0	13.9	0.1
+  end-b-nl	-1.4	13.0	14.4	0.1
+  runc-digit-mix	-1.7	12.1	13.8	NEW
+  grow-a301-c	-1.9	15.2	17.1	0.1
+  (most-faster) zw-edges	-3.4	10.7	14.1	NEW
+  (most-faster) grow-alnum36-miss	-3.4	10.6	14.1	0.1
+  (most-faster) end-abccx	-4.8	9.1	13.9	0.1

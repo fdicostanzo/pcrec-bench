@@ -1,0 +1,427 @@
+set	pattern	regime	form	program_moved	moved_med	moved_iqr	moved_min	moved_max	twin_med	twin_iqr	twin_min	twin_max	ratio	row2_verdict	disjoint_slower	faster	ratio_vs_twin_visit1	verdict_vs_visit1	spec_named	O127_ratio	twin_stamps(engine/scan/start/prefilter)	moved_stamps	emit_twin	emit_moved
+lookflip	end-ab-lb-dollar	large	plain	1	365.1	4.35	351.0	369.8	4483659.7	82759.87	4436906.6	4570787.0	0.000	faster	0	1	0.000	faster	0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	28369	23360
+lookflip	end-ab-lb-dollar	short	plain	1	305.6	0.20	303.3	307.8	2183047.4	31483.18	2149256.1	2231813.4	0.000	faster	0	1	0.000	faster	0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	28369	23360
+lookflip	end-ab-nlb-dollar	large	plain	1	370.3	8.77	364.8	389.8	5962966.7	26283.71	5923675.4	6165403.7	0.000	faster	0	1	0.000	faster	0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	28403	23886
+lookflip	end-ab-nlb-dollar	short	plain	1	552.8	1.36	550.5	558.0	336057.6	2803.83	332559.0	345749.9	0.002	faster	0	1	0.002	faster	0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	28403	23886
+lookflip	end-alt-z-lb	large	plain	1	47.8	0.91	47.4	48.8	78.0	0.56	77.1	78.1	0.613	faster	0	1	0.617	faster	0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	27915	22820
+lookflip	end-alt-z-lb	short	plain	1	203.2	0.26	202.8	204.0	333.7	9.97	331.2	341.9	0.609	faster	0	1	0.601	faster	0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	27915	22820
+lookflip	end-empty-alt-dash	large	plain	1	93.0	0.13	92.6	93.6	350.4	6.19	348.3	363.9	0.265	faster	0	1	0.255	faster	0		vm/None/None/None	dfa/rev-end/reverse-pass/none	22575	22852
+lookflip	end-empty-alt-dash	short	plain	1	316.7	0.12	316.6	317.0	1270.1	13.84	1255.1	1335.5	0.249	faster	0	1	0.238	faster	0		vm/None/None/None	dfa/rev-end/reverse-pass/none	22575	22852
+lookflip	end-empty-alt-w	large	plain	1	93.6	1.68	93.5	97.1	184.2	0.03	183.9	218.9	0.508	faster	0	1	0.506	faster	0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	27339	18939
+lookflip	end-empty-alt-w	short	plain	1	312.7	0.26	310.8	312.9	658.4	3.21	656.6	704.4	0.475	faster	0	1	0.466	faster	0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	27339	18939
+lookflip	end-lb-c-z	large	plain	1	55.7	0.06	55.7	56.0	1656246.2	11735.88	1649805.2	1678844.6	0.000	faster	0	1	0.000	faster	0		vm/None/None/None	dfa/rev-end/reverse-pass/none	24099	28537
+lookflip	end-lb-c-z	short	plain	1	213.2	1.51	212.7	221.1	6837.5	15.53	6795.2	6871.7	0.031	faster	0	1	0.031	faster	0		vm/None/None/None	dfa/rev-end/reverse-pass/none	24099	28537
+lookflip	end-nlb-c-z	large	plain	1	85.9	0.13	85.8	86.2	28562213.1	524991.73	28256067.0	29213762.2	0.000	faster	0	1	0.000	faster	0		vm/None/None/None	dfa/rev-end/reverse-pass/none	22783	28539
+lookflip	end-nlb-c-z	short	plain	1	338.1	0.60	337.6	339.5	71006.6	229.23	70781.2	72513.4	0.005	faster	0	1	0.005	faster	0		vm/None/None/None	dfa/rev-end/reverse-pass/none	22783	28539
+lookflip	end-nlb-nl-c-dollar	large	plain	1	117.9	0.82	117.6	118.7	28960086.4	355515.73	28906404.4	29910829.6	0.000	faster	0	1	0.000	faster	0		vm/None/None/None	dfa/rev-end/reverse-pass/none	22858	28927
+lookflip	end-nlb-nl-c-dollar	short	plain	1	422.4	1.55	419.0	424.0	74918.3	268.31	74494.6	77609.8	0.006	faster	0	1	0.006	faster	0		vm/None/None/None	dfa/rev-end/reverse-pass/none	22858	28927
+lookflip	floor	large	plain	0	64390.9	91.15	64273.3	64884.5	64092.2	439.73	64037.4	64570.2	1.005	null	0	0	0.999	null	0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15646	15646
+lookflip	floor	short	plain	0	275.2	2.02	272.3	277.0	272.6	1.66	272.0	274.8	1.009	slower<floor	0	0	1.009	slower<floor	0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15646	15646
+lookflip	grow-la-y300	large	plain	1	1733533.3	3597.00	1731279.0	1762232.8	4584106.8	172278.32	4548731.1	4755096.1	0.378	faster	0	1	0.377	faster	0		vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/memchr-bounded	26764	28863
+lookflip	grow-la-y300	short	plain	1	3646.3	20.07	3620.5	3657.8	7894.6	45.38	7811.7	7936.1	0.462	faster	0	1	0.459	faster	0		vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/memchr-bounded	26764	28863
+lookflip	grow-lb-a300	large	plain	1	1593866.8	10861.51	1583317.7	1595570.4	7188370.5	184257.71	6999883.4	7228623.4	0.222	faster	0	1	0.220	faster	0		vm/unanchored/landing/memchr	dfa/unanchored/reverse-pass/handoff	28382	76014
+lookflip	grow-lb-a300	short	plain	1	3538.8	42.03	3487.5	3556.9	3872.7	32.90	3816.1	3911.6	0.914	faster	0	1	0.918	faster	0		vm/unanchored/landing/memchr	dfa/unanchored/reverse-pass/handoff	28382	76014
+lookflip	grow-lb-ab64	large	plain	1	1264935.5	1445.27	1263160.7	1266437.2	1298796.4	47375.24	1256608.1	1320542.4	0.974	null	0	0	0.969	null	0		vm/None/None/None	dfa/unanchored/reverse-pass/handoff	24931	145697
+lookflip	grow-lb-ab64	short	plain	1	4296.0	29.97	4273.7	4329.7	5607.4	59.74	5571.3	5657.5	0.766	faster	0	1	0.762	faster	0		vm/None/None/None	dfa/unanchored/reverse-pass/handoff	24931	145697
+lookflip	grow-lb-alnum36	large	plain	1	73459.0	129.34	73295.5	74305.6	89682.2	314.80	89402.9	89963.9	0.819	faster	0	1	0.828	faster	0	1.034	vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/handoff	26454	51289
+lookflip	grow-lb-alnum36	short	plain	1	430.7	3.50	428.1	436.4	393.4	1.40	391.6	393.6	1.095	SLOWER	1	0	1.114	SLOWER	1	1.13	vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/handoff	26454	51289
+lookflip	grow-nlb-x300	large	plain	1	3572484.0	4640.74	3570018.8	3577774.7	4634809.9	25985.12	4571104.7	4711036.8	0.771	faster	0	1	0.779	faster	0		vm/unanchored/landing/memchr	dfa/unanchored/reverse-pass/handoff	28418	129931
+lookflip	grow-nlb-x300	short	plain	1	2330.3	6.13	2309.5	2337.1	969.5	5.85	969.1	1006.2	2.404	SLOWER	1	0	2.363	SLOWER	1	2.528	vm/unanchored/landing/memchr	dfa/unanchored/reverse-pass/handoff	28418	129931
+lookflip	layered-k4	large	plain	1	18319455.7	11940.28	18285204.5	18370864.9	45938997.1	181168.82	45874472.4	46165549.2	0.399	faster	0	1	0.398	faster	0		vm/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class-bounded	45713	76029
+lookflip	layered-k4	short	plain	1	12350.3	102.15	12207.2	12392.1	123417.0	988.08	122310.8	125731.8	0.100	faster	0	1	0.099	faster	0		vm/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class-bounded	45713	76029
+lookflip	reach-dense	large	plain	1	2510880.8	6376.28	2506471.9	2522634.1	9823665.1	924672.90	8331317.0	11808890.1	0.256	faster	0	1	0.283	faster	0		vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/handoff	27352	24203
+lookflip	reach-dense	short	plain	1	1912.2	23.51	1878.9	1949.1	1749.0	20.49	1741.4	1774.9	1.093	SLOWER	1	0	1.086	SLOWER	0		vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/handoff	27352	24203
+lookflip	run-lb-ab-c	large	plain	1	3448197.8	1683.64	3447300.2	3449994.2	2921692.4	16517.53	2894090.5	2935243.2	1.180	SLOWER	1	0	1.186	SLOWER	0		vm/unanchored/landing/memchr	dfa/unanchored/reverse-pass/handoff	27706	27369
+lookflip	run-lb-ab-c	short	plain	1	1174.1	11.26	1168.4	1184.9	2977.5	17.32	2962.7	2989.0	0.394	faster	0	1	0.400	faster	0		vm/unanchored/landing/memchr	dfa/unanchored/reverse-pass/handoff	27706	27369
+lookflip	run-nlb-ab-cd4	large	plain	1	2135204.6	7702.98	2131911.9	2143180.3	1718071.3	7128.91	1710841.5	1724835.8	1.243	SLOWER	1	0	1.252	SLOWER	0		vm/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/byte-class	33364	30757
+lookflip	run-nlb-ab-cd4	short	plain	1	930.1	6.48	924.1	940.3	1024.9	3.61	1017.8	1043.7	0.907	faster	0	1	0.904	faster	0		vm/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/byte-class	33364	30757
+lookflip	zw-la-abc	large	plain	1	3325993.2	5010.65	3289068.7	3327695.7	1953841.0	2555.80	1948618.7	1956639.4	1.702	SLOWER	1	0	1.700	SLOWER	0		vm/None/None/None	dfa/unanchored/end-minus-width/handoff	22354	24224
+lookflip	zw-la-abc	short	plain	1	5421.3	30.97	5396.6	5445.6	5333.8	44.34	5317.5	5374.2	1.016	slower<floor	1	0	1.011	slower<floor	0		vm/None/None/None	dfa/unanchored/end-minus-width/handoff	22354	24224
+lookflip	zw-lb-foo	large	plain	1	3708478.3	4058.22	3696412.9	3710009.1	2111620.4	34555.17	2085135.6	2149275.9	1.756	SLOWER	1	0	1.781	SLOWER	0		vm/None/None/None	dfa/unanchored/end-minus-width/handoff	23395	25556
+lookflip	zw-lb-foo	short	plain	1	837.6	3.08	828.5	842.9	842.3	1.69	837.0	847.9	0.994	null	0	0	0.998	null	0		vm/None/None/None	dfa/unanchored/end-minus-width/handoff	23395	25556
+syntax	alt-nested	large	plain	0	1592151.1	3150.30	1588968.7	1599177.9	1587417.4	3978.29	1583279.0	1591059.6	1.003	slower<floor	0	0			0		dfa/unanchored/end-minus-width/byte-class	dfa/unanchored/end-minus-width/byte-class	20059	20059
+syntax	alt-nested	match	whole-subject	0	211.3	0.40	211.2	211.8	213.4	1.19	212.0	216.5	0.990	faster	0	1			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20358	20358
+syntax	alt-nested	short	plain	0	312.1	6.37	305.7	313.6	308.0	2.46	307.1	309.7	1.013	slower<floor	0	0			0		dfa/unanchored/end-minus-width/byte-class	dfa/unanchored/end-minus-width/byte-class	20059	20059
+syntax	alt-two	large	plain	0	1505053.7	7669.50	1478433.9	1510326.7	1497657.0	5514.84	1495274.6	1510975.8	1.005	slower<floor	0	0			0		dfa/unanchored/end-minus-width/byte-class	dfa/unanchored/end-minus-width/byte-class	20277	20277
+syntax	alt-two	match	whole-subject	0	206.4	0.36	206.2	207.2	206.0	0.51	204.4	206.4	1.002	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20647	20647
+syntax	alt-two	short	plain	0	309.5	6.90	304.0	319.4	310.5	2.97	309.3	313.0	0.997	null	0	0			0		dfa/unanchored/end-minus-width/byte-class	dfa/unanchored/end-minus-width/byte-class	20277	20277
+syntax	anc-a-uc	large	plain	0	21.5	0.13	21.4	21.8	21.6	0.02	21.6	21.9	0.994	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	15725	15725
+syntax	anc-a-uc	match	whole-subject	0	199.2	0.63	196.6	200.2	197.3	1.61	195.9	198.6	1.010	slower<floor	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	16186	16186
+syntax	anc-a-uc	short	plain	0	154.4	1.16	149.7	155.4	155.4	0.60	154.2	159.0	0.994	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	15725	15725
+syntax	anc-caret	large	plain	0	21.4	0.06	21.4	21.5	21.6	0.05	21.6	21.7	0.989	faster	0	1			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	15723	15723
+syntax	anc-caret	match	whole-subject	0	200.5	0.53	197.6	201.1	197.5	2.78	196.9	200.2	1.015	slower<floor	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	16184	16184
+syntax	anc-caret	short	plain	0	154.5	1.43	154.0	156.1	155.0	0.28	154.2	157.8	0.997	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	15723	15723
+syntax	anc-dollar	large	plain	0	16.7	0.01	16.7	16.8	16.7	0.04	16.7	16.9	0.998	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19392	19392
+syntax	anc-dollar	match	whole-subject	0	209.3	0.09	206.9	209.3	209.4	0.07	209.3	209.4	1.000	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20188	20188
+syntax	anc-dollar	short	plain	0	157.9	0.14	157.9	158.7	158.2	0.22	158.0	158.8	0.998	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19392	19392
+syntax	anc-g-uc	large	plain	0	23.5	0.23	23.4	23.8	23.5	0.23	23.3	23.7	0.999	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	15801	15801
+syntax	anc-g-uc	match	whole-subject	0	238.1	2.19	235.8	238.2	236.9	1.39	236.7	238.6	1.005	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	16150	16150
+syntax	anc-g-uc	short	plain	0	158.7	3.75	157.7	163.1	159.5	1.16	158.3	173.0	0.995	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	15801	15801
+syntax	anc-m-caret	large	plain	0	191931.9	699.46	191632.1	193648.7	192149.7	860.00	191697.3	194892.2	0.999	null	0	0			0		dfa/attempt/attempt-start/memchr	dfa/attempt/attempt-start/memchr	17487	17487
+syntax	anc-m-caret	match	whole-subject	0	227.2	1.99	225.9	228.8	226.1	2.62	225.0	228.7	1.005	null	0	0			0		dfa/attempt/attempt-start/memchr	dfa/attempt/attempt-start/memchr	17959	17959
+syntax	anc-m-caret	short	plain	0	194.6	2.14	194.4	196.9	197.5	4.09	195.3	202.7	0.986	null	0	0			0		dfa/attempt/attempt-start/memchr	dfa/attempt/attempt-start/memchr	17487	17487
+syntax	anc-m-dollar	large	plain	0	357457.5	1235.98	356886.3	359820.9	356968.7	612.66	354097.3	364055.2	1.001	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17526	17526
+syntax	anc-m-dollar	match	whole-subject	0	211.2	2.30	209.2	211.9	209.7	1.77	209.2	212.0	1.007	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20345	20345
+syntax	anc-m-dollar	short	plain	0	202.0	0.77	200.6	207.0	200.5	0.78	198.4	201.1	1.007	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17526	17526
+syntax	anc-z-lc	large	plain	0	16.1	0.09	16.0	16.2	16.1	0.07	16.0	16.3	0.997	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20181	20181
+syntax	anc-z-lc	match	whole-subject	0	209.2	1.38	207.3	209.7	208.0	0.56	206.9	209.4	1.005	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20190	20190
+syntax	anc-z-lc	short	plain	0	145.2	0.08	145.1	145.5	145.3	0.58	145.1	147.1	1.000	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20181	20181
+syntax	anc-z-uc	large	plain	0	16.7	0.05	16.7	16.8	16.8	0.07	16.7	17.1	0.994	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19394	19394
+syntax	anc-z-uc	match	whole-subject	0	209.4	0.43	209.4	214.2	210.0	0.58	209.3	211.0	0.997	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20190	20190
+syntax	anc-z-uc	short	plain	0	158.0	0.13	158.0	158.2	158.8	0.73	158.0	162.9	0.995	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19394	19394
+syntax	asr-k-uc	large	plain	0	38064.9	160.87	37888.7	38315.3	37865.1	247.23	37718.8	38111.6	1.005	null	0	0			0		vm/unanchored/reverse-pass/run-pinned	vm/unanchored/reverse-pass/run-pinned	32756	32756
+syntax	asr-k-uc	short	plain	0	212.5	3.51	210.5	215.3	212.8	3.56	208.4	214.7	0.998	null	0	0			0		vm/unanchored/reverse-pass/run-pinned	vm/unanchored/reverse-pass/run-pinned	32756	32756
+syntax	asr-nwb	large	plain	0	365877.0	1871.76	363382.7	367384.6	365505.7	1947.36	359005.0	369445.3	1.001	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17112	17112
+syntax	asr-nwb	match	whole-subject	0	121.7	6.07	121.3	127.7	121.5	0.16	121.4	125.3	1.002	slower<floor	0	0			0		dfa/empty/attempt-start/none	dfa/empty/attempt-start/none	12234	12234
+syntax	asr-nwb	short	plain	0	187.4	0.75	186.8	189.7	187.7	0.88	186.6	188.2	0.998	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17112	17112
+syntax	asr-wb	large	plain	0	420202.3	133.80	419527.8	420577.7	420080.5	1313.41	419737.8	421934.7	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17346	17346
+syntax	asr-wb	match	whole-subject	0	196.4	0.35	195.3	196.6	195.2	0.19	195.1	197.6	1.006	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	22048	22048
+syntax	asr-wb	short	plain	0	195.9	0.79	195.4	197.8	196.0	0.53	194.0	197.9	0.999	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17346	17346
+syntax	bak-1	large	plain	0	7909387.5	38401.50	7906832.0	7966510.6	7994666.7	3264.80	7958903.2	8005482.1	0.989	null	0	0			0		vm/None/None/None	vm/None/None/None	25493	25493
+syntax	bak-1	match	whole-subject	0	227.4	1.03	226.5	227.8	226.9	0.21	226.8	227.6	1.002	slower<floor	0	0			0		vm/None/None/None	vm/None/None/None	25605	25605
+syntax	bak-1	short	plain	0	2142.4	18.04	2125.0	2163.8	2140.0	4.90	2118.6	2142.2	1.001	null	0	0			0		vm/None/None/None	vm/None/None/None	25493	25493
+syntax	bak-2	large	plain	0	7847136.7	29709.31	7832453.9	7903366.4	7955032.5	5406.04	7950013.7	8021999.4	0.986	faster	0	1			0		vm/None/None/None	vm/None/None/None	25579	25579
+syntax	bak-2	match	whole-subject	0	161.1	0.49	160.9	163.0	161.1	0.21	159.4	162.1	1.000	null	0	0			0		vm/None/None/None	vm/None/None/None	25690	25690
+syntax	bak-2	short	plain	0	2433.0	1.17	2432.3	2436.1	2431.0	25.55	2403.9	2433.5	1.001	null	0	0			0		vm/None/None/None	vm/None/None/None	25579	25579
+syntax	bak-g-rel	large	plain	0	7989694.0	21723.80	7985910.2	8013508.0	7897511.0	18892.09	7884820.8	7919089.6	1.012	slower<floor	1	0			0		vm/None/None/None	vm/None/None/None	25498	25498
+syntax	bak-g-rel	match	whole-subject	0	224.9	1.59	223.3	225.9	227.7	1.48	227.3	236.7	0.988	faster	0	1			0		vm/None/None/None	vm/None/None/None	25609	25609
+syntax	bak-g-rel	short	plain	0	2152.4	0.58	2142.5	2211.6	2137.7	4.92	2119.0	2141.0	1.007	slower<floor	1	0			0		vm/None/None/None	vm/None/None/None	25498	25498
+syntax	bak-k-named	large	plain	0	424106.7	1405.01	422756.5	427276.8	435752.1	188.22	434520.5	442012.4	0.973	faster	0	1			0		vm/None/None/None	vm/None/None/None	27787	27787
+syntax	bak-k-named	match	whole-subject	0	157.4	2.49	155.2	158.1	153.7	3.06	153.3	158.1	1.024	slower<floor	0	0			0		vm/None/None/None	vm/None/None/None	27900	27900
+syntax	bak-k-named	short	plain	0	186.1	9.33	181.3	203.5	185.7	1.04	182.2	189.1	1.002	null	0	0			0		vm/None/None/None	vm/None/None/None	27787	27787
+syntax	bak-py	large	plain	0	7986655.9	1632.64	7983629.0	7996204.8	7892290.3	10823.65	7880202.8	7907530.8	1.012	slower<floor	1	0			0		vm/None/None/None	vm/None/None/None	25591	25591
+syntax	bak-py	match	whole-subject	0	224.9	0.75	222.8	225.1	227.0	1.68	225.4	227.8	0.991	faster	0	1			0		vm/None/None/None	vm/None/None/None	25702	25702
+syntax	bak-py	short	plain	0	2142.5	8.78	2132.4	2149.5	2129.7	20.07	2121.1	2156.2	1.006	null	0	0			0		vm/None/None/None	vm/None/None/None	25591	25591
+syntax	cls-d	large	plain	0	607573.2	10814.57	603267.8	617329.3	608367.8	4411.50	602428.3	645595.7	0.999	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	20946	20946
+syntax	cls-d	match	whole-subject	0	190.2	1.81	189.0	195.3	191.7	2.32	189.0	193.0	0.992	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20863	20863
+syntax	cls-d	short	plain	0	295.5	9.04	294.1	303.2	296.9	1.10	295.6	299.6	0.995	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	20946	20946
+syntax	cls-dot	large	plain	0	346339.3	512.07	344483.0	346823.9	345282.9	1727.19	344562.8	346946.5	1.003	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15854	15854
+syntax	cls-dot	match	whole-subject	0	190.0	1.40	188.5	191.3	189.5	1.28	189.0	190.6	1.003	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19956	19956
+syntax	cls-dot	short	plain	0	178.5	0.24	178.3	178.9	177.3	0.63	177.2	178.0	1.007	slower<floor	1	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15854	15854
+syntax	cls-fold-pair	large	plain	0	358812.7	3745.47	358338.1	362650.3	358069.9	355.42	357879.3	358876.6	1.002	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16003	16003
+syntax	cls-fold-pair	match	whole-subject	0	191.0	0.44	190.5	191.7	191.8	7.43	190.8	198.8	0.996	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19983	19983
+syntax	cls-fold-pair	short	plain	0	192.1	0.20	192.1	192.4	192.4	0.47	185.6	198.3	0.999	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16003	16003
+syntax	cls-h	large	plain	0	42749.1	74.48	42706.0	42805.0	42859.9	68.58	42796.0	43511.2	0.997	null	0	0			0		dfa/landmark-walk/reverse-pass/memchr	dfa/landmark-walk/reverse-pass/memchr	31295	31295
+syntax	cls-h	match	whole-subject	0	217.2	0.33	216.6	217.9	217.5	0.44	217.0	218.1	0.998	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	22002	22002
+syntax	cls-h	short	plain	0	211.1	2.06	209.8	213.2	208.6	0.26	208.2	209.1	1.012	slower<floor	1	0			0		dfa/landmark-walk/reverse-pass/memchr	dfa/landmark-walk/reverse-pass/memchr	31295	31295
+syntax	cls-i-class	large	plain	0	593030.2	2809.34	590405.5	594538.2	592834.5	1913.80	590620.6	595642.7	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17132	17132
+syntax	cls-i-class	match	whole-subject	0	197.1	5.63	196.0	205.1	197.0	0.26	196.6	197.5	1.001	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20014	20014
+syntax	cls-i-class	short	plain	0	281.9	3.26	279.6	283.9	281.9	3.54	280.0	285.8	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17132	17132
+syntax	cls-mixed-case	large	plain	0	348330.5	623.66	346977.5	350814.9	348201.3	1246.65	345383.8	348452.4	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15946	15946
+syntax	cls-mixed-case	match	whole-subject	0	191.1	2.04	188.4	191.5	189.7	2.50	188.2	191.2	1.007	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19976	19976
+syntax	cls-mixed-case	short	plain	0	185.5	0.73	185.0	186.9	185.4	0.15	185.3	185.5	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15946	15946
+syntax	cls-n-uc	large	plain	0	223587.0	3622.28	220503.7	227322.7	225558.1	46.96	224076.8	225609.0	0.991	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15993	15993
+syntax	cls-n-uc	match	whole-subject	0	216.8	2.11	215.8	219.8	215.3	2.56	214.0	220.4	1.007	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20167	20167
+syntax	cls-n-uc	short	plain	0	176.7	1.64	171.1	177.4	176.2	2.30	171.0	182.6	1.003	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15993	15993
+syntax	cls-negset	large	plain	0	379407.4	2428.85	377230.9	381370.0	379626.8	2851.24	375392.5	380698.1	0.999	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16135	16135
+syntax	cls-negset	match	whole-subject	0	179.8	6.53	178.1	185.3	183.7	4.93	177.9	186.3	0.979	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19964	19964
+syntax	cls-negset	short	plain	0	183.0	0.31	182.0	183.7	184.2	1.45	179.4	185.0	0.993	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16135	16135
+syntax	cls-pair-ctl	large	plain	0	355131.0	3041.91	354172.3	360720.9	356035.3	2176.32	354523.1	357226.7	0.997	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15999	15999
+syntax	cls-pair-ctl	match	whole-subject	0	191.1	0.78	189.8	191.3	190.5	0.89	189.4	191.0	1.003	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19976	19976
+syntax	cls-pair-ctl	short	plain	0	189.8	0.18	189.0	191.2	190.5	0.10	189.9	191.1	0.996	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15999	15999
+syntax	cls-posix	large	plain	0	3124841.6	9573.01	3108971.5	3156997.9	3128406.4	4231.41	3103379.7	3163727.0	0.999	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23883	23883
+syntax	cls-posix	match	whole-subject	0	270.6	1.36	269.9	271.9	268.2	3.15	266.3	270.6	1.009	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	23800	23800
+syntax	cls-posix	short	plain	0	266.2	2.23	264.6	267.6	265.0	0.49	264.3	266.9	1.004	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23883	23883
+syntax	cls-range	large	plain	0	107206.3	163.47	107095.3	107384.7	107069.5	140.23	106963.2	107256.8	1.001	null	0	0			0		dfa/unanchored/reverse-pass/run-pinned	dfa/unanchored/reverse-pass/run-pinned	26991	26991
+syntax	cls-range	match	whole-subject	0	192.2	3.01	188.8	193.7	187.4	6.85	187.3	194.7	1.025	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	21991	21991
+syntax	cls-range	short	plain	0	195.4	5.67	188.0	196.3	201.1	1.12	199.0	201.9	0.972	faster	0	1			0		dfa/unanchored/reverse-pass/run-pinned	dfa/unanchored/reverse-pass/run-pinned	26991	26991
+syntax	cls-s-lc	large	plain	0	374191.5	701.62	373524.6	375140.0	381362.8	8747.33	375464.7	384733.9	0.981	null	0	0			0		dfa/unanchored/reverse-pass/run-pinned	dfa/unanchored/reverse-pass/run-pinned	23553	23553
+syntax	cls-s-lc	match	whole-subject	0	201.8	1.05	201.7	203.5	205.5	8.55	203.6	220.2	0.982	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20761	20761
+syntax	cls-s-lc	short	plain	0	205.6	6.98	200.3	210.5	208.9	3.68	204.5	211.3	0.984	null	0	0			0		dfa/unanchored/reverse-pass/run-pinned	dfa/unanchored/reverse-pass/run-pinned	23553	23553
+syntax	cls-s-uc	large	plain	0	1753478.2	2729.50	1746538.7	1758412.3	1748973.1	3265.06	1745373.8	1752116.2	1.003	slower<floor	0	0			0		dfa/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class	34267	34267
+syntax	cls-s-uc	match	whole-subject	0	296.8	3.48	293.2	301.0	290.4	4.93	286.4	296.2	1.022	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	27376	27376
+syntax	cls-s-uc	short	plain	0	196.4	0.74	191.6	199.9	196.5	1.12	194.6	199.1	1.000	null	0	0			0		dfa/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class	34267	34267
+syntax	cls-v	large	plain	0	261140.3	16489.68	244051.3	265393.4	254734.6	11976.97	243224.5	261501.6	1.025	null	0	0			0		dfa/unanchored/reverse-pass/run-pinned	dfa/unanchored/reverse-pass/run-pinned	24653	24653
+syntax	cls-v	match	whole-subject	0	205.3	2.71	202.2	206.5	211.3	4.84	206.6	211.8	0.972	faster	0	1			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	21780	21780
+syntax	cls-v	short	plain	0	214.8	2.61	211.4	216.3	214.4	1.37	206.7	216.8	1.002	null	0	0			0		dfa/unanchored/reverse-pass/run-pinned	dfa/unanchored/reverse-pass/run-pinned	24653	24653
+syntax	cls-w	large	plain	0	3221274.6	7990.64	3214533.8	3297759.0	3230582.7	2276.73	3219363.9	3253387.1	0.997	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23874	23874
+syntax	cls-w	match	whole-subject	0	280.1	7.45	270.9	281.6	282.0	1.72	273.0	283.2	0.993	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	23791	23791
+syntax	cls-w	short	plain	0	276.2	0.21	276.0	277.1	277.4	0.02	277.0	278.7	0.996	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23874	23874
+syntax	esc-cr	large	plain	0	13048.5	51.55	12956.0	13104.9	12741.7	62.37	12692.4	12771.9	1.024	slower<floor	1	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17030	17030
+syntax	esc-cr	match	whole-subject	0	222.4	3.35	219.1	229.7	219.1	0.56	218.2	220.0	1.015	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	22262	22262
+syntax	esc-cr	short	plain	0	154.3	0.81	152.8	154.7	151.9	1.04	151.5	153.0	1.016	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17030	17030
+syntax	esc-hex	large	plain	0	353302.4	865.31	351866.0	353910.8	356229.5	554.97	352200.3	357314.2	0.992	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15953	15953
+syntax	esc-hex	match	whole-subject	0	191.7	0.45	190.6	191.8	191.1	0.13	190.9	191.7	1.003	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19977	19977
+syntax	esc-hex	short	plain	0	191.7	0.65	190.8	192.7	192.2	0.50	189.2	192.7	0.997	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15953	15953
+syntax	esc-hex-braced	large	plain	0	17244.9	144.46	16883.3	17272.0	16645.1	180.55	16443.5	16933.8	1.036	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15952	15952
+syntax	esc-hex-braced	match	whole-subject	0	208.2	2.44	206.7	209.3	208.1	2.28	206.7	212.9	1.000	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20193	20193
+syntax	esc-hex-braced	short	plain	0	154.3	3.92	148.2	160.7	152.5	0.18	148.2	156.0	1.012	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15952	15952
+syntax	esc-nl	large	plain	0	150199.5	98.07	150162.3	150625.6	151680.0	124.94	151368.2	152227.7	0.990	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16805	16805
+syntax	esc-nl	match	whole-subject	0	200.5	3.72	198.6	205.7	200.8	3.48	200.2	204.3	0.998	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	21785	21785
+syntax	esc-nl	short	plain	0	153.0	0.40	152.7	153.3	155.2	0.14	152.0	156.4	0.986	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16805	16805
+syntax	esc-octal-0	large	plain	0	239449.3	1121.47	238815.7	240599.6	239555.7	4370.89	237275.9	242495.5	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16807	16807
+syntax	esc-octal-0	match	whole-subject	0	204.4	0.44	204.0	204.8	204.9	0.24	204.7	206.9	0.997	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	21788	21788
+syntax	esc-octal-0	short	plain	0	173.1	0.92	170.4	173.8	175.7	0.29	175.2	176.3	0.985	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16807	16807
+syntax	esc-quote	large	plain	0	57392.3	184.29	57328.2	57653.8	56480.2	58.59	56412.0	56823.0	1.016	slower<floor	1	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15949	15949
+syntax	esc-quote	match	whole-subject	0	204.0	2.08	201.9	212.2	204.8	0.05	204.4	205.2	0.996	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20193	20193
+syntax	esc-quote	short	plain	0	165.5	0.50	160.5	165.5	169.3	6.86	162.0	170.3	0.977	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15949	15949
+syntax	esc-tab	large	plain	0	27036.2	62.96	26618.1	27075.0	26665.6	100.37	26467.3	26815.3	1.014	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16803	16803
+syntax	esc-tab	match	whole-subject	0	193.0	1.82	192.0	195.4	189.4	0.49	189.1	192.8	1.019	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	21784	21784
+syntax	esc-tab	short	plain	0	159.5	5.93	155.1	163.4	155.5	2.42	153.0	163.9	1.026	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16803	16803
+syntax	floor	large	plain	0	12625.0	12.49	12600.9	12897.9	13034.8	76.12	12751.5	13163.9	0.969	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15646	15646
+syntax	floor	match	whole-subject	0	182.1	2.86	179.1	184.4	181.6	0.63	178.3	185.5	1.003	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19636	19636
+syntax	floor	short	plain	0	166.4	0.65	161.8	168.3	162.5	2.91	157.2	162.8	1.024	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15646	15646
+syntax	grp-atomic-alt	large	plain	0	591246.2	3355.05	589122.0	602523.8	596829.9	6997.29	592084.8	601906.7	0.991	null	0	0			0		vm/unanchored/reverse-pass/handoff	vm/unanchored/reverse-pass/handoff	29993	29993
+syntax	grp-atomic-alt	match	whole-subject	0	259.5	5.32	257.1	268.5	257.3	7.65	255.6	294.1	1.008	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	27533	27533
+syntax	grp-atomic-alt	short	plain	0	352.9	1.75	350.8	357.2	351.7	1.29	350.7	354.6	1.003	null	0	0			0		vm/unanchored/reverse-pass/handoff	vm/unanchored/reverse-pass/handoff	29993	29993
+syntax	grp-atomic-rep	large	plain	0	103318.0	483.10	103112.2	105087.2	102684.1	707.72	102374.0	103549.2	1.006	null	0	0			0		dfa/landmark-walk/reverse-pass/memchr	dfa/landmark-walk/reverse-pass/memchr	28995	28995
+syntax	grp-atomic-rep	match	whole-subject	0	211.0	0.40	210.3	211.3	211.4	1.27	211.1	212.6	0.998	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20422	20422
+syntax	grp-atomic-rep	short	plain	0	285.2	1.49	283.7	286.8	286.0	2.71	283.6	288.3	0.997	null	0	0			0		dfa/landmark-walk/reverse-pass/memchr	dfa/landmark-walk/reverse-pass/memchr	28995	28995
+syntax	grp-callout	large	plain	0	379369.9	2222.45	377346.8	380984.0	372751.8	642.24	371946.5	376120.5	1.018	slower<floor	1	0			0		vm/None/None/None	vm/None/None/None	28008	28008
+syntax	grp-callout	match	whole-subject	0	183.1	5.63	182.0	228.7	183.2	2.50	182.6	205.7	1.000	null	0	0			0		vm/None/None/None	vm/None/None/None	28232	28232
+syntax	grp-callout	short	plain	0	240.1	1.73	237.9	252.3	238.7	1.05	238.1	240.5	1.006	slower<floor	0	0			0		vm/None/None/None	vm/None/None/None	28008	28008
+syntax	grp-cap	large	plain	0	432215.8	630.44	431968.0	434113.7	430924.9	646.28	430499.9	434462.4	1.003	slower<floor	0	0			0		vm/unanchored/end-minus-width/run-pinned	vm/unanchored/end-minus-width/run-pinned	25789	25789
+syntax	grp-cap	match	whole-subject	0	147.6	0.16	147.3	148.0	148.0	0.80	147.6	149.4	0.998	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	26383	26383
+syntax	grp-cap	short	plain	0	259.1	1.90	258.3	260.6	260.6	2.88	258.1	282.6	0.994	null	0	0			0		vm/unanchored/end-minus-width/run-pinned	vm/unanchored/end-minus-width/run-pinned	25789	25789
+syntax	grp-named	large	plain	0	430465.7	992.89	429482.6	431487.9	431171.6	331.56	430277.1	431355.2	0.998	null	0	0			0		vm/unanchored/end-minus-width/run-pinned	vm/unanchored/end-minus-width/run-pinned	25881	25881
+syntax	grp-named	match	whole-subject	0	147.5	0.60	147.1	148.2	147.7	0.24	147.4	148.1	0.999	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	26475	26475
+syntax	grp-named	short	plain	0	258.5	0.74	257.2	259.8	259.8	1.50	251.8	267.9	0.995	null	0	0			0		vm/unanchored/end-minus-width/run-pinned	vm/unanchored/end-minus-width/run-pinned	25881	25881
+syntax	grp-named-quote	large	plain	0	437672.1	1884.56	435718.5	439063.0	437638.0	1603.07	436168.7	438334.9	1.000	null	0	0			0		vm/unanchored/end-minus-width/run-pinned	vm/unanchored/end-minus-width/run-pinned	25881	25881
+syntax	grp-named-quote	match	whole-subject	0	147.5	0.16	146.8	147.6	146.0	0.25	145.8	147.3	1.011	slower<floor	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	26475	26475
+syntax	grp-named-quote	short	plain	0	260.5	2.67	257.7	269.6	261.5	0.70	260.8	262.8	0.996	null	0	0			0		vm/unanchored/end-minus-width/run-pinned	vm/unanchored/end-minus-width/run-pinned	25881	25881
+syntax	grp-noncap	large	plain	0	83037.7	18.34	82929.2	105454.7	83071.9	357.73	82765.3	83214.4	1.000	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	21475	21475
+syntax	grp-noncap	match	whole-subject	0	196.0	5.02	193.7	204.1	193.5	0.07	193.2	193.6	1.013	slower<floor	1	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19762	19762
+syntax	grp-noncap	short	plain	0	233.0	1.39	231.5	234.1	234.5	0.58	232.8	235.0	0.993	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	21475	21475
+syntax	lit-cat	large	plain	0	356237.8	400.67	353647.3	356966.2	356652.4	543.89	355748.9	357175.7	0.999	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15949	15949
+syntax	lit-cat	match	whole-subject	0	190.7	0.22	190.6	191.0	190.7	0.08	190.6	191.0	1.000	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19972	19972
+syntax	lit-cat	short	plain	0	194.1	0.14	194.1	200.7	192.6	0.69	191.3	198.0	1.008	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15949	15949
+syntax	lka-neg	large	plain	1	424448.7	3062.79	423241.9	433007.1	457825.3	4793.19	453656.3	460644.1	0.927	faster	0	1			0		vm/unanchored/end-minus-width/run-pinned	dfa/unanchored/end-minus-width/run-pinned-bounded	26835	23405
+syntax	lka-neg	match	whole-subject	1	195.0	1.73	193.8	198.3	199.8	0.16	199.3	223.1	0.976	faster	0	1			0	1.03	vm/rev-end/reverse-pass/none	dfa/cover/attempt-start/none	27483	17086
+syntax	lka-neg	short	plain	1	245.7	0.58	243.9	245.8	346.5	1.44	344.7	348.8	0.709	faster	0	1			0		vm/unanchored/end-minus-width/run-pinned	dfa/unanchored/end-minus-width/run-pinned-bounded	26835	23405
+syntax	lka-nonatomic	large	plain	1	223054.9	1156.54	221410.2	224611.2	403923.6	3042.26	401390.1	406627.8	0.552	faster	0	1			0		vm/unanchored/end-minus-width/run-pinned	dfa/cover/attempt-start/none	26369	16758
+syntax	lka-nonatomic	match	whole-subject	1	216.0	1.36	214.3	222.6	146.7	0.54	146.3	147.1	1.472	SLOWER	1	0			1	1.507	vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	27018	20254
+syntax	lka-nonatomic	short	plain	1	175.3	0.20	174.9	175.8	259.3	4.60	258.8	269.8	0.676	faster	0	1			0		vm/unanchored/end-minus-width/run-pinned	dfa/cover/attempt-start/none	26369	16758
+syntax	lka-pos	large	plain	1	447446.1	1711.46	443390.3	449207.3	388479.1	1096.34	387440.4	389900.6	1.152	SLOWER	1	0			1	1.177	vm/unanchored/end-minus-width/run-pinned	dfa/unanchored/end-minus-width/run-pinned-bounded	27428	23208
+syntax	lka-pos	match	whole-subject	1	125.4	2.25	121.1	128.8	146.5	7.48	139.2	149.5	0.856	faster	0	1			0		vm/rev-end/reverse-pass/none	dfa/empty/attempt-start/none	27363	12252
+syntax	lka-pos	short	plain	1	196.4	1.41	195.2	197.5	203.6	4.07	200.1	253.3	0.965	faster	0	1			0		vm/unanchored/end-minus-width/run-pinned	dfa/unanchored/end-minus-width/run-pinned-bounded	27428	23208
+syntax	lka-verb	large	plain	1	452292.8	2436.51	447466.4	453958.2	387828.0	2404.68	383342.3	391288.1	1.166	SLOWER	1	0			1	1.164	vm/unanchored/end-minus-width/run-pinned	dfa/unanchored/end-minus-width/run-pinned-bounded	27430	23210
+syntax	lka-verb	match	whole-subject	1	126.9	6.40	121.1	128.3	141.6	0.96	141.2	149.2	0.896	faster	0	1			0		vm/rev-end/reverse-pass/none	dfa/empty/attempt-start/none	27365	12254
+syntax	lka-verb	short	plain	1	195.7	1.72	194.5	197.2	203.6	0.11	201.4	204.1	0.961	faster	0	1			0		vm/unanchored/end-minus-width/run-pinned	dfa/unanchored/end-minus-width/run-pinned-bounded	27430	23210
+syntax	lkb-neg	large	plain	1	478978.9	1050.77	475745.1	479507.3	540799.8	3472.54	539429.8	554529.3	0.886	faster	0	1			0		vm/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/handoff	28233	23518
+syntax	lkb-neg	match	whole-subject	1	219.6	0.64	219.5	220.8	282.6	1.75	278.1	322.2	0.777	faster	0	1			0		vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	28202	28417
+syntax	lkb-neg	short	plain	1	256.0	0.99	252.3	258.2	342.9	7.34	337.6	352.5	0.746	faster	0	1			0		vm/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/handoff	28233	23518
+syntax	lkb-pos	large	plain	1	562626.5	5906.52	556056.8	565412.0	498376.6	2055.54	496881.3	502935.8	1.129	SLOWER	1	0			1	1.151	vm/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/handoff	28000	23548
+syntax	lkb-pos	match	whole-subject	1	163.0	5.99	161.1	169.9	122.8	2.99	121.8	128.7	1.327	SLOWER	1	0			1	1.28	vm/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	27969	26087
+syntax	lkb-pos	short	plain	1	243.6	1.19	241.4	252.1	277.0	1.36	271.1	277.1	0.879	faster	0	1			0		vm/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/handoff	28000	23548
+syntax	mod-a	large	plain	0	3220230.4	2171.36	3212328.5	3265905.2	3214886.4	3965.80	3213838.6	3218729.1	1.002	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23879	23879
+syntax	mod-a	match	whole-subject	0	275.2	4.01	273.5	281.4	276.6	1.62	273.7	277.6	0.995	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	23797	23797
+syntax	mod-a	short	plain	0	276.3	1.05	275.2	278.0	275.8	4.30	272.6	277.6	1.002	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23879	23879
+syntax	mod-i	large	plain	0	539791.2	692.13	538683.1	541413.8	538951.9	988.43	538614.3	540362.5	1.002	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16998	16998
+syntax	mod-i	match	whole-subject	0	198.1	4.83	197.7	205.1	194.3	0.47	193.2	194.9	1.020	slower<floor	1	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19987	19987
+syntax	mod-i	short	plain	0	290.7	0.78	289.9	291.4	290.2	1.45	288.7	292.4	1.002	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16998	16998
+syntax	mod-j-uc	large	plain	0	14615781.1	69138.64	14516467.9	14637166.9	14686784.0	66773.08	14645729.0	14748639.4	0.995	faster	0	1			0		vm/None/None/None	vm/None/None/None	26890	26890
+syntax	mod-j-uc	match	whole-subject	0	502.2	3.49	498.6	503.3	499.5	1.13	498.6	500.5	1.005	slower<floor	0	0			0		vm/None/None/None	vm/None/None/None	27005	27005
+syntax	mod-j-uc	short	plain	0	3835.6	55.22	3825.6	3913.6	3857.9	22.48	3822.3	3873.9	0.994	null	0	0			0		vm/None/None/None	vm/None/None/None	26890	26890
+syntax	mod-n	large	plain	0	352899.7	269.10	352834.2	353193.4	357295.7	616.16	355635.5	360952.8	0.988	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15956	15956
+syntax	mod-n	match	whole-subject	0	190.9	0.29	190.7	192.0	198.6	6.79	191.3	198.7	0.961	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19980	19980
+syntax	mod-n	short	plain	0	192.4	1.01	191.6	194.1	191.9	0.57	191.4	192.7	1.003	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15956	15956
+syntax	mod-r	large	plain	0	530917.1	656.42	529469.4	531857.3	536711.5	600.90	535387.8	538448.8	0.989	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16999	16999
+syntax	mod-r	match	whole-subject	0	196.6	0.40	196.0	214.3	197.2	1.69	196.5	212.1	0.997	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19988	19988
+syntax	mod-r	short	plain	0	284.4	4.34	284.0	289.2	289.3	0.54	289.0	291.5	0.983	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16999	16999
+syntax	mod-reset	large	plain	0	552113.8	906.18	551252.3	554260.0	539166.0	1427.96	538621.8	540211.3	1.024	slower<floor	1	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16980	16980
+syntax	mod-reset	match	whole-subject	0	194.5	1.69	191.9	195.2	192.9	0.68	192.0	193.7	1.008	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19990	19990
+syntax	mod-reset	short	plain	0	287.8	0.48	287.2	288.0	299.9	14.51	284.4	309.9	0.960	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16980	16980
+syntax	mod-s	large	plain	0	229270.7	1674.67	227734.2	229705.2	225683.2	7568.31	223881.5	241139.1	1.016	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16703	16703
+syntax	mod-s	match	whole-subject	0	206.3	1.79	206.0	207.9	209.9	1.96	208.2	213.2	0.983	faster	0	1			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	21485	21485
+syntax	mod-s	short	plain	0	177.5	0.27	176.8	180.8	177.4	2.94	175.2	184.8	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16703	16703
+syntax	mod-u-uc	large	plain	0	52733.8	212.80	52640.7	52902.7	52444.0	152.44	52259.1	52761.6	1.006	slower<floor	0	0			0		dfa/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/memchr	26068	26068
+syntax	mod-u-uc	match	whole-subject	0	201.0	3.22	197.9	203.3	199.1	4.71	198.0	203.9	1.010	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	23217	23217
+syntax	mod-u-uc	short	plain	0	195.1	2.42	191.8	196.1	193.2	1.67	189.1	196.9	1.010	slower<floor	0	0			0		dfa/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/memchr	26068	26068
+syntax	mod-unset	large	plain	0	531331.1	920.67	530514.6	532785.2	535732.8	1296.90	534774.3	538642.3	0.992	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16981	16981
+syntax	mod-unset	match	whole-subject	0	202.8	14.96	193.1	208.8	194.7	2.59	194.3	202.3	1.041	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19991	19991
+syntax	mod-unset	short	plain	0	281.8	0.45	281.5	282.0	298.6	0.93	290.0	298.8	0.944	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	16981	16981
+syntax	mod-x	large	plain	0	356681.7	546.11	355424.7	357174.8	356341.5	364.98	352415.5	356798.3	1.001	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15968	15968
+syntax	mod-x	short	plain	0	194.2	0.39	193.9	203.6	189.6	1.04	189.2	190.7	1.024	slower<floor	1	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	15968	15968
+syntax	qnt-lazy	large	plain	0	50755.1	17.80	50635.3	50966.7	50999.6	281.21	50764.7	51129.5	0.995	null	0	0			0		dfa/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/memchr	25997	25997
+syntax	qnt-lazy	match	whole-subject	0	197.9	2.04	191.0	208.0	197.9	1.16	197.7	199.2	1.000	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	23152	23152
+syntax	qnt-lazy	short	plain	0	193.3	1.05	188.5	199.7	195.4	2.43	190.3	197.5	0.989	null	0	0			0		dfa/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/memchr	25997	25997
+syntax	qnt-plus	large	plain	0	103486.0	84.59	103394.4	103636.3	103595.1	282.50	103343.8	103905.7	0.999	null	0	0			0		dfa/landmark-walk/reverse-pass/memchr	dfa/landmark-walk/reverse-pass/memchr	28990	28990
+syntax	qnt-plus	match	whole-subject	0	211.3	5.42	210.9	217.7	211.1	0.08	210.5	212.3	1.001	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20416	20416
+syntax	qnt-plus	short	plain	0	286.1	1.03	284.1	287.1	284.8	2.60	284.6	287.4	1.005	null	0	0			0		dfa/landmark-walk/reverse-pass/memchr	dfa/landmark-walk/reverse-pass/memchr	28990	28990
+syntax	qnt-plus-ctl	large	plain	0	67525.3	70.41	67520.3	67607.7	67638.8	93.03	67456.7	67700.7	0.998	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	25471	25471
+syntax	qnt-plus-ctl	match	whole-subject	0	217.6	1.30	216.0	221.1	219.4	0.57	217.6	220.6	0.991	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	21838	21838
+syntax	qnt-plus-ctl	short	plain	0	266.8	0.75	266.2	269.4	270.1	1.56	268.3	271.5	0.988	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	25471	25471
+syntax	qnt-poss-brace	large	plain	0	94414.8	146.59	94261.3	94647.7	94569.9	192.66	94404.0	94940.4	0.998	null	0	0			0		dfa/unanchored/reverse-pass/handoff	dfa/unanchored/reverse-pass/handoff	22019	22019
+syntax	qnt-poss-brace	match	whole-subject	0	201.8	0.12	193.9	204.7	193.8	0.20	193.6	194.1	1.041	slower<floor	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19839	19839
+syntax	qnt-poss-brace	short	plain	0	240.7	3.30	238.8	245.6	240.7	1.83	239.4	242.0	1.000	null	0	0			0		dfa/unanchored/reverse-pass/handoff	dfa/unanchored/reverse-pass/handoff	22019	22019
+syntax	qnt-poss-plus	large	plain	0	67372.0	85.91	67316.5	67554.9	67433.7	153.87	67354.0	67810.0	0.999	null	0	0			0		vm/unanchored/reverse-pass/offset-set	vm/unanchored/reverse-pass/offset-set	32261	32261
+syntax	qnt-poss-plus	match	whole-subject	0	152.6	2.75	146.5	152.9	152.9	11.98	152.5	170.3	0.998	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	28181	28181
+syntax	qnt-poss-plus	short	plain	0	529.5	2.87	511.6	532.6	524.8	11.48	512.2	542.1	1.009	null	0	0			0		vm/unanchored/reverse-pass/offset-set	vm/unanchored/reverse-pass/offset-set	32261	32261
+syntax	qnt-poss-quest	large	plain	0	1705699.2	8124.18	1697380.8	1731726.2	1696628.1	9677.37	1691583.2	1711898.3	1.005	null	0	0			0		vm/unanchored/landing/memchr	vm/unanchored/landing/memchr	25766	25766
+syntax	qnt-poss-quest	match	whole-subject	0	137.7	0.72	137.4	138.2	137.6	5.95	137.3	143.8	1.001	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	26801	26801
+syntax	qnt-poss-quest	short	plain	0	573.3	20.68	547.6	606.3	556.4	52.80	549.5	609.6	1.030	null	0	0			0		vm/unanchored/landing/memchr	vm/unanchored/landing/memchr	25766	25766
+syntax	qnt-poss-star	large	plain	0	124860.0	428.93	124466.6	125677.4	138895.0	297.23	138191.6	139614.2	0.899	faster	0	1			0		dfa/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/memchr	21558	21558
+syntax	qnt-poss-star	match	whole-subject	0	211.5	1.02	211.4	217.7	213.0	1.44	212.7	216.3	0.993	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20348	20348
+syntax	qnt-poss-star	short	plain	0	235.8	0.97	234.1	236.6	236.3	0.83	236.3	241.8	0.998	null	0	0			0		dfa/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/memchr	21558	21558
+syntax	qnt-quest	large	plain	0	385198.7	1341.14	383472.5	386247.7	383033.0	764.97	381778.9	384276.2	1.006	slower<floor	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	23119	23119
+syntax	qnt-quest	match	whole-subject	0	203.5	0.19	198.3	203.9	204.0	1.64	196.1	205.8	0.998	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	20592	20592
+syntax	qnt-quest	short	plain	0	189.6	6.08	182.2	197.6	190.4	1.13	186.1	192.5	0.996	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	23119	23119
+syntax	qnt-star	large	plain	0	542825.1	552.92	542206.0	546117.5	544433.6	1502.27	542631.1	544907.0	0.997	null	0	0			0		dfa/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/memchr	21062	21062
+syntax	qnt-star	match	whole-subject	0	189.9	2.43	187.9	191.0	189.2	1.72	188.4	190.9	1.004	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	19844	19844
+syntax	qnt-star	short	plain	0	241.5	1.19	240.7	263.7	242.3	2.16	241.2	247.7	0.996	null	0	0			0		dfa/unanchored/reverse-pass/memchr	dfa/unanchored/reverse-pass/memchr	21062	21062
+syntax	rec-1	match	whole-subject	0	331.1	2.19	329.1	331.9	334.0	7.70	327.2	547.2	0.991	null	0	0			0		vm/None/None/None	vm/None/None/None	32495	32495
+syntax	rec-1	short	plain	0	350.6	3.62	346.1	352.7	345.5	0.27	342.5	345.8	1.015	slower<floor	1	0			0		vm/None/None/None	vm/None/None/None	32381	32381
+syntax	rec-back	large	plain	0	555010.0	5934.78	549113.5	565544.6	542409.7	6650.73	537865.6	553292.7	1.023	slower<floor	0	0			0		vm/unanchored/end-minus-width/byte-class	vm/unanchored/end-minus-width/byte-class	30387	30387
+syntax	rec-back	match	whole-subject	0	168.7	0.74	162.8	170.9	168.7	2.05	164.5	168.8	1.000	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	29915	29915
+syntax	rec-back	short	plain	0	346.3	1.33	342.7	348.7	346.8	4.99	343.9	352.7	0.999	null	0	0			0		vm/unanchored/end-minus-width/byte-class	vm/unanchored/end-minus-width/byte-class	30387	30387
+syntax	rec-define	large	plain	0	30896.1	183.85	30719.1	31034.9	31223.4	180.27	31050.7	31467.0	0.990	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17851	17851
+syntax	rec-define	match	whole-subject	0	213.2	0.82	211.0	223.3	214.5	1.04	210.6	215.7	0.994	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	22443	22443
+syntax	rec-define	short	plain	0	163.3	1.98	161.3	163.7	167.4	0.10	164.0	167.7	0.975	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17851	17851
+syntax	rec-fwd	large	plain	0	556299.4	4841.57	552516.4	559954.7	553372.1	3879.75	550718.0	560031.5	1.005	null	0	0			0		vm/unanchored/end-minus-width/byte-class	vm/unanchored/end-minus-width/byte-class	30387	30387
+syntax	rec-fwd	match	whole-subject	0	167.5	2.21	166.6	169.6	166.8	1.17	166.5	167.9	1.004	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	29915	29915
+syntax	rec-fwd	short	plain	0	347.0	3.39	344.3	350.3	346.2	0.73	343.9	347.0	1.002	slower<floor	0	0			0		vm/unanchored/end-minus-width/byte-class	vm/unanchored/end-minus-width/byte-class	30387	30387
+syntax	rec-g-angle	large	plain	0	551868.0	11888.16	546263.5	562785.7	553895.5	13660.24	541055.3	555744.5	0.996	null	0	0			0		vm/unanchored/end-minus-width/byte-class	vm/unanchored/end-minus-width/byte-class	30387	30387
+syntax	rec-g-angle	match	whole-subject	0	166.1	0.30	161.8	166.9	167.7	0.85	166.4	171.0	0.991	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	29915	29915
+syntax	rec-g-angle	short	plain	0	348.3	1.75	345.7	349.1	344.4	1.22	340.7	347.7	1.011	slower<floor	0	0			0		vm/unanchored/end-minus-width/byte-class	vm/unanchored/end-minus-width/byte-class	30387	30387
+syntax	rec-name	match	whole-subject	0	329.1	2.13	325.9	337.5	330.0	1.04	328.6	340.0	0.997	null	0	0			0		vm/None/None/None	vm/None/None/None	32588	32588
+syntax	rec-name	short	plain	0	345.8	2.07	343.4	346.4	340.2	2.35	339.3	344.7	1.016	slower<floor	0	0			0		vm/None/None/None	vm/None/None/None	32474	32474
+syntax	rec-py	large	plain	0	540974.3	3635.81	538225.5	545311.7	549539.3	5099.22	546099.6	554301.2	0.984	faster	0	1			0		vm/unanchored/end-minus-width/byte-class	vm/unanchored/end-minus-width/byte-class	30481	30481
+syntax	rec-py	match	whole-subject	0	168.6	4.14	164.5	168.8	169.0	0.37	164.8	169.2	0.998	null	0	0			0		vm/rev-end/reverse-pass/none	vm/rev-end/reverse-pass/none	30009	30009
+syntax	rec-py	short	plain	0	349.6	5.51	343.4	350.6	346.4	2.46	344.8	350.6	1.009	slower<floor	0	0			0		vm/unanchored/end-minus-width/byte-class	vm/unanchored/end-minus-width/byte-class	30481	30481
+syntax	rec-r-uc	short	plain	0	284.6	1.57	283.3	285.3	281.1	2.69	280.1	286.9	1.013	slower<floor	0	0			0		vm/None/None/None	vm/None/None/None	30866	30866
+syntax	unp-p-lc	large	plain	0	3089090.9	15389.27	3073562.5	3113645.7	3141045.7	8950.15	3111538.0	3143612.6	0.983	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23877	23877
+syntax	unp-p-lc	match	whole-subject	0	271.8	1.61	269.7	273.6	269.5	3.36	265.5	274.1	1.009	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	23795	23795
+syntax	unp-p-lc	short	plain	0	263.0	0.94	262.2	266.7	265.4	1.43	264.7	266.4	0.991	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23877	23877
+syntax	unp-p-uc	large	plain	0	3131516.4	25106.77	3111035.1	3164503.9	3087546.5	8044.24	3077709.5	3088632.3	1.014	slower<floor	1	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23877	23877
+syntax	unp-p-uc	match	whole-subject	0	220.1	1.04	217.5	222.3	221.9	0.29	220.8	222.2	0.992	null	0	0			0		dfa/rev-end/reverse-pass/none	dfa/rev-end/reverse-pass/none	23795	23795
+syntax	unp-p-uc	short	plain	0	252.7	1.64	252.1	253.8	247.1	0.35	246.7	247.5	1.023	slower<floor	1	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23877	23877
+utf8	alt-cyr-64	large	plain	0	1854191.6	6608.57	1850661.4	1862633.6	1856055.2	1597.02	1852391.9	1858911.3	0.999	null	0	0			0		dfa/unanchored/reverse-pass/handoff	dfa/unanchored/reverse-pass/handoff	294205	294205
+utf8	alt-cyr-64	short	plain	0	761.2	6.37	759.4	768.2	761.3	9.19	753.4	766.6	1.000	null	0	0			0		dfa/unanchored/reverse-pass/handoff	dfa/unanchored/reverse-pass/handoff	294205	294205
+utf8	alt-distinct-lead	large	plain	0	1284688.0	12927.69	1278725.8	1297745.9	1289468.5	14876.27	1273461.0	1296217.9	0.996	null	0	0			0		dfa/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class	35166	35166
+utf8	alt-distinct-lead	short	plain	0	616.4	3.84	612.7	627.2	612.8	1.93	608.2	622.0	1.006	slower<floor	0	0			0		dfa/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class	35166	35166
+utf8	alt-mixed-width	large	plain	0	1267546.5	5070.19	1265151.1	1282171.3	1274436.7	6628.23	1258209.4	1306571.0	0.995	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23541	23541
+utf8	alt-mixed-width	short	plain	0	600.4	6.54	600.0	610.1	604.3	2.97	601.2	610.3	0.994	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23541	23541
+utf8	alt-nearmiss	large	plain	0	33324.9	49.97	33287.8	33488.2	33250.5	361.57	33081.5	33573.6	1.002	null	0	0			0		dfa/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/offset-set	23885	23885
+utf8	alt-nearmiss	short	plain	0	411.7	5.10	404.0	415.6	409.1	3.00	406.9	411.1	1.006	null	0	0			0		dfa/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/offset-set	23885	23885
+utf8	alt-shared-char	large	plain	0	38471.0	236.10	38253.2	38602.2	38454.4	112.43	38308.2	38538.3	1.000	null	0	0			0		dfa/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/offset-set	23130	23130
+utf8	alt-shared-char	short	plain	0	452.7	1.87	433.2	458.8	451.2	5.33	447.5	455.8	1.003	null	0	0			0		dfa/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/offset-set	23130	23130
+utf8	alt-shared-lead	large	plain	0	11226.0	44.08	11167.9	11249.3	11114.4	122.17	11055.7	11211.7	1.010	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17155	17155
+utf8	alt-shared-lead	short	plain	0	383.4	5.97	379.7	387.7	384.1	3.68	378.7	386.1	0.998	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17155	17155
+utf8	asr-a-z	large	plain	0	23.6	0.02	22.3	23.7	23.3	0.02	23.3	23.5	1.010	slower<floor	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	19156	19156
+utf8	asr-a-z	short	plain	0	342.7	7.42	340.0	352.8	352.9	5.52	347.1	354.1	0.971	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	19156	19156
+utf8	asr-b-ascii	large	plain	0	182691.5	4088.46	181975.4	187339.9	185239.8	2037.67	182974.0	187578.9	0.986	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18733	18733
+utf8	asr-b-ascii	short	plain	0	399.8	3.85	386.6	402.0	392.1	11.93	374.9	398.6	1.019	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18733	18733
+utf8	asr-b-cyr	large	plain	0	63241.2	127.66	63141.0	63409.3	62981.5	100.39	62896.6	63163.7	1.004	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	19895	19895
+utf8	asr-b-cyr	short	plain	0	271.4	5.42	261.7	272.8	270.8	3.23	251.0	272.2	1.003	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	19895	19895
+utf8	asr-b-midchar	large	plain	0	7868423.5	3939.74	7859198.5	7888538.8	7859876.3	13204.36	7857899.5	7966736.5	1.001	null	0	0			0		dfa/unanchored/end-minus-width/none	dfa/unanchored/end-minus-width/none	24364	24364
+utf8	asr-b-midchar	short	plain	0	447.2	1.34	446.3	464.2	447.9	1.41	441.0	450.0	0.999	null	0	0			0		dfa/unanchored/end-minus-width/none	dfa/unanchored/end-minus-width/none	24364	24364
+utf8	asr-caret-ml	large	plain	0	11145.8	83.17	11069.5	11252.1	11131.1	18.99	11090.1	11200.1	1.001	null	0	0			0		dfa/attempt/attempt-start/memchr	dfa/attempt/attempt-start/memchr	18735	18735
+utf8	asr-caret-ml	short	plain	0	425.9	2.32	423.9	430.6	426.0	2.92	425.2	428.8	1.000	null	0	0			0		dfa/attempt/attempt-start/memchr	dfa/attempt/attempt-start/memchr	18735	18735
+utf8	asr-dollar-ml	large	plain	0	16310.5	164.23	16177.5	16404.8	16194.8	101.33	16166.0	16483.2	1.007	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18891	18891
+utf8	asr-dollar-ml	short	plain	0	376.0	0.98	374.9	377.4	372.5	5.53	368.5	383.1	1.009	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18891	18891
+utf8	asr-lb-class	large	plain	1	1431515.7	8110.22	1425857.9	1434875.6	2673182.3	18757.38	2627434.6	2690970.2	0.536	faster	0	1			0		vm/unanchored/end-minus-width/byte-class	dfa/unanchored/end-minus-width/byte-class	31407	23962
+utf8	asr-lb-class	short	plain	1	571.5	0.92	570.7	573.1	625.3	9.02	617.2	635.1	0.914	faster	0	1			0		vm/unanchored/end-minus-width/byte-class	dfa/unanchored/end-minus-width/byte-class	31407	23962
+utf8	asr-lb-fixed	large	plain	1	115917.7	212.11	115577.1	116150.5	27765.3	167.24	27691.7	28550.1	4.175	SLOWER	1	0			1	4.116	vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/memchr	28823	23113
+utf8	asr-lb-fixed	short	plain	1	415.1	3.38	412.4	420.1	547.6	2.12	546.0	555.4	0.758	faster	0	1			0		vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/memchr	28823	23113
+utf8	asr-lb-neg	large	plain	1	28734.7	404.43	28630.4	29236.9	42694.3	16.08	42602.4	42710.9	0.673	faster	0	1			0		vm/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/handoff	30828	24632
+utf8	asr-lb-neg	short	plain	1	466.7	5.25	459.2	476.1	775.4	6.24	771.0	808.2	0.602	faster	0	1			0		vm/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/handoff	30828	24632
+utf8	asr-lb-varwidth	large	plain	1	20015.8	119.48	19932.0	20334.2	32103.1	474.45	31018.5	32494.5	0.623	faster	0	1			0		vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/handoff	29592	23844
+utf8	asr-lb-varwidth	short	plain	1	415.1	1.14	410.4	416.1	754.4	7.35	740.8	761.5	0.550	faster	0	1			0		vm/unanchored/end-minus-width/memchr	dfa/unanchored/end-minus-width/handoff	29592	23844
+utf8	ci-ascii-control	large	plain	0	138753.4	80.36	138667.5	139194.5	139079.2	202.71	138889.3	139471.9	0.998	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18400	18400
+utf8	ci-ascii-control	short	plain	0	551.3	8.01	542.2	551.7	553.9	4.88	545.8	556.7	0.995	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18400	18400
+utf8	ci-class-range	large	plain	0	2563278.0	11289.39	2552930.8	2591123.1	2582833.6	17268.26	2576615.1	2608541.9	0.992	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22731	22731
+utf8	ci-class-range	short	plain	0	570.5	1.41	568.4	574.2	570.2	4.52	564.7	578.2	1.001	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22731	22731
+utf8	ci-e-acute	large	plain	0	106344.0	174.65	106237.5	106557.1	106346.3	169.89	106054.0	109192.2	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17234	17234
+utf8	ci-e-acute	short	plain	0	405.1	5.46	403.6	409.5	403.8	0.73	403.5	405.4	1.003	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17234	17234
+utf8	ci-greek-run	large	plain	0	11259.5	18.88	11248.5	11284.1	11205.9	20.59	11187.5	11344.2	1.005	slower<floor	0	0			0		dfa/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/offset-set	22335	22335
+utf8	ci-greek-run	short	plain	0	368.3	2.66	360.3	371.8	368.4	3.55	363.9	374.0	1.000	null	0	0			0		dfa/unanchored/end-minus-width/offset-set	dfa/unanchored/end-minus-width/offset-set	22335	22335
+utf8	ci-kelvin	large	plain	0	388799.2	5261.59	383753.6	394303.8	376583.6	760.46	374840.2	377861.8	1.032	slower<floor	1	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22252	22252
+utf8	ci-kelvin	short	plain	0	470.4	6.74	461.0	470.6	468.3	7.03	459.9	473.4	1.004	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22252	22252
+utf8	ci-long-s	large	plain	0	665643.4	6095.08	646630.5	669293.3	655856.0	3928.11	647482.0	664796.5	1.015	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22086	22086
+utf8	ci-long-s	short	plain	0	477.4	3.84	473.9	483.0	483.0	1.75	481.2	484.8	0.988	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22086	22086
+utf8	ci-moskva	large	plain	0	804533.1	4181.13	793708.2	804582.8	782433.2	2422.90	781247.5	791234.1	1.028	slower<floor	1	0			0		dfa/unanchored/reverse-pass/handoff	dfa/unanchored/reverse-pass/handoff	32553	32553
+utf8	ci-moskva	short	plain	0	485.1	4.97	479.5	488.6	487.9	1.36	469.6	490.2	0.994	null	0	0			0		dfa/unanchored/reverse-pass/handoff	dfa/unanchored/reverse-pass/handoff	32553	32553
+utf8	ci-neg-fold	large	plain	0	6937955.7	69519.88	6905435.2	7040443.4	6872532.3	93716.55	6806506.0	6921659.9	1.010	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	24680	24680
+utf8	ci-neg-fold	short	plain	0	643.3	2.83	638.1	674.6	648.0	21.42	636.1	668.2	0.993	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	24680	24680
+utf8	ci-sigma	large	plain	0	311453.1	1396.01	310732.7	315613.6	319471.5	3727.78	317797.0	322493.8	0.975	faster	0	1			0		dfa/unanchored/end-minus-width/byte-class	dfa/unanchored/end-minus-width/byte-class	21240	21240
+utf8	ci-sigma	short	plain	0	469.1	6.46	462.6	472.9	470.2	4.52	464.6	474.7	0.998	null	0	0			0		dfa/unanchored/end-minus-width/byte-class	dfa/unanchored/end-minus-width/byte-class	21240	21240
+utf8	ci-strasse	large	plain	0	297955.7	1732.16	295720.1	299395.1	293948.3	72.67	292406.4	294168.9	1.014	slower<floor	1	0			0		dfa/unanchored/reverse-pass/handoff	dfa/unanchored/reverse-pass/handoff	28669	28669
+utf8	ci-strasse	short	plain	0	528.0	3.13	522.2	534.9	527.8	10.21	519.6	530.1	1.000	null	0	0			0		dfa/unanchored/reverse-pass/handoff	dfa/unanchored/reverse-pass/handoff	28669	28669
+utf8	ci-turkish-i	large	plain	0	413080.6	416.11	412125.3	417958.1	412115.6	1647.38	410913.8	418783.4	1.002	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17948	17948
+utf8	ci-turkish-i	short	plain	0	605.8	3.68	599.0	607.4	599.5	5.70	597.8	604.6	1.010	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17948	17948
+utf8	cls-boundary-range	large	plain	0	2486297.1	12216.09	2469351.0	2507189.8	2477866.5	8708.08	2450917.3	2484283.1	1.003	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22425	22425
+utf8	cls-boundary-range	short	plain	0	606.0	3.07	600.2	610.2	608.8	3.25	604.5	609.1	0.996	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22425	22425
+utf8	cls-d-ascii	large	plain	0	328261.2	1952.16	327765.2	330545.9	330156.2	1438.64	328724.2	334695.6	0.994	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18021	18021
+utf8	cls-d-ascii	short	plain	0	414.4	8.78	404.7	422.4	417.8	12.88	395.1	420.9	0.992	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18021	18021
+utf8	cls-dot	large	plain	0	6925880.5	59647.53	6886421.7	7069113.8	6912837.8	53137.66	6874188.5	7108088.3	1.002	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23867	23867
+utf8	cls-dot	short	plain	0	641.4	8.29	635.8	644.1	636.7	10.48	635.6	647.7	1.007	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23867	23867
+utf8	cls-dot-rep	large	plain	0	58.2	0.79	57.1	58.5	58.3	0.75	56.7	58.7	1.000	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	30291	30291
+utf8	cls-dot-rep	short	plain	0	648.0	19.06	609.7	664.8	646.4	26.65	623.8	684.4	1.002	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	30291	30291
+utf8	cls-high-range	large	plain	0	1325368.8	44234.27	1324567.2	1371709.3	1324007.2	1397.48	1323618.9	1328332.4	1.001	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	25009	25009
+utf8	cls-high-range	short	plain	0	635.4	5.85	628.0	638.8	634.6	5.42	631.1	643.8	1.001	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	25009	25009
+utf8	cls-lead-pair	large	plain	0	319155.5	671.59	316828.1	320520.6	317046.7	1328.05	315296.2	320515.5	1.007	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22469	22469
+utf8	cls-lead-pair	short	plain	0	480.8	3.27	465.2	489.1	482.5	6.02	474.4	489.1	0.996	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22469	22469
+utf8	cls-mixed	large	plain	0	3464821.6	17530.67	3443651.6	3491293.0	3452406.3	12657.24	3449036.4	3465981.4	1.004	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22857	22857
+utf8	cls-mixed	short	plain	0	657.5	1.76	654.0	667.5	667.2	8.76	657.8	692.5	0.986	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22857	22857
+utf8	cls-neg-allhigh	large	plain	0	1417234.4	4567.15	1405442.4	1419537.7	1416916.9	7902.13	1412279.6	1426894.9	1.000	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22269	22269
+utf8	cls-neg-allhigh	short	plain	0	573.3	4.65	568.1	575.1	572.0	0.18	566.7	576.4	1.002	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	22269	22269
+utf8	cls-neg-cjk	large	plain	0	1824421.9	18461.79	1811893.7	1833851.9	1811498.7	859.48	1810541.6	1819151.4	1.007	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	25630	25630
+utf8	cls-neg-cjk	short	plain	0	809.7	4.45	804.0	834.6	814.7	5.42	808.1	819.0	0.994	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	25630	25630
+utf8	cls-neg-single	large	plain	0	6829037.9	31142.37	6806541.3	7254468.2	6820053.2	10174.52	6819160.7	6856278.7	1.001	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	24479	24479
+utf8	cls-neg-single	short	plain	0	645.3	7.51	638.3	647.1	646.8	2.23	643.0	650.6	0.998	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	24479	24479
+utf8	cls-posix-alpha	large	plain	0	1894999.1	2642.62	1873129.0	1909501.8	1908573.6	1551.27	1903531.4	1913721.7	0.993	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	25250	25250
+utf8	cls-posix-alpha	short	plain	0	522.0	5.62	518.9	526.3	520.6	2.86	518.2	523.2	1.003	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	25250	25250
+utf8	cls-s-nbsp	large	plain	0	45708.9	164.21	45666.3	45867.3	45053.9	145.44	44825.7	45120.6	1.015	slower<floor	1	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17289	17289
+utf8	cls-s-nbsp	short	plain	0	361.6	2.14	352.5	367.9	367.9	2.17	352.0	373.0	0.983	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17289	17289
+utf8	cls-w-ascii	large	plain	0	1895886.1	16077.24	1876323.7	1917922.2	1896047.4	10996.64	1885936.1	1912101.9	1.000	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	25241	25241
+utf8	cls-w-ascii	short	plain	0	523.7	5.77	519.5	527.0	524.2	4.91	518.5	528.9	0.999	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	25241	25241
+utf8	floor	large	plain	0	11136.1	26.14	11032.9	11183.4	11228.9	85.50	11120.4	11393.0	0.992	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17015	17015
+utf8	floor	short	plain	0	369.3	1.37	349.5	370.8	365.9	8.36	350.8	381.9	1.009	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17015	17015
+utf8	lit-1ch-2b	large	plain	0	81523.5	310.20	81463.0	82203.1	81865.1	1326.06	81787.1	83215.0	0.996	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17141	17141
+utf8	lit-1ch-2b	short	plain	0	434.6	1.72	434.0	440.9	433.6	1.14	428.3	434.1	1.002	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17141	17141
+utf8	lit-1ch-3b	large	plain	0	34051.8	136.52	33945.7	34268.4	34042.3	286.32	33852.6	34231.2	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17357	17357
+utf8	lit-1ch-3b	short	plain	0	404.4	4.17	390.3	409.6	403.6	3.54	403.1	411.0	1.002	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17357	17357
+utf8	lit-1ch-4b	large	plain	0	67003.3	311.84	66718.4	67361.4	67400.5	138.24	67256.8	67701.4	0.994	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17334	17334
+utf8	lit-1ch-4b	short	plain	0	362.5	2.68	357.6	366.9	359.4	3.72	356.8	363.1	1.009	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17334	17334
+utf8	lit-anchored-run	large	plain	0	29.8	3.82	26.3	30.2	30.0	0.88	26.1	30.1	0.992	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	19337	19337
+utf8	lit-anchored-run	short	plain	0	413.4	8.16	381.9	423.4	424.8	50.21	377.7	429.6	0.973	null	0	0			0		dfa/attempt/attempt-start/none	dfa/attempt/attempt-start/none	19337	19337
+utf8	lit-cyr-run	large	plain	0	64940.4	149.36	64787.5	64988.4	65097.2	133.06	64896.0	65143.3	0.998	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18566	18566
+utf8	lit-cyr-run	short	plain	0	321.0	3.56	316.6	334.3	321.3	4.19	317.1	321.6	0.999	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18566	18566
+utf8	lit-mixed-ascii	large	plain	0	25473.0	100.36	25427.1	25578.5	25546.1	30.53	25519.4	25739.7	0.997	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	39143	39143
+utf8	lit-mixed-ascii	short	plain	0	288.1	4.65	281.7	288.8	288.1	1.03	284.3	297.4	1.000	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	39143	39143
+utf8	lit-nearmiss-run	large	plain	0	16147.8	257.95	15983.1	16478.3	16472.4	17.81	16444.1	16522.9	0.980	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18244	18244
+utf8	lit-nearmiss-run	short	plain	0	334.0	6.16	318.4	347.7	334.2	0.69	334.0	337.1	0.999	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18244	18244
+utf8	lit-nfc-pair	large	plain	0	73723.1	98.06	73495.5	73970.9	74495.3	63.51	74416.3	74581.0	0.990	faster	0	1			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17588	17588
+utf8	lit-nfc-pair	short	plain	0	351.5	2.17	347.2	353.7	350.6	1.40	349.5	351.9	1.003	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17588	17588
+utf8	lit-offset-at-head	large	plain	0	74363.5	167.55	74224.0	74521.5	74400.9	227.05	74308.7	74862.6	0.999	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17351	17351
+utf8	lit-offset-at-head	short	plain	0	398.3	4.10	390.1	405.9	402.5	7.62	390.1	403.1	0.990	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17351	17351
+utf8	lit-offset-at-tail	large	plain	0	11162.5	83.23	11102.6	11216.6	11143.8	14.68	11085.2	11164.0	1.002	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17349	17349
+utf8	lit-offset-at-tail	short	plain	0	387.3	2.94	359.8	389.6	380.4	0.88	377.0	385.7	1.018	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17349	17349
+utf8	lit-run-3	large	plain	0	16510.5	325.46	16202.7	16556.3	16473.9	86.08	16384.4	16579.4	1.002	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18244	18244
+utf8	lit-run-3	short	plain	0	334.9	0.72	332.2	335.8	333.8	2.54	331.5	336.3	1.003	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	18244	18244
+utf8	lit-sharp-s	large	plain	0	318231.4	541.86	316520.5	318520.3	316628.3	1384.42	315486.1	317578.8	1.005	slower<floor	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17881	17881
+utf8	lit-sharp-s	short	plain	0	328.0	1.58	322.8	328.8	329.8	0.60	328.2	330.4	0.994	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17881	17881
+utf8	prp-cyrillic	large	plain	0	1321388.4	4671.52	1313076.8	1325131.4	1324995.0	3098.06	1316701.8	1356035.9	0.997	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	42508	42508
+utf8	prp-cyrillic	short	plain	0	547.1	3.16	542.8	553.2	535.3	5.79	530.3	547.5	1.022	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	42508	42508
+utf8	prp-greek	large	plain	0	372740.1	3629.77	368113.0	378554.3	369118.5	6048.96	367463.8	378865.3	1.010	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	47449	47449
+utf8	prp-greek	short	plain	0	488.6	1.72	487.2	491.8	485.6	12.41	477.9	505.4	1.006	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	47449	47449
+utf8	prp-greek-sc	large	plain	0	341306.8	519.18	340220.7	341755.4	341617.8	1026.77	340050.2	342607.7	0.999	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	40658	40658
+utf8	prp-greek-sc	short	plain	0	480.0	12.12	464.4	488.4	486.0	3.05	480.1	489.8	0.988	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	40658	40658
+utf8	prp-han	large	plain	0	884381.3	3514.12	882057.9	893458.3	868222.9	357.74	867654.9	868436.5	1.019	slower<floor	1	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	107608	107608
+utf8	prp-han	short	plain	0	566.7	0.93	562.2	568.5	571.6	7.81	555.3	575.8	0.991	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	107608	107608
+utf8	prp-l	large	plain	0	3603537.0	25905.23	3591897.7	3632480.2	3654833.9	3768.42	3645747.4	3669533.7	0.986	faster	0	1			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	817689	817689
+utf8	prp-l	short	plain	0	836.0	1.75	831.5	838.5	829.9	2.32	826.5	841.7	1.007	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	817689	817689
+utf8	prp-l-anchored	large	plain	0	51.2	0.08	51.1	51.4	51.5	0.06	51.4	51.7	0.993	faster	0	1			0		vm/None/None/None	vm/None/None/None	36529	36529
+utf8	prp-l-anchored	short	plain	0	519.7	3.09	513.0	532.1	519.0	3.38	513.7	529.7	1.002	null	0	0			0		vm/None/None/None	vm/None/None/None	36529	36529
+utf8	prp-latin	large	plain	0	2390315.0	13982.17	2385684.8	2405272.6	2424039.4	5399.84	2420507.3	2432980.8	0.986	faster	0	1			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	111146	111146
+utf8	prp-latin	short	plain	0	628.2	3.97	624.1	636.0	627.2	1.47	622.2	638.5	1.002	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	111146	111146
+utf8	prp-lu	large	plain	0	1287311.7	11987.57	1277248.6	1308666.9	1301086.1	4054.23	1284956.0	1319385.2	0.989	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	140501	140501
+utf8	prp-lu	short	plain	0	596.6	8.03	592.8	607.8	596.5	8.79	591.0	601.4	1.000	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	140501	140501
+utf8	prp-n	large	plain	0	557013.9	6820.29	548995.4	593794.1	543219.5	7181.05	538897.6	557242.6	1.025	slower<floor	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	223096	223096
+utf8	prp-n	short	plain	0	519.0	14.07	511.9	543.5	520.5	3.58	512.1	525.4	0.997	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	223096	223096
+utf8	prp-notl	large	plain	0	2694092.2	6467.84	2650911.2	2702963.4	2685649.2	18114.54	2645072.1	2696877.4	1.003	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	856302	856302
+utf8	prp-notl	short	plain	0	614.8	2.01	608.6	618.2	614.0	5.51	605.8	619.2	1.001	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	856302	856302
+utf8	prp-zs	large	plain	0	2278931.0	25995.50	2260485.0	2312983.3	2269859.5	38019.67	2239093.2	2337683.8	1.004	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23868	23868
+utf8	prp-zs	short	plain	0	498.5	6.51	496.1	504.6	497.1	10.12	493.1	504.9	1.003	null	0	0			0		dfa/unanchored/landing/byte-class	dfa/unanchored/landing/byte-class	23868	23868
+utf8	qnt-bounded-4b	large	plain	0	65883.7	256.72	65675.0	66132.4	65673.6	68.90	65536.7	65789.4	1.003	slower<floor	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	26108	26108
+utf8	qnt-bounded-4b	short	plain	0	336.9	3.95	332.0	344.0	331.5	3.72	328.2	336.5	1.016	slower<floor	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	26108	26108
+utf8	qnt-class-run	large	plain	0	1314049.5	2646.63	1305654.8	1315487.1	1319381.8	7864.14	1309983.5	1329153.9	0.996	null	0	0			0		dfa/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class	26470	26470
+utf8	qnt-class-run	short	plain	0	552.1	6.15	544.4	558.7	554.0	3.26	547.8	568.4	0.997	null	0	0			0		dfa/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class	26470	26470
+utf8	qnt-counted-3b	large	plain	0	29482.1	171.11	29356.1	29769.0	29642.9	32.88	29599.9	29663.1	0.995	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	26120	26120
+utf8	qnt-counted-3b	short	plain	0	302.2	10.52	294.1	305.4	305.4	10.56	292.1	312.5	0.990	null	0	0			0		dfa/unanchored/reverse-pass/offset-set	dfa/unanchored/reverse-pass/offset-set	26120	26120
+utf8	qnt-dot-bounded	large	plain	0	3733662.2	25774.86	3714029.6	3755253.1	3714430.4	16559.78	3704467.8	3727006.8	1.005	slower<floor	0	0			0		dfa/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class	45232	45232
+utf8	qnt-dot-bounded	short	plain	0	1324.9	0.42	1321.5	1324.9	1305.7	43.41	1284.0	1388.2	1.015	null	0	0			0		dfa/unanchored/reverse-pass/byte-class	dfa/unanchored/reverse-pass/byte-class	45232	45232
+utf8	qnt-lazy-2b	large	plain	0	82810.3	860.60	81879.7	83145.8	82775.7	91.29	82086.1	83156.3	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17144	17144
+utf8	qnt-lazy-2b	short	plain	0	429.7	1.92	414.1	434.5	429.8	1.36	428.3	433.9	1.000	null	0	0			0		dfa/cover/attempt-start/none	dfa/cover/attempt-start/none	17144	17144
+utf8	qnt-plus-2b	large	plain	0	126167.9	90.32	125860.1	126307.0	126516.7	1157.92	126185.5	127586.6	0.997	null	0	0			0		dfa/unanchored/landing/offset-set	dfa/unanchored/landing/offset-set	21262	21262
+utf8	qnt-plus-2b	short	plain	0	477.5	4.23	469.9	478.4	476.9	3.13	470.2	481.5	1.001	null	0	0			0		dfa/unanchored/landing/offset-set	dfa/unanchored/landing/offset-set	21262	21262

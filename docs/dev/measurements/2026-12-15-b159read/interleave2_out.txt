@@ -1,0 +1,28 @@
+program identity (v3, first 8) per arm
+pattern	A(9d90 nolookdfa)	B(9d90 norevend)	C(6a59 lever norevend)	b156 norevend@8ebbb	b156 twin@8ebbb	12-09 norevend@6a59	12-09 twin@6a59
+end-ab-lb-dollar	d5abc427	45b9c129	4c6704e6	45b9c129	d5abc427	4c6704e6	9f53b32f
+end-ab-nlb-dollar	01ddf8bf	f62ffbc1	1a8f5bc6	f62ffbc1	01ddf8bf	1a8f5bc6	caa1cd24
+end-alt-z-lb	5ce03895	a2bba0e2	e094616b	a2bba0e2	5ce03895	e094616b	8fe4f3f9
+end-empty-alt-dash	86e3f4d5	49106e96	30571561	49106e96	86e3f4d5	30571561	61c625ec
+end-empty-alt-w	68da4d5d	535c2ebe	18626a8a	535c2ebe	68da4d5d	18626a8a	19c3512f
+end-lb-c-z	d4e1fd27	9320cf55	7fc86168	9320cf55	d4e1fd27	7fc86168	832fd39e
+end-nlb-c-z	8b454422	d13c09e0	a437b4a3	d13c09e0	8b454422	a437b4a3	be3799c6
+end-nlb-nl-c-dollar	e51dad1f	2e373bcc	e1d5d75d	2e373bcc	e51dad1f	e1d5d75d	b86da29c
+
+B vs A (norevend vs twin): ratio and row-2 verdict. full-0.2 [visit1 | visit2]; 0.1-subjects [visit2]; b156 (8ebbb, 0.1); 12-09 (6a59, 0.1)
+end-ab-lb-dollar	large	full v1: x0.412 faster	full v2: x0.411 faster	0.1-subj v1: x0.135 faster	0.1-subj v2: x0.134 faster	b156: x0.133 faster	12-09: x0.134 faster	abs twin(0.1,v2) 4483634.36 B 601771.66
+end-ab-lb-dollar	short	full v1: x0.003 faster	full v2: x0.003 faster	0.1-subj v1: x0.002 faster	0.1-subj v2: x0.002 faster	b156: x0.002 faster	12-09: x0.002 faster	abs twin(0.1,v2) 2183012.18 B 5422.16
+end-ab-nlb-dollar	large	full v1: x0.540 faster	full v2: x0.539 faster	0.1-subj v1: x0.300 faster	0.1-subj v2: x0.301 faster	b156: x0.293 faster	12-09: x0.281 faster	abs twin(0.1,v2) 5962939.43 B 1792664.04
+end-ab-nlb-dollar	short	full v1: x0.021 faster	full v2: x0.021 faster	0.1-subj v1: x0.020 faster	0.1-subj v2: x0.020 faster	b156: x0.019 faster	12-09: x0.020 faster	abs twin(0.1,v2) 336020.01 B 6584.88
+end-alt-z-lb	large	full v1: x1.124 SLOWER	full v2: x1.122 SLOWER	0.1-subj v1: x1.092 SLOWER	0.1-subj v2: x1.087 SLOWER	b156: x1.079 SLOWER	12-09: x0.943 faster	abs twin(0.1,v2) 50.80 B 55.23
+end-alt-z-lb	short	full v1: x1.034 slower<floor	full v2: x1.064 SLOWER	0.1-subj v1: x1.024 slower<floor	0.1-subj v2: x1.055 SLOWER	b156: x1.029 slower<floor	12-09: x0.916 faster	abs twin(0.1,v2) 294.70 B 310.77
+end-empty-alt-dash	large	full v1: x0.378 faster	full v2: x0.389 faster	0.1-subj v1: x0.387 faster	0.1-subj v2: x0.399 faster	b156: x0.395 faster	12-09: x0.418 faster	abs twin(0.1,v2) 226.53 B 90.29
+end-empty-alt-dash	short	full v1: x0.330 faster	full v2: x0.345 faster	0.1-subj v1: x0.332 faster	0.1-subj v2: x0.347 faster	b156: x0.348 faster	12-09: x0.365 faster	abs twin(0.1,v2) 1102.84 B 383.08
+end-empty-alt-w	large	full v1: x0.806 faster	full v2: x0.770 faster	0.1-subj v1: x0.771 faster	0.1-subj v2: x0.732 faster	b156: x0.729 faster	12-09: x0.709 faster	abs twin(0.1,v2) 145.88 B 106.78
+end-empty-alt-w	short	full v1: x0.719 faster	full v2: x0.723 faster	0.1-subj v1: x0.718 faster	0.1-subj v2: x0.723 faster	b156: x0.719 faster	12-09: x0.735 faster	abs twin(0.1,v2) 575.23 B 415.63
+end-lb-c-z	large	full v1: x1.183 SLOWER	full v2: x1.180 SLOWER	0.1-subj v1: x1.026 slower<floor	0.1-subj v2: x1.028 slower<floor	b156: x1.004 slower<floor	12-09: x1.850 SLOWER	abs twin(0.1,v2) 331901.40 B 341109.17
+end-lb-c-z	short	full v1: x0.802 faster	full v2: x0.808 faster	0.1-subj v1: x0.797 faster	0.1-subj v2: x0.803 faster	b156: x0.798 faster	12-09: x0.615 faster	abs twin(0.1,v2) 6723.01 B 5398.68
+end-nlb-c-z	large	full v1: x0.078 faster	full v2: x0.076 faster	0.1-subj v1: x0.054 faster	0.1-subj v2: x0.053 faster	b156: x0.054 faster	12-09: x0.066 faster	abs twin(0.1,v2) 12398089.88 B 661569.57
+end-nlb-c-z	short	full v1: x0.107 faster	full v2: x0.106 faster	0.1-subj v1: x0.113 faster	0.1-subj v2: x0.113 faster	b156: x0.112 faster	12-09: x0.148 faster	abs twin(0.1,v2) 64637.16 B 7282.51
+end-nlb-nl-c-dollar	large	full v1: x0.050 faster	full v2: x0.051 faster	0.1-subj v1: x0.029 faster	0.1-subj v2: x0.029 faster	b156: x0.029 faster	12-09: x0.029 faster	abs twin(0.1,v2) 12396579.49 B 362784.16
+end-nlb-nl-c-dollar	short	full v1: x0.059 faster	full v2: x0.059 faster	0.1-subj v1: x0.063 faster	0.1-subj v2: x0.063 faster	b156: x0.063 faster	12-09: x0.063 faster	abs twin(0.1,v2) 68219.53 B 4299.96

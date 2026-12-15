@@ -1,0 +1,87 @@
+('A', 1) ('lookflip@0.2__pcrec_9d90cb691_auto-caps-simdna_nolonglookarounddfa__ryzen7700x__20261215T011020Z', 'measured', 'agree', 'loaded', 1.7, 2.03, '2026-12-15T01:10:15Z', '2026-12-15T01:30:04Z')
+('A', 2) ('lookflip@0.2__pcrec_9d90cb691_auto-caps-simdna_nolonglookarounddfa__ryzen7700x__20261215T023927Z', 'measured', 'agree', 'loaded', 1.43, 2.43, '2026-12-15T02:39:22Z', '2026-12-15T02:59:29Z')
+('B', 1) ('lookflip@0.2__pcrec_9d90cb691_auto-caps-simdna_norevend__ryzen7700x__20261215T013309Z', 'measured', 'agree', 'loaded', 1.35, 2.4, '2026-12-15T01:33:04Z', '2026-12-15T01:48:19Z')
+('B', 2) ('lookflip@0.2__pcrec_9d90cb691_auto-caps-simdna_norevend__ryzen7700x__20261215T022247Z', 'measured', 'agree', 'loaded', 1.79, 2.17, '2026-12-15T02:22:42Z', '2026-12-15T02:38:06Z')
+('C', 1) ('lookflip@0.2__pcrec_6a59f8296_auto-caps-simdna_norevend-harness-product__ryzen7700x__20261215T014939Z', 'measured', 'agree', 'loaded', 1.51, 2.23, '2026-12-15T01:49:34Z', '2026-12-15T02:04:41Z')
+('C', 2) ('lookflip@0.2__pcrec_6a59f8296_auto-caps-simdna_norevend-harness-product__ryzen7700x__20261215T020601Z', 'measured', 'agree', 'loaded', 1.96, 2.57, '2026-12-15T02:05:56Z', '2026-12-15T02:21:26Z')
+
+=== end-alt-z-lb
+A program [('vm', 'rev-end', 'reverse-pass', 'none', '5ce03895', 27915), ('vm', 'rev-end', 'reverse-pass', 'none', '5ce03895', 27915)]
+B program [('dfa', 'unanchored', 'end-minus-width', 'byte-class-bounded', 'a2bba0e2', 24741), ('dfa', 'unanchored', 'end-minus-width', 'byte-class-bounded', 'a2bba0e2', 24741)]
+C program [('dfa', 'unanchored', 'end-minus-width', 'byte-class-bounded', 'e094616b', 23794), ('dfa', 'unanchored', 'end-minus-width', 'byte-class-bounded', 'e094616b', 23794)]
+-- large: per arm/visit  median [IQR] (min..max)  ns per set
+   A1  77.46 [0.20] (77.27..77.72)   trials [77.72, 77.54, 77.46, 77.34, 77.27]
+   A2  78.04 [0.56] (77.06..78.14)   trials [77.57, 77.06, 78.14, 78.14, 78.04]
+   B1  87.08 [0.52] (86.76..88.12)   trials [88.12, 87.37, 87.08, 86.85, 86.76]
+   B2  87.58 [0.28] (86.83..88.81)   trials [87.58, 87.82, 87.54, 88.81, 86.83]
+   C1  75.63 [0.85] (75.38..78.94)   trials [76.35, 78.94, 75.63, 75.38, 75.5]
+   C2  74.90 [0.72] (73.63..77.02)   trials [74.9, 73.63, 75.27, 77.02, 74.55]
+   drift A: v2/v1 = x1.0075   visits overlap  pooled(geomean) 77.750
+   drift B: v2/v1 = x1.0057   visits overlap  pooled(geomean) 87.329
+   drift C: v2/v1 = x0.9903   visits overlap  pooled(geomean) 75.262
+   B/A: visit1 x1.1242  visit2 x1.1222  palindrome-pooled x1.1232
+   C/A: visit1 x0.9763  visit2 x0.9597  palindrome-pooled x0.9680
+   B/C: visit1 x1.1514  visit2 x1.1693  palindrome-pooled x1.1603
+-- short: per arm/visit  median [IQR] (min..max)  ns per set
+   A1  338.03 [4.99] (331.97..342.45)   trials [338.03, 342.45, 335.13, 331.97, 340.11]
+   A2  333.71 [9.97] (331.24..341.90)   trials [333.71, 341.9, 341.29, 331.24, 331.32]
+   B1  349.54 [2.04] (342.66..352.25)   trials [350.94, 349.54, 348.9, 342.66, 352.25]
+   B2  355.08 [0.36] (354.87..355.30)   trials [355.08, 355.24, 354.87, 355.3, 354.88]
+   C1  307.42 [0.49] (307.19..320.33)   trials [307.42, 307.19, 307.77, 307.29, 320.33]
+   C2  308.94 [1.06] (307.32..310.84)   trials [310.84, 307.32, 308.94, 309.88, 308.82]
+   drift A: v2/v1 = x0.9872   visits overlap  pooled(geomean) 335.863
+   drift B: v2/v1 = x1.0158   visits DISJOINT  pooled(geomean) 352.300
+   drift C: v2/v1 = x1.0049   visits overlap  pooled(geomean) 308.182
+   B/A: visit1 x1.0341  visit2 x1.0640  palindrome-pooled x1.0489
+   C/A: visit1 x0.9095  visit2 x0.9258  palindrome-pooled x0.9176
+   B/C: visit1 x1.1370  visit2 x1.1493  palindrome-pooled x1.1432
+
+=== floor
+A program [('dfa', 'cover', 'attempt-start', 'none', '45f8674d', 15646), ('dfa', 'cover', 'attempt-start', 'none', '45f8674d', 15646)]
+B program [('dfa', 'cover', 'attempt-start', 'none', '45f8674d', 15646), ('dfa', 'cover', 'attempt-start', 'none', '45f8674d', 15646)]
+C program [('dfa', 'cover', 'attempt-start', 'none', '61d4aca2', 15646), ('dfa', 'cover', 'attempt-start', 'none', '61d4aca2', 15646)]
+-- large: per arm/visit  median [IQR] (min..max)  ns per set
+   A1  64455.91 [63.59] (63843.84..64559.93)   trials [63843.84, 64455.91, 64474.37, 64559.93, 64410.78]
+   A2  64092.25 [439.73] (64037.39..64570.20)   trials [64506.48, 64570.2, 64092.25, 64037.39, 64066.74]
+   B1  65100.87 [291.90] (64795.88..65648.57)   trials [65111.65, 65648.57, 65100.87, 64819.75, 64795.88]
+   B2  65527.04 [711.11] (64969.96..65896.95)   trials [64969.96, 65527.04, 65022.82, 65733.93, 65896.95]
+   C1  64700.44 [316.50] (64462.30..64876.87)   trials [64827.34, 64510.84, 64876.87, 64462.3, 64700.44]
+   C2  65365.83 [143.34] (65198.01..65574.72)   trials [65198.01, 65574.72, 65365.83, 65478.47, 65335.13]
+   drift A: v2/v1 = x0.9944   visits overlap  pooled(geomean) 64273.823
+   drift B: v2/v1 = x1.0065   visits overlap  pooled(geomean) 65313.609
+   drift C: v2/v1 = x1.0103   visits DISJOINT  pooled(geomean) 65032.282
+   B/A: visit1 x1.0100  visit2 x1.0224  palindrome-pooled x1.0162
+   C/A: visit1 x1.0038  visit2 x1.0199  palindrome-pooled x1.0118
+   B/C: visit1 x1.0062  visit2 x1.0025  palindrome-pooled x1.0043
+-- short: per arm/visit  median [IQR] (min..max)  ns per set
+   A1  272.67 [0.92] (272.29..274.15)   trials [272.48, 272.29, 272.67, 274.15, 273.39]
+   A2  272.60 [1.66] (271.99..274.84)   trials [272.6, 273.71, 274.84, 272.05, 271.99]
+   B1  272.18 [0.09] (270.76..276.80)   trials [272.18, 272.25, 272.16, 270.76, 276.8]
+   B2  276.27 [2.66] (274.14..276.99)   trials [276.27, 274.25, 274.14, 276.9, 276.99]
+   C1  263.78 [0.58] (259.94..266.22)   trials [259.94, 263.6, 264.18, 263.78, 266.22]
+   C2  265.51 [2.77] (264.77..269.03)   trials [264.77, 265.51, 268.08, 269.03, 265.31]
+   drift A: v2/v1 = x0.9997   visits overlap  pooled(geomean) 272.636
+   drift B: v2/v1 = x1.0150   visits overlap  pooled(geomean) 274.215
+   drift C: v2/v1 = x1.0065   visits overlap  pooled(geomean) 264.645
+   B/A: visit1 x0.9982  visit2 x1.0134  palindrome-pooled x1.0058
+   C/A: visit1 x0.9674  visit2 x0.9740  palindrome-pooled x0.9707
+   B/C: visit1 x1.0318  visit2 x1.0405  palindrome-pooled x1.0362
+
+=== all end-* (and floor): B/A and C/A pooled ratio by regime
+end-ab-lb-dollar large: B/A x0.412 (v1 x0.412 v2 x0.411)  C/A x0.405  B/C x1.016 | short: B/A x0.003 (v1 x0.003 v2 x0.003)  C/A x0.003  B/C x0.997
+end-ab-nlb-dollar large: B/A x0.540 (v1 x0.540 v2 x0.539)  C/A x0.520  B/C x1.038 | short: B/A x0.021 (v1 x0.021 v2 x0.021)  C/A x0.021  B/C x1.009
+end-alt-z-lb large: B/A x1.123 (v1 x1.124 v2 x1.122)  C/A x0.968  B/C x1.160 | short: B/A x1.049 (v1 x1.034 v2 x1.064)  C/A x0.918  B/C x1.143
+end-empty-alt-dash large: B/A x0.383 (v1 x0.378 v2 x0.389)  C/A x0.375  B/C x1.022 | short: B/A x0.338 (v1 x0.330 v2 x0.345)  C/A x0.338  B/C x0.998
+end-empty-alt-w large: B/A x0.788 (v1 x0.806 v2 x0.770)  C/A x0.766  B/C x1.028 | short: B/A x0.721 (v1 x0.719 v2 x0.723)  C/A x0.719  B/C x1.003
+end-lb-c-z large: B/A x1.182 (v1 x1.183 v2 x1.180)  C/A x1.295  B/C x0.912 | short: B/A x0.805 (v1 x0.802 v2 x0.808)  C/A x0.635  B/C x1.268
+end-nlb-c-z large: B/A x0.077 (v1 x0.078 v2 x0.076)  C/A x0.096  B/C x0.803 | short: B/A x0.106 (v1 x0.107 v2 x0.106)  C/A x0.142  B/C x0.752
+end-nlb-nl-c-dollar large: B/A x0.050 (v1 x0.050 v2 x0.051)  C/A x0.051  B/C x0.992 | short: B/A x0.059 (v1 x0.059 v2 x0.059)  C/A x0.059  B/C x0.999
+floor large: B/A x1.016 (v1 x1.010 v2 x1.022)  C/A x1.012  B/C x1.004 | short: B/A x1.006 (v1 x0.998 v2 x1.013)  C/A x0.971  B/C x1.036
+
+=== per-arm visit drift over ALL cells (v2/v1; same artifact both visits, so any departure from 1 is drift)
+A large n 19 geomean x1.0051 median x0.9997 p5 x0.961 p95 x1.107
+A short n 20 geomean x0.9947 median x0.9949 p5 x0.980 p95 x1.017
+B large n 19 geomean x0.9979 median x0.9990 p5 x0.950 p95 x1.015
+B short n 20 geomean x1.0002 median x1.0001 p5 x0.985 p95 x1.016
+C large n 19 geomean x1.0029 median x1.0026 p5 x0.987 p95 x1.027
+C short n 20 geomean x1.0017 median x1.0005 p5 x0.990 p95 x1.024
