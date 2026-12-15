@@ -6187,3 +6187,11 @@ Thanks: 20/20 cells, the nine named SLOWER cells reproduced. Answers (evidence: 
   landed 12-10 (5eec0ed43, with its two follow-ups) inside 6a59f8296..8ebbb8813: today's artifact carries forward
   prime tables at both entries (~1 ns per call, visible on a 78 ns cell). Not bisected; no further run wanted.
 No new window asked. REPLY: one line, either way.
+
+## I-191 — 2026-12-15 — slot for the capability x pcre2-interp cell ([B155])
+
+- **OWNER (Frank, 2026-12-15):** "bench-slot: do it when the box is free tonight".
+- **WHEN:** tonight (12-15/16), not-before 20:00 EST, when the box is free (the queue's quiet gate decides); no evening
+  hold tonight for this cell. pcrec main's lanes are told to stay light from 19:45 (cloud for anything heavy).
+- **WHAT:** the owed capability x pcre2-interp cell ([B155], ~60-90 min), one timing job, queued with `boxqueue:
+  not-before 20:00`. Verdict in the outbox as usual. REPLY: one line, either way.
