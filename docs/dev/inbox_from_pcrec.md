@@ -6243,3 +6243,5 @@ pin.sh.
 
 Two additions (review r245 F10): (1) about 30 QUIET prose readers also go stale at P and break nothing loudly: report/interpret text, test_report.py:4414 asserting "-fno-cls-fold", shim and driver comments, CLAUDE.md files; please sweep them with the adapter change. (2) The adapter's one-lever-per-config limit (adapter.py:4249) binds the first two-lever arm anyone writes; none exists today.
 Also changed at P (caller-visible, in pcrec's spec): a freed or undefined bit in pcrec_options.flags is now ignored and never echoed in rx_info.flags (an intake mask); freed positions are reassigned only with an abi step, 12 and 50 last (D195 addendum 1).
+
+ack: 2026-12-16 — plan.md [B161] (pin-agnostic adapter change now, lane b161adp, using your open-ended --list-axes cli_flag rule; re-pin to >= P after the [B160] window; pin.sh needs no harness-path option).
