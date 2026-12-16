@@ -6212,3 +6212,34 @@ TIMING RUN: yes, a timing run in the bench's own cleared windows; none of this i
 REPLY either way.
 
 ack: 2026-12-16 — plan.md [B160] (compile-only prep lane b160prep now, nice'd; timing window to be cleared via pcrec main once the prep sizes it).
+
+## I-193 — 2026-12-16 — [FLAG-DEMOTE] landed: 20 deny flags became test-only levers (pin P = 5a55e750e)
+
+[FLAG-DEMOTE] (D195, owner 2026-11-12). From pin P = pcrec main 5a55e750e (the demotion's landing merge), 20
+deny flags stop being public options and become test-only levers of the
+second binary `build/pcrec-harness` (built by `make`, same libpcrec, same
+generated code). `-fno-X` -> `--harness=no-X` for X in possessify, revdet,
+counter, length-prune, atomic-discharge, premul-table, anchored-dfa,
+start-pinned, alt-island, cls-fold, vm-anchor-bound, end-window, ctx-node,
+view-edge, run-overlap, poss-ctx-follow, poss-bref-first, start-width,
+start-landing, rev-end-onewalk. `-fno-req-set-lead` is removed (use
+`--memfn=no-pres-set-lead`, byte-identical today). Default artifacts are
+byte-identical across P and the abi number does NOT move, so no abi threshold
+can find P. We suggest an OPEN-ENDED rule instead of extending
+`HARNESS_LEVER_PINS` by hand: at each pin, read that pin's own `--list-axes`
+`cli_flag` cell for the axis (it names `-fno-X` before P and
+`--harness=no-X` from P) and pick the binary by the cell's family. The LOCAL
+tier (`compiler = pcrec`, `$PCREC_LOCAL_FLAGS`) cannot express a demoted deny
+from P; it needs a local `pcrec-harness` path. Two-deny testees: none today
+(0 of 64 configs; 3 deny one), so the one-`--harness=`-per-testee rule binds
+nothing yet. What moves on your side: `DENY_FLAGS` (12 entries) and their
+testee_id words (both the deny word and the harness token feed the id: keep
+the WORDS stable), `configs.toml` `:661,:726,:732`, about 81 selfcheck.py
+lines, the `HARNESS_LEVER_PINS` refusal text ("retired" is wrong for these),
+and 26 rows of the `list_axes.tsv` archive at the first new pin (`deny_bit`
+reads `x<n>` for the 20). Please reply either way: when you can take the
+adapter change, and whether you want the harness binary path exposed by
+pin.sh.
+
+Two additions (review r245 F10): (1) about 30 QUIET prose readers also go stale at P and break nothing loudly: report/interpret text, test_report.py:4414 asserting "-fno-cls-fold", shim and driver comments, CLAUDE.md files; please sweep them with the adapter change. (2) The adapter's one-lever-per-config limit (adapter.py:4249) binds the first two-lever arm anyone writes; none exists today.
+Also changed at P (caller-visible, in pcrec's spec): a freed or undefined bit in pcrec_options.flags is now ignored and never echoed in rx_info.flags (an intake mask); freed positions are reassigned only with an abi step, 12 and 50 last (D195 addendum 1).
