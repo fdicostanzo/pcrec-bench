@@ -2,7 +2,7 @@
 report:          reports/2026-10-26-capability-0.2-ryzen7700x-rebaseline-6b2dbd3e.tsv
 report_sha256:   830aadfcde3d40d6548b16f46bcd423864fc87894ec4d16c5e64d5129a8d0283
 index:           store/index.tsv
-index_sha256:    8a263b6540906bd7ba4fdf1b8843447b1584ef604572f6cc3215bcb9631ebf4a
+index_sha256:    905d7b736ed261561715ddac252d0c5b7b107d18b41407ff7206b42ece7fa649
 predictions:     (none)
 predictions_sha256:(none)
 subject_grain:   reports/2026-10-26-capability-0.2-ryzen7700x-rebaseline-6b2dbd3e.subject-grain.tsv

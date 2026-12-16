@@ -2,7 +2,7 @@
 report:          reports/2026-11-24-email-specimen-0.2-ryzen7700x-d6c5e71a5.tsv
 report_sha256:   d56100a5734f0a772ca3652b665f9fc59f81de4690bb9878da77b7a246926cab
 index:           store/index.tsv
-index_sha256:    8a263b6540906bd7ba4fdf1b8843447b1584ef604572f6cc3215bcb9631ebf4a
+index_sha256:    905d7b736ed261561715ddac252d0c5b7b107d18b41407ff7206b42ece7fa649
 predictions:     (none)
 predictions_sha256:(none)
 subject_grain:   reports/2026-11-24-email-specimen-0.2-ryzen7700x-d6c5e71a5.subject-grain.tsv

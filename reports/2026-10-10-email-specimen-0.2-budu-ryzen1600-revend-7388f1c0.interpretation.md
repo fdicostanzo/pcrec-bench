@@ -2,7 +2,7 @@
 report:          reports/2026-10-10-email-specimen-0.2-budu-ryzen1600-revend-7388f1c0.tsv
 report_sha256:   5399dce853c948e5b5f38c4bd360db4fc254b2bf49afeb9fa83fe695758b4dbb
 index:           store/index.tsv
-index_sha256:    8a263b6540906bd7ba4fdf1b8843447b1584ef604572f6cc3215bcb9631ebf4a
+index_sha256:    905d7b736ed261561715ddac252d0c5b7b107d18b41407ff7206b42ece7fa649
 predictions:     (none)
 predictions_sha256:(none)
 subject_grain:   reports/2026-10-10-email-specimen-0.2-budu-ryzen1600-revend-7388f1c0.subject-grain.tsv

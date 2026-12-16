@@ -2,7 +2,7 @@
 report:          reports/2026-11-02-capability-0.4-ryzen7700x-first-cb32eda28.tsv
 report_sha256:   be0d93d9f63016ca9b2c6dee00d0f617e3c8c30928cae1f3ee88761164ea8318
 index:           store/index.tsv
-index_sha256:    8a263b6540906bd7ba4fdf1b8843447b1584ef604572f6cc3215bcb9631ebf4a
+index_sha256:    905d7b736ed261561715ddac252d0c5b7b107d18b41407ff7206b42ece7fa649
 predictions:     (none)
 predictions_sha256:(none)
 subject_grain:   reports/2026-11-02-capability-0.4-ryzen7700x-first-cb32eda28.subject-grain.tsv

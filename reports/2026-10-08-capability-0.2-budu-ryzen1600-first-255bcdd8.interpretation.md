@@ -2,7 +2,7 @@
 report:          reports/2026-10-08-capability-0.2-budu-ryzen1600-first-255bcdd8.tsv
 report_sha256:   ddfad0d4711cacdb0d178521481a39de928b46c58c4501ed9f957b9f5ae4c3f4
 index:           store/index.tsv
-index_sha256:    8a263b6540906bd7ba4fdf1b8843447b1584ef604572f6cc3215bcb9631ebf4a
+index_sha256:    905d7b736ed261561715ddac252d0c5b7b107d18b41407ff7206b42ece7fa649
 predictions:     (none)
 predictions_sha256:(none)
 subject_grain:   reports/2026-10-08-capability-0.2-budu-ryzen1600-first-255bcdd8.subject-grain.tsv
