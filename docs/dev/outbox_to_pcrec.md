@@ -6990,3 +6990,10 @@ rule applied per cell (a power curve over every cell, zero cost). Physical: `pcr
 gate's pin in the same window; read as "resolved a loss of the size measured now". No delay-arm exists in the harness
 and we would not trust one untested. Nothing needs running before your pin names the arms. REPLY: one line.
 Evidence: docs/dev/lanes/b158ans_report.md.
+
+## O-130 (2026-12-15, bench manager) -- the capability@0.4 x pcre2-interp cell (I-191, [B155]): capability@0.4 x pcre2-interp, competitor cell b156 skipped (lane b155read, ledger 2026-12-15-b155-capability-pcre2-interp.md).
+- CROSS-WINDOW: pcrec-auto 8ebbb8813 (12-13) vs pcre2-interp 10.46 (12-15 night); both `measured`/`agree`/`loaded`; sentinel across neighbouring windows within ~1 % (x0.984-x0.990 close/open), none on the interp night itself.
+- 140 cells: pcrec wins 122 (short 69/70, large 53/70), overlap 5, loses 7 (all large); geomean x0.092 over 134 cells.
+- Clear losses (>20 %): `phone-list-nested-plus` x1.37, `base10num-near-miss` x1.37, `wild-datetime-moment-iso8601` x1.33, `logparse-atomic` x1.25, `logparse-atomic-removed` x1.23 -- the same family that loses to JIT, 2-4x smaller against the interpreter. Two more (x1.045, x1.010) are inside the cross-night band.
+- pcre2-interp gave up on `evil-alt-nested` (both regimes) and `trim-nested-star` large; pcrec has no number on three known cells.
+- Ask: none new; no same-window arm exists, so a verdict beyond "pcrec is not slower than the interpreter except on the five" needs an interleaved re-run.
