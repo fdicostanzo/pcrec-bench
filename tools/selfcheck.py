@@ -10612,6 +10612,15 @@ def check_encoding_axis():
                                      "config_extra %r (want %r)"
                                      % (tid, cfg.get("compiler"),
                                         cfg.get("compiler_extra"), live, want))
+            elif cfg.get("analysis"):
+                # [B160]: a committed-table utf8 config composes `utf8` then
+                # `an-<name>` (the analysis part) onto the frozen four parts.
+                want = mod.compose_config_extra(frozen, "utf8",
+                                                None, "an-" + cfg["analysis"])
+                want = "utf8-an-" + cfg["analysis"] if not frozen else want
+                if cfg.get("encoding_extra") != "utf8" or live != want:
+                    offenders.append("%s: config_extra %r (want %r)"
+                                     % (tid, live, want))
             elif tid in _B77U2_NEW or cfg.get("encoding_extra") == "utf8":
                 want = mod.compose_config_extra(frozen, "utf8")
                 if cfg.get("encoding_extra") != "utf8" or live != want:
