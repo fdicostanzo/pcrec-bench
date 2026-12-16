@@ -1199,6 +1199,25 @@ for _utf8_id in (
     "pcrec-auto-utf8-noreqhandoff",
     # [B159]: the deny twin's -utf8 sibling (bench/utf8's lookbehind movers).
     "pcrec-auto-nolookdfa-utf8",
+    # [B160]: the 18 analysis-table utf8 siblings (inbox I-192).
+    "pcrec-auto-utf8-u8g2s2",
+    "pcrec-auto-utf8-u8g2s10",
+    "pcrec-auto-utf8-u8g2s30",
+    "pcrec-auto-utf8-u8g2s50",
+    "pcrec-auto-utf8-u8t1s10",
+    "pcrec-auto-utf8-u8t0",
+    "pcrec-nocaps-utf8-u8g2s2",
+    "pcrec-nocaps-utf8-u8g2s10",
+    "pcrec-nocaps-utf8-u8g2s30",
+    "pcrec-nocaps-utf8-u8g2s50",
+    "pcrec-nocaps-utf8-u8t1s10",
+    "pcrec-nocaps-utf8-u8t0",
+    "pcrec-vm-utf8-u8g2s2",
+    "pcrec-vm-utf8-u8g2s10",
+    "pcrec-vm-utf8-u8g2s30",
+    "pcrec-vm-utf8-u8g2s50",
+    "pcrec-vm-utf8-u8t1s10",
+    "pcrec-vm-utf8-u8t0",
 ):
     EXCLUDED_TESTEES[_utf8_id] = _UTF8_SIBLING_REASON
 del _utf8_id

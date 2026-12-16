@@ -4144,6 +4144,104 @@ def effective_analysis(testee_id, flags):
 
 
 # ---------------------------------------------------------------------------
+# [B160] THE COMMITTED ANALYSIS-TABLE AXIS -- a per-config `analysis = "NAME"`
+# (inbox I-192, [UTF8-RATE]; pcrec docs/dev/lanes/u8bench_report.md).
+#
+# pcrec's `--analysis NAME` ([B115]) already enters the testee_id as
+# `an-NAME` (`effective_analysis`) when a config spells the flag. What it
+# cannot do is NAME WHERE THE BUNDLE LIVES: `-I DIR` is not an identity
+# (findings.md 6), and a path in `cfg["flags"]` would leak this checkout's
+# location into `build_flags`. So the axis is a config KEY:
+#
+#   analysis = "u8g2s30"     OPTIONAL, `-e utf8` configs ONLY.
+#
+# PRESENT: `--analysis NAME` is appended to the effective flags (so the id's
+# `an-NAME` token, `build_flags` and the stamp all follow the ONE existing
+# path) and `-I <testees/pcrec/analyses>` rides as a FIXED PROTOCOL TOKEN on
+# the phase-1 exec (the `-fcomments` shape: never in `cfg["flags"]`). The
+# tables are read from the COMMITTED COPY in testees/pcrec/analyses/
+# (MANIFEST.tsv: sha256 of each file, the stamp digest, the pcrec source path
+# and commit), verified byte-exact before every use -- never from ~/pcrec.
+# ABSENT: today's behaviour byte for byte. On a `-e byte` config the key is
+# REFUSED BY NAME (pcrec itself would read the default there, so a record
+# would carry a table name that did nothing).
+ANALYSES_DIR = os.path.join(HERE, "analyses")
+
+
+def analyses_manifest(path=None):
+    """-> {name: {sha256, bytes, stamp_digest, source, source_commit}}."""
+    path = path or os.path.join(ANALYSES_DIR, "MANIFEST.tsv")
+    rows = {}
+    with open(path, "r", encoding="utf-8") as f:
+        head = f.readline().rstrip("\n").split("\t")
+        for line in f:
+            if line.strip():
+                r = dict(zip(head, line.rstrip("\n").split("\t")))
+                rows[r["name"]] = r
+    return rows
+
+
+def verify_analysis(testee_id, name, directory=None):
+    """The committed table `name` is in the manifest and its file's sha256
+    and size match it; -> the manifest row. Refuses BY NAME otherwise."""
+    import hashlib
+    directory = directory or ANALYSES_DIR
+    man = analyses_manifest(os.path.join(directory, "MANIFEST.tsv"))
+    row = man.get(name)
+    if row is None:
+        raise _ad.AdapterError(
+            "%s: analysis %r is not a committed table (testees/pcrec/"
+            "analyses/MANIFEST.tsv names: %s)"
+            % (testee_id, name, ", ".join(sorted(man))))
+    p = os.path.join(directory, name + ".rxt")
+    try:
+        with open(p, "rb") as f:
+            data = f.read()
+    except OSError as e:
+        raise _ad.AdapterError("%s: committed table %s unreadable: %s"
+                               % (testee_id, p, e))
+    if hashlib.sha256(data).hexdigest() != row["sha256"] \
+            or len(data) != int(row["bytes"]):
+        raise _ad.AdapterError(
+            "%s: committed table %s does not match MANIFEST.tsv's sha256 "
+            "(the copy was edited; re-copy from pcrec %s)"
+            % (testee_id, p, row["source_commit"]))
+    return row
+
+
+def analysis_dir_args(cfg):
+    """The fixed protocol token `-I <committed dir>` for a config that
+    declares `analysis` ([B160]); [] otherwise (argv byte for byte)."""
+    return ["-I", ANALYSES_DIR] if cfg.get("analysis_table") else []
+
+
+def config_analysis(testee_id, cfg, flags):
+    """-> (flags_with_analysis, name_or_None) for a config's `analysis` key
+    ([B160]). Refused BY NAME: a non-utf8 config, a config that ALSO spells
+    `--analysis`/`-I` itself, a name outside the committed manifest."""
+    name = cfg.get("analysis")
+    if not name:
+        return flags, None
+    if not isinstance(name, str) or not ANALYSIS_NAME_RE.match(name):
+        raise _ad.AdapterError("%s: analysis = %r is not a legal bundle name"
+                               % (testee_id, name))
+    if effective_encoding(testee_id, flags)[0] != "utf8":
+        raise _ad.AdapterError(
+            "%s: analysis = %r on a `-e byte` config -- REFUSED: pcrec reads "
+            "its default table for a byte compile of any bundle name, so "
+            "the record would name a table that did nothing ([B160], "
+            "inbox I-192)" % (testee_id, name))
+    for f in flags:
+        if f in ("--analysis", "-I", "--lib-path") or \
+                f.startswith(("--analysis=", "--lib-path=")):
+            raise _ad.AdapterError(
+                "%s: analysis = %r AND a flag %r -- one spelling only"
+                % (testee_id, name, f))
+    verify_analysis(testee_id, name)
+    return list(flags) + ["--analysis", name], name
+
+
+# ---------------------------------------------------------------------------
 # THE COMPILER-BINARY AXIS -- `compiler` ([B154], inbox I-181; pcrec
 # docs/design/checkers.md "U3: the default flip", "The bench: the mover
 # cells, the twin, the verdict rule").
@@ -4772,6 +4870,9 @@ class Adapter(_ad.Adapter):
                     % (testee_id, mode, ", ".join(ENGINE_MODES)))
             cfg["engine_mode"] = mode
             cfg["captures"] = "off" if "--no-captures" in flags else "on"
+        # [B160]: the committed analysis-table key -> `--analysis NAME` in
+        # the effective flags (the -I dir is a fixed protocol token).
+        flags, cfg["analysis_table"] = config_analysis(testee_id, cfg, flags)
         cap_flags, cfg["cap_extra"] = effective_caps(testee_id, cfg, flags)
         cfg["flags"] = flags + cap_flags
         cfg["cc"], cfg["cc_extra"] = effective_cc(testee_id, cfg)
@@ -5287,9 +5388,11 @@ class Adapter(_ad.Adapter):
                         "%s: callout_spelling = \"inline\" needs the code "
                         "grant in the config's flags" % testee_id)
                 argv = ([pcrec, "-p", "rx", EMIT_COMMENTS_FLAG, WARN_PROBE_FLAG]
+                        + analysis_dir_args(cfg)
                         + list(cfg.get("flags", [])) + ["-o", art_c] + tail)
             else:
                 argv = ([pcrec, "-p", "rx", EMIT_COMMENTS_FLAG, WARN_PROBE_FLAG]
+                        + analysis_dir_args(cfg)
                         + list(cfg.get("flags", []))
                         + ["-o", art_c, "--pattern"] + [bytes(pattern)])
             t0 = time.monotonic()
