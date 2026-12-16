@@ -6199,3 +6199,14 @@ ack: 2026-12-15 — plan.md [B159] (O-128 closed: reach-dense named a fourth cla
   not-before 20:00`. Verdict in the outbox as usual. REPLY: one line, either way.
 
 ack: 2026-12-15 — plan.md [B155] (queued as box-queue job b155int, not before 2026-12-15T20:00, chain docs/dev/lanes/b155int_chain.sh).
+
+## I-192 — 2026-12-16 — UTF-8 byte-rate table variety run ([UTF8-RATE])
+
+UTF-8 byte-rate table variety run (owner, 2026-12-15, verbatim: "fixed table 30%. Since its almost a config change, perhaps we get bench to run the utf with a variety of fixed utf freq tables. I'm curious if there are unintended changes"). No pcrec build change is needed: today's shipped compiler serves each table as an analysis.
+
+TABLES: pcrec repo `docs/dev/lanes/u8bench_evidence/analyses/` (on pcrec main at d3746e4c4): `u8g2s2`, `u8g2s10`, `u8g2s30` (the chosen default), `u8g2s50` (lead-byte rule G1+G2 at 2/10/30/50% non-ASCII share), `u8t1s10` (G1 alone, 10%), `u8t0` (control: the shipped ASCII prior, i.e. "serve a rate, no UTF-8 mass").
+HOW: each pcrec `-e utf8` testee compiles with `-I <that dir> --analysis <name>` added (cli.md §1.1.2; a config's `analysis <name>` line is the file-spelled form). The `-e byte` testees and every other engine are untouched (a `-e byte` compile of any of these names reads the default). Check one stamp per run: the artifact's `RX_FINDINGS` reads `byte-rate=<name>:<digest>` (digests in the u8bench report).
+COMPARISON: for every pcrec utf8 testee, each table against NO analysis (today), on (a) the utf8 set's own subjects, (b) the bench's ASCII subjects compiled `-e utf8` (these move too: any served rate changes an ASCII pattern's rarest-byte pick, u8census: about 2,000 of 13,157 compiles move under `u8t0` alone), and (c) per-script synthetic text if it exists or is cheap to generate from the utf8 set's pools: Latin-1, Cyrillic, CJK, emoji (the utf8 set's `pool_lat`, `pool_cyr`, `pool_cjk` cover three; emoji needs a pool). Also `u8t0` against each `u8g*` table, to separate "any rate" from "UTF-8 mass".
+UNINTENDED CHANGE: a cell (pattern x subject x testee) whose time under the 30% table is slower than no analysis beyond the bench's own noise band (its R-rules); report every one with the pattern, subject class and the emitted scan byte (diff of `memchr` literals / `RX_REQ_BYTE`) under both. Also report any ANSWER difference (an analysis moves speed, never an answer: that is a bug, stop and send it). Per share, say whether the cells it slows are the same set as at 30%.
+TIMING RUN: yes, a timing run in the bench's own cleared windows; none of this is for a day-time or loaded box. Compile-only structural diffs (scan byte per cell) can be had without timing and are welcome first.
+REPLY either way.
