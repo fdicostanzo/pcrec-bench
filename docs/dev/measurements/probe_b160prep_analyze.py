@@ -10,13 +10,13 @@ A CELL is (set, pattern, form, config). Against a reference arm REF, a cell with
                   vm_prefilter, vm_start_scan) or the memchr literal set differs
   prog-beyond     `resid` differs: the program text differs BEYOND the scan literals/stamps
   other-moved     `other` differs: some non-scan, non-findings stamp differs (size/machine stamps)
-  byte-only       a scan-mover whose resid AND other are identical, route identical, and whose scan-STRUCTURE stamps
-                  (req_why, req_handoff presence, dfa_prefilter kind, vm_prefilter, vm_start_scan) are identical:
-                  ONLY a byte/literal/offset moved
+  byte-value-only a scan-mover with NO scan-STRUCTURE stamp moved (req_why, req_handoff presence, dfa_prefilter,
+                  vm_prefilter, vm_start_scan identical): only a byte / run / offset / memchr literal VALUE moved
+  structural      a scan-STRUCTURE stamp moved (a pre-check emitted or dropped, a prefilter kind/start scan changed)
 A mover is any of the first three or prog-beyond/other-moved. A mover "named" under prog-beyond is attributed to the scan
 structure when a structure stamp moved; "UNEXPLAINED" when resid/other moved with NO scan stamp moving.
 """
-import collections, csv, sys
+import collections, csv, re, sys
 
 path = sys.argv[1]
 rows = []
@@ -36,7 +36,8 @@ STRUCT = ["req_why", "dfa_prefilter", "vm_prefilter", "vm_start_scan"]
 def kind(a, b):
     """classes (a set) of the difference of cell-arm a against reference b."""
     out = set()
-    if a["outcome"] != b["outcome"] or (a["outcome"] == "refused" and a["refusal"] != b["refusal"]):
+    mask = lambda t: re.sub(r"\d+", "#", t)    # a refusal quotes a byte count that follows the FINDINGS stamp text length
+    if a["outcome"] != b["outcome"] or (a["outcome"] == "refused" and mask(a["refusal"]) != mask(b["refusal"])):
         out.add("refusal-mover")
         return out
     if a["outcome"] == "refused":
@@ -51,8 +52,10 @@ def kind(a, b):
         out.add("prog-beyond")
     if a["other"] != b["other"]:
         out.add("other-moved")
-    if out == {"scan-mover"}:
-        out = {"byte-only"} if not any(a[k] != b[k] for k in STRUCT) and not hm else {"scan-mover"}
+    if sm:
+        # STRUCTURAL = a scan-structure stamp (req_why, prefilter kind, vm_start_scan, handoff presence) moved;
+        # otherwise only a byte / run / offset / literal VALUE moved (the emitted code follows the literal)
+        out.add("structural" if (any(a[k] != b[k] for k in STRUCT) or hm) else "byte-value-only")
     if ("prog-beyond" in out or "other-moved" in out) and not sm and "route-mover" not in out:
         out.add("UNEXPLAINED")
     return out

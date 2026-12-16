@@ -79,7 +79,10 @@ def row(setid, pname, form, cfgname, arm, text, sz, err):
     g = lambda k: st.get("RX_" + k, "-").strip('"')
     mc = ",".join(sorted(set(m[1] for m in MEMCHR.findall(text)), key=int))
     masked = MEMCHR.sub(lambda m: "memchr(%s, #," % m.group(1), SCANLINE.sub("", text))
-    other = sha("\n".join("%s=%s" % (k, v) for k, v in sorted(st.items())
+    # a *_WHY value quotes the artifact's own byte count, which moves by the length of the FINDINGS stamp text
+    # (e.g. +40 B for `u8g2s30:dfd200e9f5675d8f` over `none`): digits are masked in WHY values so that is not a mover
+    other = sha("\n".join("%s=%s" % (k, re.sub(r"\d+", "#", v) if k.endswith("WHY") else v)
+                          for k, v in sorted(st.items())
                           if k[3:] not in SCAN and k != "RX_FINDINGS"))
     return [setid, pname, form, cfgname, arm, "ok", "", sz, g("ENGINE") + "/" + g("ENGINE_SEL"), g("REQ_BYTE"),
             g("REQ_RUN"), g("REQ_WHY"), g("REQ_HANDOFF"), g("DFA_PREFILTER"), g("DFA_PREFILTER_OFFSETS"),
