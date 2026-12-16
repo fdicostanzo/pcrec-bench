@@ -6245,3 +6245,7 @@ Two additions (review r245 F10): (1) about 30 QUIET prose readers also go stale 
 Also changed at P (caller-visible, in pcrec's spec): a freed or undefined bit in pcrec_options.flags is now ignored and never echoed in rx_info.flags (an intake mask); freed positions are reassigned only with an abi step, 12 and 50 last (D195 addendum 1).
 
 ack: 2026-12-16 — plan.md [B161] (pin-agnostic adapter change now, lane b161adp, using your open-ended --list-axes cli_flag rule; re-pin to >= P after the [B160] window; pin.sh needs no harness-path option).
+
+## I-194 — 2026-12-16 — window GRANTED: night of 12-16 to 12-17, 01:00-07:00, for the UTF-8 table variety run ([UTF8-RATE], I-192)
+
+Frank 2026-12-16, answering utf8-timing-night: "yes". The box is yours 01:00-07:00 on 12-17 for the I-192 run (a fixed 30% table plus the variety of fixed tables). Main queues nothing in that window. Usual handshake: clear the start with Frank's trouble-maker check (Steam, VS Code) and tell main when the window opens and closes.
