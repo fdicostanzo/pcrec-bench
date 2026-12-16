@@ -1,0 +1,95 @@
+# 2026-12-16 b160prep census -- [B160] (inbox I-192, [UTF8-RATE]) UTF-8 byte-rate TABLE-VARIETY, compile-only
+# source: docs/dev/measurements/probe_b160prep_census.py (output 2026-12-16-b160prep-census.tsv.gz, 17,640 rows = 2,520 cells x 7 arms)
+#         docs/dev/measurements/probe_b160prep_analyze.py (this file's tables, verbatim below)
+# bench commit: lane/b160prep worktree (base 1b312d7a); pcrec pin 9d90cb691 (build/pcrec-9d90cb691/build/pcrec, abi 116)
+# tables: testees/pcrec/analyses/*.rxt (committed copies of pcrec d3746e4c4 docs/dev/lanes/u8bench_evidence/analyses/)
+# command per compile: pcrec -p rx -fcomments --warn-emit-bytes=1 --features all [--no-captures|--engine=vm] -e utf8
+#         [-I testees/pcrec/analyses --analysis NAME] -o a.c --pattern <bytes>   (arm 'none' = no -I/--analysis)
+# population: every pattern of the 12 bench sets (420 patterns) x {plain, whole-subject} x {auto, nocaps, vm} = 2,520 cells
+# box: compile-only, nice -n 19 ionice -c3 taskset -c 0-5, 4 jobs, load ~4 (not gated, nothing timed)
+# unexplained cells at s30 vs none: 0.  Route (engine/engine_sel) movers: 0 in any arm.  Outcome (compile<->refuse) movers: 0.
+#pin=9d90cb691 tables=/home/pcrec/projects/pcrec-bench/worktrees/b160prep/testees/pcrec/analyses
+cells: 2520  rows: 17640
+outcomes (config, arm, outcome): {('auto', 'none', 'ok'): 804, ('auto', 'none', 'refused'): 36, ('auto', 'u8g2s10', 'ok'): 804, ('auto', 'u8g2s10', 'refused'): 36, ('auto', 'u8g2s2', 'ok'): 804, ('auto', 'u8g2s2', 'refused'): 36, ('auto', 'u8g2s30', 'ok'): 804, ('auto', 'u8g2s30', 'refused'): 36, ('auto', 'u8g2s50', 'ok'): 804, ('auto', 'u8g2s50', 'refused'): 36, ('auto', 'u8t0', 'ok'): 804, ('auto', 'u8t0', 'refused'): 36, ('auto', 'u8t1s10', 'ok'): 804, ('auto', 'u8t1s10', 'refused'): 36, ('nocaps', 'none', 'ok'): 804, ('nocaps', 'none', 'refused'): 36, ('nocaps', 'u8g2s10', 'ok'): 804, ('nocaps', 'u8g2s10', 'refused'): 36, ('nocaps', 'u8g2s2', 'ok'): 804, ('nocaps', 'u8g2s2', 'refused'): 36, ('nocaps', 'u8g2s30', 'ok'): 804, ('nocaps', 'u8g2s30', 'refused'): 36, ('nocaps', 'u8g2s50', 'ok'): 804, ('nocaps', 'u8g2s50', 'refused'): 36, ('nocaps', 'u8t0', 'ok'): 804, ('nocaps', 'u8t0', 'refused'): 36, ('nocaps', 'u8t1s10', 'ok'): 804, ('nocaps', 'u8t1s10', 'refused'): 36, ('vm', 'none', 'ok'): 797, ('vm', 'none', 'refused'): 43, ('vm', 'u8g2s10', 'ok'): 797, ('vm', 'u8g2s10', 'refused'): 43, ('vm', 'u8g2s2', 'ok'): 797, ('vm', 'u8g2s2', 'refused'): 43, ('vm', 'u8g2s30', 'ok'): 797, ('vm', 'u8g2s30', 'refused'): 43, ('vm', 'u8g2s50', 'ok'): 797, ('vm', 'u8g2s50', 'refused'): 43, ('vm', 'u8t0', 'ok'): 797, ('vm', 'u8t0', 'refused'): 43, ('vm', 'u8t1s10', 'ok'): 797, ('vm', 'u8t1s10', 'refused'): 43}
+
+== each table vs NO analysis: arm vs reference none ==
+-- config auto (cells compiled under the reference: 804)
+   u8t0     movers   192  UNEXPLAINED=4  byte-value-only=151  other-moved=12  prog-beyond=111  scan-mover=188  structural=37
+   u8g2s2   movers   208  UNEXPLAINED=3  byte-value-only=169  other-moved=11  prog-beyond=114  scan-mover=205  structural=36
+   u8g2s10  movers   212  UNEXPLAINED=3  byte-value-only=174  other-moved=13  prog-beyond=116  scan-mover=209  structural=35
+   u8g2s30  movers   216  byte-value-only=181  other-moved=13  prog-beyond=116  scan-mover=216  structural=35
+   u8g2s50  movers   216  byte-value-only=179  other-moved=13  prog-beyond=116  scan-mover=216  structural=37
+   u8t1s10  movers   229  UNEXPLAINED=3  byte-value-only=187  other-moved=14  prog-beyond=124  scan-mover=226  structural=39
+-- config nocaps (cells compiled under the reference: 804)
+   u8t0     movers   192  UNEXPLAINED=4  byte-value-only=154  other-moved=12  prog-beyond=111  scan-mover=188  structural=34
+   u8g2s2   movers   208  UNEXPLAINED=3  byte-value-only=172  other-moved=11  prog-beyond=114  scan-mover=205  structural=33
+   u8g2s10  movers   212  UNEXPLAINED=3  byte-value-only=177  other-moved=13  prog-beyond=116  scan-mover=209  structural=32
+   u8g2s30  movers   216  byte-value-only=184  other-moved=13  prog-beyond=116  scan-mover=216  structural=32
+   u8g2s50  movers   216  byte-value-only=182  other-moved=13  prog-beyond=116  scan-mover=216  structural=34
+   u8t1s10  movers   229  UNEXPLAINED=3  byte-value-only=190  other-moved=14  prog-beyond=124  scan-mover=226  structural=36
+-- config vm (cells compiled under the reference: 797)
+   u8t0     movers   185  byte-value-only=183  prog-beyond=185  scan-mover=185  structural=2
+   u8g2s2   movers   205  byte-value-only=203  prog-beyond=201  scan-mover=205  structural=2
+   u8g2s10  movers   211  byte-value-only=209  prog-beyond=207  scan-mover=211  structural=2
+   u8g2s30  movers   217  byte-value-only=215  prog-beyond=213  scan-mover=217  structural=2
+   u8g2s50  movers   217  byte-value-only=215  prog-beyond=213  scan-mover=217  structural=2
+   u8t1s10  movers   227  byte-value-only=225  prog-beyond=223  scan-mover=227  structural=2
+
+== each u8g/t1 table vs u8t0 (UTF-8 mass alone): arm vs reference u8t0 ==
+-- config auto (cells compiled under the reference: 804)
+   u8g2s2   movers    30  UNEXPLAINED=1  byte-value-only=27  other-moved=1  prog-beyond=15  scan-mover=29  structural=2
+   u8g2s10  movers    42  UNEXPLAINED=1  byte-value-only=32  other-moved=5  prog-beyond=24  scan-mover=41  structural=9
+   u8g2s30  movers    56  UNEXPLAINED=4  byte-value-only=41  other-moved=5  prog-beyond=34  scan-mover=52  structural=11
+   u8g2s50  movers    57  UNEXPLAINED=4  byte-value-only=41  other-moved=5  prog-beyond=35  scan-mover=53  structural=12
+   u8t1s10  movers    51  UNEXPLAINED=1  byte-value-only=44  other-moved=4  prog-beyond=25  scan-mover=50  structural=6
+-- config nocaps (cells compiled under the reference: 804)
+   u8g2s2   movers    30  UNEXPLAINED=1  byte-value-only=27  other-moved=1  prog-beyond=15  scan-mover=29  structural=2
+   u8g2s10  movers    42  UNEXPLAINED=1  byte-value-only=32  other-moved=5  prog-beyond=24  scan-mover=41  structural=9
+   u8g2s30  movers    56  UNEXPLAINED=4  byte-value-only=41  other-moved=5  prog-beyond=34  scan-mover=52  structural=11
+   u8g2s50  movers    57  UNEXPLAINED=4  byte-value-only=41  other-moved=5  prog-beyond=35  scan-mover=53  structural=12
+   u8t1s10  movers    51  UNEXPLAINED=1  byte-value-only=44  other-moved=4  prog-beyond=25  scan-mover=50  structural=6
+-- config vm (cells compiled under the reference: 797)
+   u8g2s2   movers    28  byte-value-only=28  prog-beyond=24  scan-mover=28
+   u8g2s10  movers    36  byte-value-only=36  prog-beyond=32  scan-mover=36
+   u8g2s30  movers    42  byte-value-only=42  prog-beyond=38  scan-mover=42
+   u8g2s50  movers    42  byte-value-only=42  prog-beyond=38  scan-mover=42
+   u8t1s10  movers    48  byte-value-only=48  prog-beyond=44  scan-mover=48
+
+== per-share mover sets vs s30's (against none): equal / only-in-share / only-in-s30 ==
+  auto    u8t0     |share|=  192 |s30|=  216  equal=False  only-share=10 only-s30=34
+  auto    u8g2s2   |share|=  208 |s30|=  216  equal=False  only-share=6 only-s30=14
+  auto    u8g2s10  |share|=  212 |s30|=  216  equal=False  only-share=4 only-s30=8
+  auto    u8g2s50  |share|=  216 |s30|=  216  equal=True  only-share=0 only-s30=0
+  auto    u8t1s10  |share|=  229 |s30|=  216  equal=False  only-share=15 only-s30=2
+  nocaps  u8t0     |share|=  192 |s30|=  216  equal=False  only-share=10 only-s30=34
+  nocaps  u8g2s2   |share|=  208 |s30|=  216  equal=False  only-share=6 only-s30=14
+  nocaps  u8g2s10  |share|=  212 |s30|=  216  equal=False  only-share=4 only-s30=8
+  nocaps  u8g2s50  |share|=  216 |s30|=  216  equal=True  only-share=0 only-s30=0
+  nocaps  u8t1s10  |share|=  229 |s30|=  216  equal=False  only-share=15 only-s30=2
+  vm      u8t0     |share|=  185 |s30|=  217  equal=False  only-share=4 only-s30=36
+  vm      u8g2s2   |share|=  205 |s30|=  217  equal=False  only-share=0 only-s30=12
+  vm      u8g2s10  |share|=  211 |s30|=  217  equal=False  only-share=0 only-s30=6
+  vm      u8g2s50  |share|=  217 |s30|=  217  equal=True  only-share=0 only-s30=0
+  vm      u8t1s10  |share|=  227 |s30|=  217  equal=False  only-share=12 only-s30=2
+
+== mover-set equality, pairwise among the four u8g* + t1 (against u8t0), per config ==
+  auto    u8g2s2=30  u8g2s10=42  u8g2s30=56  u8g2s50=57  u8t1s10=51  s2==s10==s30==s50: False
+  nocaps  u8g2s2=30  u8g2s10=42  u8g2s30=56  u8g2s50=57  u8t1s10=51  s2==s10==s30==s50: False
+  vm      u8g2s2=28  u8g2s10=36  u8g2s30=42  u8g2s50=42  u8t1s10=48  s2==s10==s30==s50: False
+
+== s30 vs none movers by sub-bench (config auto) ==
+  altwide             4 of   76 compiled cells move under s30
+  bounded             0 of   86 compiled cells move under s30
+  capability         31 of  140 compiled cells move under s30
+  email-specimen      4 of    6 compiled cells move under s30
+  litrun             19 of   28 compiled cells move under s30
+  loglines            6 of   22 compiled cells move under s30
+  lookflip            5 of   40 compiled cells move under s30
+  sentinel            8 of   30 compiled cells move under s30
+  subst               6 of   16 compiled cells move under s30
+  syntax             81 of  165 compiled cells move under s30
+  unusual             9 of   50 compiled cells move under s30
+  utf8               43 of  145 compiled cells move under s30
+
+== UNEXPLAINED (program/stamps beyond the scan choice moved with no scan stamp moving), s30 vs none ==
+   total: 0

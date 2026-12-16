@@ -10612,6 +10612,15 @@ def check_encoding_axis():
                                      "config_extra %r (want %r)"
                                      % (tid, cfg.get("compiler"),
                                         cfg.get("compiler_extra"), live, want))
+            elif cfg.get("analysis"):
+                # [B160]: a committed-table utf8 config composes `utf8` then
+                # `an-<name>` (the analysis part) onto the frozen four parts.
+                want = mod.compose_config_extra(frozen, "utf8",
+                                                None, "an-" + cfg["analysis"])
+                want = "utf8-an-" + cfg["analysis"] if not frozen else want
+                if cfg.get("encoding_extra") != "utf8" or live != want:
+                    offenders.append("%s: config_extra %r (want %r)"
+                                     % (tid, live, want))
             elif tid in _B77U2_NEW or cfg.get("encoding_extra") == "utf8":
                 want = mod.compose_config_extra(frozen, "utf8")
                 if cfg.get("encoding_extra") != "utf8" or live != want:
@@ -10851,6 +10860,12 @@ def check_encoding_axis():
                                         proc.returncode))
 
 
+def check_b160_analysis_tables():
+    """[B160] the committed analysis-table axis; see tools/check_b160.py."""
+    import check_b160
+    check_b160.run(ok, bad)
+
+
 def check_b115_tune_analysis_axis():
     """[B115] THE SPEED-VS-SIZE DIAL AND THE FINDINGS ANALYSIS
     (`effective_tune`/`effective_analysis`/`findings_stamp`, inbox I-118,
@@ -10940,6 +10955,8 @@ def check_b115_tune_analysis_axis():
         if tid == "pcrec-local":
             continue
         cfg = pcrec.config(tid)
+        if cfg.get("analysis"):       # [B160]: the committed-table configs
+            continue
         if cfg.get("tune_extra") is not None or \
                 cfg.get("analysis_extra") is not None:
             offenders.append("%s: tune_extra=%r analysis_extra=%r"
@@ -19858,6 +19875,7 @@ def main():
     check_olevel_axis()
     check_encoding_axis()
     check_b115_tune_analysis_axis()
+    check_b160_analysis_tables()
     check_b104_reqrunenc_rightmost()
     check_b104_k68_flags_mask()
     check_b108_findings_stamp()
