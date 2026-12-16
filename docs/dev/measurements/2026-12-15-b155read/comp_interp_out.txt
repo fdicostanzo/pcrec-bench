@@ -1,0 +1,37 @@
+pcrec capability@0.4__pcrec_8ebbb8813_auto-caps-simdna__ryzen7700x__20261213T102225Z measured agree loaded load1 1.31 -> 2.64 full captures on
+interp capability@0.4__libpcre2_10.46_interp-caps-simdna__ryzen7700x__20261216T010322Z measured agree loaded load1 1.84 -> 2.66 full captures on
+ratio = pcrec/interp; LOSS = interval entirely >1 (pcrec slower); win entirely <1
+short {'win': 69, 'interp-gave-up/failed': 1} cells 70 geomean x0.1156 over 69
+large {'win': 53, 'LOSS': 7, 'PCREC-NO-NUMBER': 3, 'interp-gave-up/failed': 2, 'overlap': 5} cells 70 geomean x0.0721 over 65
+ALL {'win': 122, 'LOSS': 7, 'PCREC-NO-NUMBER': 3, 'interp-gave-up/failed': 3, 'overlap': 5} cells 140 geomean x0.0919 over 134
+
+LOSSES (largest first)
+  phone-list-nested-plus                       large plain x1.373 [1.104,1.935] subj 19/19 pcrec 3,700.6 vs interp 2,694.5
+  base10num-near-miss                          large plain x1.370 [1.212,1.698] subj 19/19 pcrec 2,700.5 vs interp 1,971.1
+  wild-datetime-moment-iso8601                 large plain x1.325 [1.310,1.355] subj 19/19 pcrec 41,021.8 vs interp 30,957.7
+  logparse-atomic                              large plain x1.247 [1.221,1.277] subj 19/19 pcrec 12,958.7 vs interp 10,392.4
+  logparse-atomic-removed                      large plain x1.233 [1.216,1.254] subj 19/19 pcrec 12,918.7 vs interp 10,475.8
+  numeric-id-nested-plus                       large plain x1.045 [1.006,1.067] subj 19/19 pcrec 2,447.9 vs interp 2,341.7
+  mojibake-curly-quote                         large plain x1.010 [1.001,1.036] subj 19/19 pcrec 43,765.6 vs interp 43,317.5
+
+OVERLAP
+  wild-codegrammar-json-stringcontent-escape   large plain x1.012 [0.965,1.024]
+  utf8-lead-no-cont                            large plain x0.999 [0.954,1.008]
+  tag-depth3-bound                             large plain x0.994 [0.991,1.010]
+  tag-pair-match                               large plain x0.989 [0.968,1.000]
+  floor-byte                                   large plain x0.986 [0.970,1.003]
+
+NO VERIFIED interp NUMBER / other
+  date-nested-plus                             large plain PCREC-NO-NUMBER 
+  dup-param-detect                             large plain PCREC-NO-NUMBER 
+  email-nested-plus                            large plain PCREC-NO-NUMBER 
+  evil-alt-nested                              large plain interp-gave-up/failed n_wrong=0
+  evil-alt-nested                              short plain interp-gave-up/failed n_wrong=0
+  trim-nested-star                             large plain interp-gave-up/failed n_wrong=0
+
+largest wins
+  tail-ext-lower-txt                           large x0.0000
+  letters-bounded-tail-z                       large x0.0000
+  tail-dotstar-txt                             large x0.0000
+  tail-space-eol                               large x0.0000
+  wild-semdiv-dollar-trailing-newline-pcre2    large x0.0000
