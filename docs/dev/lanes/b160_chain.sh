@@ -14,9 +14,10 @@
 #      altwide x same pair                                          22 + 22   (ditto; the wide rungs refuse at the caps
 #                                                                    under both arms, a refusal is a first-class row)
 #   P2 (u8t0 against the u8g* tables; "any rate" vs "UTF-8 mass"): utf8 x u8t0 36, then u8g2s50 36, u8g2s10 36
-#   P3 (only if time): utf8 x u8g2s2 36, u8t1s10 36; bounded x {none, s30} 49 + 49 (48-50 min cells)
+#   P3 (only if time): utf8 x u8g2s2 36, u8t1s10 36
 #   5. sentinel x pcrec-auto                                       closing   7  (ALWAYS run; reserved)
-# EXCLUDED ON PURPOSE: email, lookflip, syntax, capability (each has subjects with bytes >= 0x80: under -e utf8 the
+# EXCLUDED ON PURPOSE: bounded (the census: 0 of 86 compiled cells move under ANY table vs none -- programs identical);
+# email, lookflip, syntax, capability (each has subjects with bytes >= 0x80: under -e utf8 the
 # answer there is the UTF oracle's, not the byte oracle the set carries -- a wrong-answer cell by construction);
 # nocaps/vm utf8 bases (a second wave after the s30 reading); vm-in (compile-identical to vm). The competitors' cells
 # for context are NOT re-run (b159's store has them).
@@ -74,8 +75,6 @@ utf8 $T-u8g2s50 36
 utf8 $T-u8g2s10 36
 utf8 $T-u8g2s2 36
 utf8 $T-u8t1s10 36
-bounded $T 49
-bounded $T-u8g2s30 49
 "
 sum_est() { awk -v o=$OVH '{s+=$3+o} END{print s+0}' <<< "$1"; }
 SENT=$(( 2 * (7 + OVH) ))
@@ -98,7 +97,7 @@ python3 -m pcrecbench machines register --store "$STORE" --machine-id "$MACHINE_
     --first-seen "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --note "[B160] b160_chain.sh" >> "$L" 2>&1 \
   || abort "machines register ($MACHINE_ID $HOSTN) refused"
 sh testees/pcrec/pin.sh "$MAIN_PIN" >> "$L" 2>&1 || abort "no build of $MAIN_PIN"
-for d in sentinel utf8 loglines litrun altwide bounded; do
+for d in sentinel utf8 loglines litrun altwide; do
   for g in gen_subjects.py gen_throughput_subjects.py gen_streams.py; do
     [ -f bench/$d/$g ] || continue
     gnutimeout 1800 python3 bench/$d/$g >> "$L" 2>&1 || abort "bench/$d/$g failed"
