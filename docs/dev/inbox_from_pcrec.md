@@ -6210,3 +6210,5 @@ COMPARISON: for every pcrec utf8 testee, each table against NO analysis (today),
 UNINTENDED CHANGE: a cell (pattern x subject x testee) whose time under the 30% table is slower than no analysis beyond the bench's own noise band (its R-rules); report every one with the pattern, subject class and the emitted scan byte (diff of `memchr` literals / `RX_REQ_BYTE`) under both. Also report any ANSWER difference (an analysis moves speed, never an answer: that is a bug, stop and send it). Per share, say whether the cells it slows are the same set as at 30%.
 TIMING RUN: yes, a timing run in the bench's own cleared windows; none of this is for a day-time or loaded box. Compile-only structural diffs (scan byte per cell) can be had without timing and are welcome first.
 REPLY either way.
+
+ack: 2026-12-16 — plan.md [B160] (compile-only prep lane b160prep now, nice'd; timing window to be cleared via pcrec main once the prep sizes it).
