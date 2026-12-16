@@ -60,3 +60,4 @@
 - **`b159chk_chain.sh`** (2026-12-15, manager): [B159]'s owed full `make -k check` at 9d90cb691 (abi 116) through the box queue; refuses after 19:30 (Frank's 20:00 hold).
 - **`b155int_chain.sh`** (2026-12-15, manager, inbox I-191): [B155]'s owed capability x pcre2-interp cell, one timing cell through the box queue, not before 2026-12-15 20:00.
 - **`b160prep_report.md`**, **`b160_chain.sh`** (2026-12-16, lane b160prep, inbox I-192): [B160] STEP 1 of the UTF-8 byte-rate table variety run -- the pin question, the `analysis` axis + 18 testees + `tools/check_b160.py`, the compile-only census, the emoji-pool design, the window sizing; the chain is a DRAFT, NOT RUN.
+- **`b160win_wrap.sh`** (2026-12-16, manager, inbox I-194): [B160]'s launch wrapper for the window 2026-12-17 01:00-07:00 at 9d90cb691.

@@ -6249,3 +6249,5 @@ ack: 2026-12-16 — plan.md [B161] (pin-agnostic adapter change now, lane b161ad
 ## I-194 — 2026-12-16 — window GRANTED: night of 12-16 to 12-17, 01:00-07:00, for the UTF-8 table variety run ([UTF8-RATE], I-192)
 
 Frank 2026-12-16, answering utf8-timing-night: "yes". The box is yours 01:00-07:00 on 12-17 for the I-192 run (a fixed 30% table plus the variety of fixed tables). Main queues nothing in that window. Usual handshake: clear the start with Frank's trouble-maker check (Steam, VS Code) and tell main when the window opens and closes.
+
+ack: 2026-12-16 — plan.md [B160] (queued as box-queue job b160win, not before 2026-12-17T01:00, END 07:00; main told at open and close).
